@@ -1,0 +1,2066 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>修仙掛機</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4f0e3; --paper2:#ece5d2; --ink:#2c302d; --ink-soft:#565d58;
+    --mist:#7d918c; --mist-light:#a9bab2; --red:#a83a2c; --red-deep:#8c2f23;
+    --gold:#b08d4f; --line:rgba(44,48,45,.28);
+    --calli:"Ma Shan Zheng","KaiTi","STKaiti","DFKai-SB","Noto Serif TC",serif;
+    --serif:"Noto Serif TC","KaiTi","STKaiti","Songti TC",serif;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--serif); overflow:hidden;
+    display:flex; flex-direction:column;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-tap-highlight-color:transparent;
+  }
+  button{font-family:inherit; cursor:pointer; min-height:36px}
+  button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--red); outline-offset:2px}
+  button:disabled{cursor:default; opacity:.45}
+
+  /* ---------- scene ---------- */
+  #sceneWrap{position:relative; flex:1 1 auto; min-height:0; overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 0%, #faf7ec 0%, var(--paper) 55%, var(--paper2) 100%);}
+  #scene{position:absolute; inset:0; width:100%; height:100%; display:block}
+  .paused-anim *{animation-play-state:paused !important}
+  #fx{position:absolute; inset:0; width:100%; height:100%; z-index:4; pointer-events:none}
+  #dayTint{position:absolute; inset:0; z-index:2; pointer-events:none; transition:background 2.5s ease}
+  #tribDark{position:absolute; inset:0; z-index:3; pointer-events:none; opacity:0; transition:opacity .8s ease;
+    background:radial-gradient(90% 80% at 50% 30%, rgba(38,42,58,.25), rgba(24,26,40,.72))}
+  #tribDark.on{opacity:1}
+  #flash{position:absolute; inset:0; z-index:9; pointer-events:none; opacity:0; background:#eef2ff}
+  #pillar{position:absolute; z-index:3; width:110px; left:50%; top:0; height:78%;
+    transform:translateX(-50%) scaleY(0); transform-origin:top center; opacity:0; pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(232,217,168,.55) 35%,rgba(250,244,214,.9) 50%,rgba(232,217,168,.55) 65%,transparent)}
+  #pillar.on{animation:pillarIn 2.4s ease-out forwards}
+  @keyframes pillarIn{0%{opacity:0; transform:translateX(-50%) scaleY(0)}
+    18%{opacity:1; transform:translateX(-50%) scaleY(1)}70%{opacity:.9}100%{opacity:0; transform:translateX(-50%) scaleY(1)}}
+  #inkWash{position:absolute; inset:0; z-index:28; pointer-events:none; opacity:0;
+    background:radial-gradient(70% 60% at 50% 45%, rgba(44,48,45,.92), rgba(44,48,45,.98) 70%)}
+  #inkWash.on{animation:inkWash 2.6s ease forwards}
+  @keyframes inkWash{0%{opacity:0}35%{opacity:1}65%{opacity:1}100%{opacity:0}}
+
+  /* vertical sect name + seal */
+  #sectMark{position:absolute; top:14px; left:18px; display:flex; gap:9px; align-items:flex-start; pointer-events:none; z-index:5}
+  #sectMark .vname{writing-mode:vertical-rl; font-family:var(--calli); font-size:30px; letter-spacing:.3em;
+    color:var(--ink); line-height:1.35; padding:4px 2px 18px; overflow:visible}
+  #sectMark .seal{writing-mode:vertical-rl; background:var(--red); color:#f7ead9; font-family:var(--calli);
+    font-size:13px; letter-spacing:.2em; padding:7px 3px 9px; border-radius:3px; margin-top:72px;
+    box-shadow:inset 0 0 0 1px rgba(247,234,217,.5)}
+
+  /* resources top-right */
+  #resources{position:absolute; top:12px; right:14px; z-index:5; display:flex; flex-direction:column; gap:5px; align-items:flex-end; pointer-events:none}
+  .res{display:flex; align-items:center; gap:7px; font-size:15px; font-weight:600; color:var(--ink);
+    text-shadow:0 1px 0 rgba(250,247,236,.9); pointer-events:auto}
+  .res .dot{width:21px; height:21px; border:1.5px solid var(--ink-soft); border-radius:50%;
+    display:grid; place-items:center; font-family:var(--calli); font-size:12px; background:rgba(250,247,236,.65)}
+  .res small{color:var(--ink-soft); font-weight:400; font-size:12px}
+
+  #seasonTag{position:absolute; top:14px; left:50%; transform:translateX(-50%); z-index:5; pointer-events:none;
+    font-family:var(--calli); font-size:19px; letter-spacing:.35em; margin-left:.35em; color:var(--ink-soft);
+    text-shadow:0 1px 0 rgba(250,247,236,.9); white-space:nowrap}
+
+  /* goal hanging scroll */
+  #goalScroll{position:absolute; top:46px; left:50%; transform:translateX(-50%); z-index:6;
+    max-width:min(92vw,560px); text-align:center; pointer-events:none;
+    background:linear-gradient(180deg,rgba(250,247,236,.94),rgba(241,234,216,.94));
+    border:1px solid var(--line); border-radius:3px; padding:7px 26px 8px;
+    box-shadow:0 3px 14px rgba(44,48,45,.14); font-size:14.5px; color:var(--ink)}
+  #goalScroll::before,#goalScroll::after{content:""; position:absolute; top:50%; width:7px; height:130%;
+    transform:translateY(-50%); border-radius:4px;
+    background:linear-gradient(180deg,#8a6d45,#5c4632 55%,#8a6d45)}
+  #goalScroll::before{left:-4px} #goalScroll::after{right:-4px}
+  #goalScroll b{font-family:var(--calli); font-weight:400; font-size:18px; color:var(--red-deep)}
+  #goalScroll .eta{color:var(--ink-soft); font-size:13px}
+
+  /* 吐納 round button + combo */
+  #tunaBtn{position:absolute; left:26px; bottom:22px; z-index:6; width:92px; height:92px; border-radius:50%;
+    border:2px solid var(--ink); background:radial-gradient(circle at 50% 42%, rgba(250,247,236,.92), rgba(236,229,210,.85));
+    color:var(--ink); font-family:var(--calli); font-size:30px; line-height:1.05; padding:0;
+    box-shadow:0 2px 10px rgba(44,48,45,.18), inset 0 0 0 5px rgba(244,240,227,.6), inset 0 0 0 6px var(--line);
+    transition:transform .12s ease}
+  #tunaBtn small{display:block; font-family:var(--serif); font-size:11px; color:var(--ink-soft); margin-top:2px}
+  #tunaBtn:active{transform:scale(.94)}
+  #comboTag{position:absolute; left:34px; bottom:122px; z-index:6; pointer-events:none;
+    font-family:var(--calli); font-size:20px; color:var(--red-deep); opacity:0; transition:opacity .25s;
+    text-shadow:0 1px 0 rgba(250,247,236,.95)}
+  #comboTag.on{opacity:1}
+  #comboTag .bar{display:block; height:3px; background:rgba(168,58,44,.25); border-radius:2px; margin-top:2px; width:76px}
+  #comboTag .bar i{display:block; height:100%; background:var(--red); border-radius:2px; width:100%}
+  .floatGain{position:absolute; z-index:7; font-family:var(--calli); font-size:22px; color:var(--red);
+    pointer-events:none; animation:riseFade 1.1s ease-out forwards; text-shadow:0 1px 0 rgba(250,247,236,.9); white-space:nowrap}
+  .floatGain.crit{color:var(--gold); font-size:30px; text-shadow:0 0 14px rgba(232,217,168,.95),0 1px 0 rgba(250,247,236,.9)}
+  @keyframes riseFade{0%{opacity:0; transform:translateY(6px)}18%{opacity:1}100%{opacity:0; transform:translateY(-56px)}}
+  .critSeal{position:absolute; z-index:8; pointer-events:none; background:linear-gradient(160deg,#c9a86a,#a8843f);
+    color:#fdf6e0; font-family:var(--calli); font-size:21px; padding:5px 10px; border-radius:4px;
+    box-shadow:inset 0 0 0 1.5px rgba(253,246,224,.7),0 4px 16px rgba(176,141,79,.55);
+    animation:critStamp 1.5s ease forwards}
+  @keyframes critStamp{0%{opacity:0; transform:rotate(-9deg) scale(2.6)}16%{opacity:1; transform:rotate(-9deg) scale(1)}
+    72%{opacity:1}100%{opacity:0; transform:rotate(-9deg) scale(1) translateY(-16px)}}
+  .qiDot{position:absolute; z-index:4; width:5px; height:5px; border-radius:50%;
+    background:radial-gradient(circle,#e8d9a8 0%,rgba(176,141,79,.0) 70%); pointer-events:none;
+    animation:qiRise var(--dur,4s) ease-in forwards}
+  @keyframes qiRise{0%{opacity:0; transform:translate(0,0) scale(.6)}25%{opacity:.95}
+    100%{opacity:0; transform:translate(var(--dx,0px),-120px) scale(1.5)}}
+  .petal{position:absolute; z-index:8; width:9px; height:7px; border-radius:80% 0 80% 0;
+    background:rgba(196,84,74,.75); pointer-events:none; animation:petalFall var(--dur,2.6s) ease-in forwards}
+  @keyframes petalFall{0%{opacity:0; transform:translate(0,-10px) rotate(0deg)}15%{opacity:1}
+    100%{opacity:0; transform:translate(var(--dx,40px),190px) rotate(320deg)}}
+
+  /* toast */
+  #toast{position:absolute; left:50%; top:96px; transform:translate(-50%,-8px); z-index:20;
+    background:rgba(250,247,236,.96); border:1px solid var(--line); border-radius:4px;
+    padding:9px 16px; font-size:15px; opacity:0; pointer-events:none; transition:opacity .3s,transform .3s;
+    box-shadow:0 4px 18px rgba(44,48,45,.15); max-width:min(92vw,560px); text-align:center}
+  #toast.show{opacity:1; transform:translate(-50%,0)}
+  #toast b{font-family:var(--calli); font-weight:400; font-size:19px; color:var(--red-deep)}
+
+  /* welcome-back scroll */
+  #welcome{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:30;
+    background:linear-gradient(180deg,rgba(250,247,236,.98),rgba(241,234,216,.98));
+    border:1px solid var(--line); border-radius:6px; padding:22px 34px 20px;
+    text-align:center; box-shadow:0 10px 34px rgba(44,48,45,.22); display:none; max-width:min(92vw,440px)}
+  #welcome::before,#welcome::after{content:""; position:absolute; left:6%; right:6%; height:9px; border-radius:5px;
+    background:linear-gradient(90deg,#8a6d45,#5c4632 50%,#8a6d45)}
+  #welcome::before{top:-5px} #welcome::after{bottom:-5px}
+  #welcome h2{font-family:var(--calli); font-weight:400; font-size:32px; margin:0 0 6px}
+  #welcome p{margin:4px 0 6px; color:var(--ink-soft); line-height:1.8}
+  #welcome .gains{font-size:16px; color:var(--ink)}
+  #welcome .cap{font-size:13px}
+  #welcome .btns{display:flex; gap:10px; justify-content:center; margin-top:14px; flex-wrap:wrap}
+  #welcome button{background:var(--red); color:#f7ead9; border:none; border-radius:4px;
+    font-family:var(--calli); font-size:19px; padding:6px 26px}
+  #welcome button.ghost{background:rgba(250,247,236,.9); color:var(--ink); border:1.5px solid var(--ink-soft)}
+  #welcome button:disabled{opacity:.45}
+
+  /* splash */
+  #splash{position:absolute; left:50%; top:42%; transform:translate(-50%,-50%); z-index:25;
+    text-align:center; pointer-events:none; opacity:0}
+  #splash .big{font-family:var(--calli); font-size:clamp(52px,11vw,118px); line-height:1.05; color:var(--ink);
+    text-shadow:0 2px 0 rgba(250,247,236,.9),0 0 34px rgba(232,217,168,.85)}
+  #splash .sub{font-family:var(--calli); font-size:clamp(20px,3.4vw,32px); color:var(--red-deep); letter-spacing:.5em; margin-left:.5em}
+  #splash .stamp{display:inline-block; margin-top:10px; background:var(--red); color:#f7ead9; font-family:var(--calli);
+    font-size:19px; padding:5px 12px; border-radius:4px; transform:rotate(-6deg) scale(2.4); opacity:0;
+    box-shadow:inset 0 0 0 1.5px rgba(247,234,217,.55)}
+  #splash.show{animation:splashIn 3.4s ease forwards}
+  #splash.show .stamp{animation:stampIn .45s .55s cubic-bezier(.2,2.2,.4,1) forwards}
+  @keyframes splashIn{0%{opacity:0; transform:translate(-50%,-46%) scale(.92)}14%{opacity:1; transform:translate(-50%,-50%) scale(1)}
+    78%{opacity:1}100%{opacity:0; transform:translate(-50%,-54%) scale(1.02)}}
+  @keyframes stampIn{to{transform:rotate(-6deg) scale(1); opacity:1}}
+
+  /* event card */
+  #eventCard{position:absolute; right:16px; bottom:18px; z-index:15; width:min(330px,86vw);
+    background:linear-gradient(180deg,rgba(250,247,236,.97),rgba(241,234,216,.97));
+    border:1.5px solid var(--gold); border-radius:6px; padding:14px 16px 12px;
+    box-shadow:0 10px 30px rgba(44,48,45,.25); transform:translateY(16px); opacity:0;
+    visibility:hidden; pointer-events:none; transition:opacity .4s ease,transform .4s ease,visibility 0s .4s}
+  #eventCard.show{opacity:1; transform:translateY(0); visibility:visible; pointer-events:auto;
+    transition:opacity .4s ease,transform .4s ease}
+  #eventCard h3{font-family:var(--calli); font-weight:400; font-size:26px; margin:0 0 2px}
+  #eventCard h3 .sealSm{background:var(--red); color:#f7ead9; font-size:13px; padding:2px 6px; border-radius:3px; margin-left:8px; vertical-align:middle}
+  #eventCard p{margin:4px 0 10px; font-size:14px; color:var(--ink-soft); line-height:1.7}
+  #eventCard .evBtns{display:flex; gap:8px}
+  #eventCard .evBtns button{flex:1; background:rgba(250,247,236,.9); border:1.5px solid var(--ink-soft);
+    border-radius:4px; font-family:var(--calli); font-size:17px; padding:6px 4px; color:var(--ink); line-height:1.35}
+  #eventCard .evBtns button small{display:block; font-family:var(--serif); font-size:11.5px; color:var(--ink-soft)}
+  #eventCard .evBtns button:hover:not(:disabled){background:var(--ink); color:var(--paper)}
+  #eventCard .evBtns button:hover:not(:disabled) small{color:var(--mist-light)}
+  #eventCard .evTimer{height:3px; background:rgba(176,141,79,.25); border-radius:2px; margin-top:10px; overflow:hidden}
+  #eventCard .evTimer i{display:block; height:100%; background:var(--gold); width:100%}
+  #eventCard .evNote{font-size:12px; color:var(--ink-soft); margin-top:7px}
+
+  /* ---------- bottom bar ---------- */
+  #bar{position:relative; z-index:10; background:linear-gradient(180deg,#f8f4e8,var(--paper2));
+    border-top:2px solid var(--ink); padding:10px 18px 12px;
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap}
+  #realmBox{min-width:230px; flex:1 1 300px}
+  #realmLine{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+  #realmName{font-family:var(--calli); font-size:40px; line-height:1}
+  #realmStage{font-family:var(--calli); font-size:24px; color:var(--ink-soft)}
+  #prestigeTag{font-size:13px; color:var(--gold); font-weight:700}
+  #breakBtn{background:var(--red); color:#f7ead9; border:none; border-radius:3px;
+    font-family:var(--calli); font-size:18px; padding:3px 16px; min-height:34px;
+    box-shadow:0 2px 6px rgba(140,47,35,.35)}
+  #breakBtn:disabled{background:#c9c2ae; color:#f4f0e3; box-shadow:none; opacity:1}
+  #breakBtn.ready{animation:readyPulse 1.6s ease-in-out infinite}
+  @keyframes readyPulse{0%,100%{box-shadow:0 2px 6px rgba(140,47,35,.35)}
+    50%{box-shadow:0 2px 16px rgba(168,58,44,.75)}}
+  #progressWrap{margin-top:7px}
+  #progressTrack{height:7px; background:rgba(44,48,45,.14); border-radius:4px; overflow:hidden}
+  #progressFill{height:100%; width:0%; background:linear-gradient(90deg,var(--mist),var(--ink));
+    border-radius:4px; transition:width .35s ease; position:relative; overflow:hidden}
+  #progressFill::after{content:""; position:absolute; inset:0;
+    background:linear-gradient(100deg,transparent 20%,rgba(250,244,214,.65) 50%,transparent 80%);
+    background-size:200% 100%; animation:shimmer 2.6s linear infinite}
+  @keyframes shimmer{from{background-position:180% 0}to{background-position:-80% 0}}
+  #progressText{display:flex; justify-content:space-between; gap:12px; margin-top:4px;
+    font-size:13px; color:var(--ink-soft); flex-wrap:wrap}
+  #barBtns{display:flex; gap:8px; align-items:stretch; flex-wrap:wrap}
+  .barBtn{background:rgba(250,247,236,.8); border:1.5px solid var(--ink-soft); border-radius:4px;
+    font-family:var(--calli); font-size:21px; color:var(--ink); padding:8px 18px; position:relative}
+  .barBtn.active{background:var(--ink); color:var(--paper)}
+  .barBtn .dotBadge{position:absolute; top:-5px; right:-5px; width:13px; height:13px; border-radius:50%;
+    background:var(--red); border:2px solid var(--paper); display:none}
+  .barBtn.hasBadge .dotBadge{display:block}
+  #boostCard{display:none; align-items:center; gap:10px; border:1.5px solid var(--mist);
+    background:linear-gradient(120deg,rgba(169,186,178,.35),rgba(250,247,236,.85));
+    border-radius:4px; padding:6px 16px; font-size:14px}
+  #boostCard b{font-family:var(--calli); font-weight:400; font-size:20px}
+  #boostCard .x2{color:var(--red-deep); font-weight:900}
+  #barMeta{display:flex; flex-direction:column; align-items:flex-end; gap:1px; margin-left:auto}
+  #saveTag{font-size:11px; color:var(--ink-soft); white-space:nowrap}
+  #verStamp{font-size:10.5px; color:rgba(86,93,88,.6); white-space:nowrap}
+
+  /* ---------- slide-up panels ---------- */
+  #panel{position:absolute; left:0; right:0; bottom:100%; z-index:9;
+    background:linear-gradient(180deg,rgba(250,247,236,.98),rgba(244,240,227,.98));
+    border-top:1px solid var(--line); box-shadow:0 -8px 24px rgba(44,48,45,.12);
+    max-height:64vh; overflow-y:auto; transform:translateY(105%); opacity:0;
+    visibility:hidden; pointer-events:none;
+    transition:transform .38s cubic-bezier(.22,.9,.3,1),opacity .3s ease,visibility 0s .38s;
+    padding:16px 20px 20px}
+  #panel.open{transform:translateY(0); opacity:1; visibility:visible; pointer-events:auto;
+    transition:transform .38s cubic-bezier(.22,.9,.3,1),opacity .3s ease}
+  .panelHead{display:flex; align-items:center; gap:12px; margin-bottom:12px; flex-wrap:wrap}
+  .panelHead h2{font-family:var(--calli); font-weight:400; font-size:30px; margin:0}
+  .panelHead .sealSm{background:var(--red); color:#f7ead9; font-family:var(--calli); font-size:13px;
+    padding:3px 6px; border-radius:3px}
+  .panelHead .closeBtn{margin-left:auto; background:none; border:1px solid var(--line); border-radius:4px;
+    font-size:15px; padding:4px 14px; color:var(--ink-soft)}
+  .buyToggle{display:flex; border:1.5px solid var(--ink-soft); border-radius:4px; overflow:hidden}
+  .buyToggle button{background:rgba(250,247,236,.9); border:none; font-size:14px; padding:5px 14px; min-height:32px; color:var(--ink-soft)}
+  .buyToggle button.on{background:var(--ink); color:var(--paper); font-weight:700}
+  .cardRow{display:grid; grid-template-columns:repeat(auto-fit,minmax(235px,1fr)); gap:12px}
+  .card{border:1px solid var(--line); border-radius:6px; padding:14px 16px; background:rgba(255,253,246,.65)}
+  .card h3{font-family:var(--calli); font-weight:400; font-size:24px; margin:0 0 2px}
+  .card h3 .lv{font-family:var(--serif); font-size:13px; color:var(--red-deep); margin-left:8px; font-weight:700}
+  .card p{margin:4px 0; font-size:14px; color:var(--ink-soft); line-height:1.65}
+  .card .now{color:var(--ink); font-weight:600}
+  .card .roi{color:var(--gold); font-weight:600}
+  .card .mile{font-size:12.5px}
+  .buyBtn{margin-top:9px; width:100%; background:var(--ink); color:var(--paper); border:none;
+    border-radius:4px; font-size:15px; padding:8px 10px}
+  .buyBtn:not(:disabled):hover{background:var(--red-deep)}
+  .hint{font-size:13px; color:var(--ink-soft); line-height:1.8; margin-top:12px}
+  .setRow{display:flex; align-items:center; gap:14px; padding:10px 0; border-bottom:1px dashed var(--line); flex-wrap:wrap}
+  .setRow .lbl{font-family:var(--calli); font-size:21px; min-width:90px}
+  .setRow .desc{color:var(--ink-soft); font-size:14px; flex:1 1 220px; line-height:1.6}
+  .setBtn{background:rgba(250,247,236,.9); border:1.5px solid var(--ink-soft); border-radius:4px;
+    padding:6px 18px; font-size:15px}
+  .setBtn.danger{border-color:var(--red); color:var(--red-deep)}
+  .setBtn.danger.armed{background:var(--red); color:#f7ead9}
+  .setBtn.gold{border-color:var(--gold); color:#7d5f2c; font-family:var(--calli); font-size:18px}
+  .setBtn.gold.armed{background:var(--gold); color:#fdf6e0}
+  #saveCode{width:100%; min-height:64px; font-family:monospace; font-size:11.5px; color:var(--ink);
+    background:rgba(255,253,246,.8); border:1px solid var(--line); border-radius:4px; padding:8px; margin-top:8px}
+  .branchRow{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:14px}
+  .branchCard{border:1.5px solid var(--line); border-radius:6px; padding:12px 14px; background:rgba(255,253,246,.65); text-align:left; width:100%}
+  .branchCard h4{font-family:var(--calli); font-weight:400; font-size:26px; margin:0 0 2px; color:var(--ink)}
+  .branchCard p{margin:0; font-size:13px; color:var(--ink-soft); line-height:1.6}
+  .branchCard.chosen{border-color:var(--red); background:rgba(168,58,44,.07)}
+  .branchCard.chosen h4{color:var(--red-deep)}
+  .collGrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px}
+  .collItem{border:1px solid var(--line); border-radius:6px; padding:12px; background:rgba(255,253,246,.65); display:flex; gap:10px; align-items:center}
+  .collItem .glyph{flex:0 0 auto; width:42px; height:42px; border-radius:50%; border:1.5px solid var(--gold);
+    display:grid; place-items:center; font-family:var(--calli); font-size:21px; color:var(--red-deep);
+    background:radial-gradient(circle,rgba(232,217,168,.5),rgba(250,247,236,.4))}
+  .collItem.locked{opacity:.45}
+  .collItem.locked .glyph{border-color:var(--line); color:var(--ink-soft); background:none}
+  .collItem b{font-family:var(--calli); font-weight:400; font-size:19px; display:block; line-height:1.2}
+  .collItem span{font-size:12px; color:var(--ink-soft); line-height:1.5; display:block}
+  /* quests + achievements */
+  .questRow{display:flex; align-items:center; gap:12px; padding:10px 4px; border-bottom:1px dashed var(--line); flex-wrap:wrap}
+  .questRow .qName{font-family:var(--calli); font-size:21px; min-width:118px}
+  .questRow .qDesc{flex:1 1 200px; font-size:14px; color:var(--ink-soft); line-height:1.6}
+  .questRow .qProg{font-weight:700; font-size:14px; white-space:nowrap}
+  .sealGrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:10px; margin-top:6px}
+  .sealItem{display:flex; gap:10px; align-items:center; border:1px solid var(--line); border-radius:6px;
+    padding:10px 12px; background:rgba(255,253,246,.65)}
+  .sealItem .stamp{flex:0 0 auto; width:44px; height:44px; border-radius:5px; display:grid; place-items:center;
+    font-family:var(--calli); font-size:15px; line-height:1.15; text-align:center; transform:rotate(-4deg);
+    border:1.5px solid var(--line); color:var(--ink-soft); background:transparent}
+  .sealItem.got .stamp{background:var(--red); color:#f7ead9; border-color:var(--red-deep);
+    box-shadow:inset 0 0 0 1.5px rgba(247,234,217,.55)}
+  .sealItem.locked{opacity:.5}
+  .sealItem b{font-family:var(--calli); font-weight:400; font-size:18px; display:block; line-height:1.2}
+  .sealItem span{font-size:12px; color:var(--ink-soft); line-height:1.5; display:block}
+  .panelSec{font-family:var(--calli); font-size:24px; margin:18px 0 4px; display:flex; align-items:center; gap:10px}
+  .panelSec .sealSm{background:var(--red); color:#f7ead9; font-size:12px; padding:2px 6px; border-radius:3px}
+
+  /* SVG motion */
+  .cloudDrift{animation:drift 46s ease-in-out infinite alternate}
+  .cloudDrift2{animation:drift 64s ease-in-out infinite alternate-reverse}
+  .mistBand{animation:drift 80s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:translateX(-26px)}to{transform:translateX(46px)}}
+  .auraRing{transform-box:fill-box; transform-origin:center; animation:auraBreathe 4.6s ease-in-out infinite}
+  .auraRing2{transform-box:fill-box; transform-origin:center; animation:auraBreathe 4.6s ease-in-out -2.3s infinite}
+  @keyframes auraBreathe{0%,100%{transform:scale(.92); opacity:.35}50%{transform:scale(1.1); opacity:.8}}
+  .breath{animation:breath 4.6s ease-in-out infinite}
+  @keyframes breath{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}
+  .smokePuff{transform-box:fill-box; transform-origin:center; opacity:0; animation:smokeUp 5.2s ease-out infinite}
+  @keyframes smokeUp{0%{opacity:0; transform:translateY(0) scale(.55)}
+    22%{opacity:.5}100%{opacity:0; transform:translateY(-92px) translateX(20px) scale(1.9)}}
+  .craneFly{animation:craneAcross 85s linear infinite}
+  @keyframes craneAcross{0%{transform:translate(-140px,120px)}55%{transform:translate(880px,74px)}
+    100%{transform:translate(1760px,110px)}}
+  .craneBob{animation:bob 2.8s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .petalDrift{animation:petalDrift 9s ease-in-out infinite}
+  @keyframes petalDrift{0%{transform:translate(0,0) rotate(0deg); opacity:0}
+    12%{opacity:.85}88%{opacity:.7}100%{transform:translate(-130px,120px) rotate(260deg); opacity:0}}
+  .furnaceGlow{animation:glowPulse 2.2s ease-in-out infinite}
+  @keyframes glowPulse{0%,100%{opacity:.55}50%{opacity:.95}}
+  #pineL,#pineR{transform-box:fill-box; transform-origin:50% 100%}
+  #pineL{animation:sway 7s ease-in-out infinite}
+  #pineR{animation:sway 8.4s ease-in-out -3s infinite}
+  @keyframes sway{0%,100%{transform:rotate(-.55deg)}50%{transform:rotate(.65deg)}}
+  .waterfall{stroke-dasharray:14 10; animation:falls 1.15s linear infinite}
+  @keyframes falls{to{stroke-dashoffset:-24}}
+  #swordOrbit{transform-box:view-box; transform-origin:800px 222px; animation:orbit 16s linear infinite}
+  @keyframes orbit{to{transform:rotate(360deg)}}
+  #coreGlow{animation:corePulse 3.2s ease-in-out infinite}
+  @keyframes corePulse{0%,100%{opacity:.35}50%{opacity:.9}}
+  .lantern{animation:lanternFlicker 2.8s ease-in-out infinite}
+  @keyframes lanternFlicker{0%,100%{opacity:.75}45%{opacity:1}60%{opacity:.6}}
+  .discipleA{animation:walkA 34s ease-in-out infinite alternate}
+  .discipleB{animation:walkB 44s ease-in-out infinite alternate}
+  @keyframes walkA{from{transform:translate(430px,548px)}to{transform:translate(1080px,548px)}}
+  @keyframes walkB{from{transform:translate(1140px,566px) scale(-1,1)}to{transform:translate(520px,566px) scale(-1,1)}}
+  .bobWalk{animation:bobWalk .62s ease-in-out infinite}
+  @keyframes bobWalk{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  .foxWander{animation:foxPath 52s ease-in-out infinite alternate}
+  @keyframes foxPath{0%{transform:translate(300px,578px)}45%{transform:translate(760px,586px)}100%{transform:translate(1240px,576px)}}
+  .foxTail{transform-box:fill-box; transform-origin:100% 60%; animation:tailWag 2.6s ease-in-out infinite}
+  @keyframes tailWag{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(8deg)}}
+  .foxEars{transform-box:fill-box; transform-origin:50% 100%; animation:earTwitch 5.5s ease-in-out infinite}
+  @keyframes earTwitch{0%,88%,100%{transform:rotate(0deg)}92%{transform:rotate(-7deg)}96%{transform:rotate(5deg)}}
+  #arrayRing ellipse{stroke-dasharray:7 6; animation:runeFlow 9s linear infinite}
+  @keyframes runeFlow{to{stroke-dashoffset:-130}}
+  .robeSway{transform-box:fill-box; transform-origin:50% 0%; animation:robeSway 5.6s ease-in-out infinite}
+  @keyframes robeSway{0%,100%{transform:rotate(-.5deg)}50%{transform:rotate(.5deg)}}
+  .bannerSway{transform-box:fill-box; transform-origin:50% 0%; animation:robeSway 6.4s ease-in-out infinite}
+  body.wallpaper{background:transparent}
+  body.wallpaper #sceneWrap{background:linear-gradient(180deg,rgba(244,240,227,.55),rgba(244,240,227,.88) 78%,rgba(236,229,210,.95))}
+  body.wallpaper #bar{background:linear-gradient(180deg,rgba(248,244,232,.92),rgba(236,229,210,.96))}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important; transition:none !important}
+    #splash.show{opacity:1} #splash.show .stamp{opacity:1; transform:rotate(-6deg) scale(1)}
+    .floatGain,.critSeal{opacity:1}
+    #toast{transform:translate(-50%,0)}
+  }
+  /* short strip window (~220-300px tall) */
+  @media (max-height:430px){
+    #bar{padding:6px 14px 8px; gap:12px}
+    #realmName{font-size:28px} #realmStage{font-size:18px}
+    #progressText{font-size:11.5px; margin-top:2px}
+    .barBtn{font-size:17px; padding:5px 12px}
+    #tunaBtn{width:64px; height:64px; font-size:21px; left:14px; bottom:10px}
+    #comboTag{left:20px; bottom:80px; font-size:16px}
+    #sectMark{top:8px; left:12px} #sectMark .vname{font-size:20px} #sectMark .seal{margin-top:46px}
+    .res{font-size:12.5px} .res .dot{width:17px; height:17px; font-size:10px}
+    #seasonTag{display:none}
+    #goalScroll{top:8px; font-size:12.5px; padding:4px 16px 5px}
+    #goalScroll b{font-size:15px}
+    #toast{top:48px}
+    #panel{max-height:80vh}
+    #barMeta{display:none}
+  }
+  /* narrow / phone */
+  @media (max-width:640px){
+    #bar{padding:9px 12px 12px; gap:10px}
+    #realmBox{min-width:0; flex-basis:100%}
+    #realmName{font-size:33px}
+    #barBtns{flex:1 1 100%}
+    .barBtn{flex:1 1 30%; padding:8px 4px; font-size:19px}
+    #boostCard{flex:1 1 100%}
+    #barMeta{margin-left:0; flex-direction:row; gap:10px; align-items:center}
+    #tunaBtn{width:78px; height:78px; font-size:25px; left:16px; bottom:16px}
+    #comboTag{left:22px; bottom:100px}
+    #sectMark{left:9px; top:8px; gap:6px} #sectMark .vname{font-size:19px; letter-spacing:.24em}
+    #sectMark .seal{font-size:11px; margin-top:42px; padding:5px 2px 7px}
+    #resources{right:10px; top:10px}
+    #seasonTag{display:none}
+    #goalScroll{top:10px; left:45%; max-width:43vw; font-size:12.5px; padding:6px 13px 7px}
+    #toast{top:84px}
+    #eventCard{right:10px; left:10px; width:auto; bottom:106px}
+  }
+</style>
+</head>
+<body>
+
+<div id="sceneWrap">
+  <svg id="scene" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid meet" aria-label="雲海仙山，修士於崖頂打坐">
+    <defs>
+      <linearGradient id="peakFar" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#9db3ac" stop-opacity=".75"/>
+        <stop offset="1" stop-color="#c3cfc6" stop-opacity=".25"/>
+      </linearGradient>
+      <linearGradient id="peakMid" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#6f857e" stop-opacity=".9"/>
+        <stop offset="1" stop-color="#a7b8ad" stop-opacity=".45"/>
+      </linearGradient>
+      <linearGradient id="peakNear" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#54655e"/>
+        <stop offset="1" stop-color="#8b9c90" stop-opacity=".7"/>
+      </linearGradient>
+      <linearGradient id="cliffInk" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#5d665e"/>
+        <stop offset=".55" stop-color="#7e877a"/>
+        <stop offset="1" stop-color="#aeb4a4" stop-opacity=".5"/>
+      </linearGradient>
+      <linearGradient id="robeGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fbf8ef"/>
+        <stop offset="1" stop-color="#ddd6c2"/>
+      </linearGradient>
+      <radialGradient id="auraGrad" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#e8d9a8" stop-opacity=".5"/>
+        <stop offset=".7" stop-color="#e8d9a8" stop-opacity=".14"/>
+        <stop offset="1" stop-color="#e8d9a8" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="soft2" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.2"/></filter>
+      <filter id="soft5" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="5"/></filter>
+      <filter id="paperTex"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 .45  0 0 0 0 .42  0 0 0 0 .34  0 0 0 .05 0"/></filter>
+      <!-- pine needle fan: layered strokes, no lollipop blobs -->
+      <g id="needleFan" fill="none" stroke-linecap="round">
+        <g stroke="#3f5045" stroke-width="2.6">
+          <path d="M0 0 L-46 -4 M0 0 L-42 -15 M0 0 L-31 -25 M0 0 L-16 -31 M0 0 L0 -33 M0 0 L16 -31 M0 0 L31 -25 M0 0 L42 -15 M0 0 L46 -4"/>
+        </g>
+        <g stroke="#5d7263" stroke-width="2">
+          <path d="M0 -3 L-36 -12 M0 -3 L-24 -22 M0 -3 L-9 -28 M0 -3 L7 -28 M0 -3 L22 -22 M0 -3 L35 -12"/>
+        </g>
+        <g stroke="#7d9180" stroke-width="1.6">
+          <path d="M0 -7 L-26 -17 M0 -7 L-12 -24 M0 -7 L3 -25 M0 -7 L17 -20 M0 -7 L27 -14"/>
+        </g>
+      </g>
+      <!-- 皴法 texture strokes for peaks -->
+      <g id="cun" fill="none" stroke="#2f3d36" stroke-width="2.1" stroke-linecap="round" opacity=".3">
+        <path d="M0 0 L26 34 M18 -6 L42 26 M-16 8 L8 40 M36 -2 L56 26 M-30 20 L-8 48 M52 12 L70 36"/>
+        <path d="M6 22 L28 50 M30 18 L50 44" opacity=".7"/>
+      </g>
+      <path id="farPeakPath" fill="url(#peakFar)" d="M-40 470 L90 210 L150 320 L255 130 L340 330 L430 180 L520 360 L620 150 L705 340 L800 200 L895 370 L985 140 L1080 350 L1175 190 L1265 360 L1360 160 L1450 340 L1540 220 L1640 400 L1640 600 L-40 600 Z"/>
+    </defs>
+
+    <!-- night sky (opacity driven by real clock) -->
+    <g id="nightSky" opacity="0">
+      <circle cx="1330" cy="92" r="34" fill="#f2ecd8"/>
+      <circle cx="1318" cy="84" r="30" fill="#e6dfc9" opacity=".55"/>
+      <g fill="#f7f2df">
+        <circle cx="180" cy="70" r="2.4"/><circle cx="420" cy="44" r="1.8"/><circle cx="640" cy="88" r="2.2"/>
+        <circle cx="880" cy="52" r="1.7"/><circle cx="1080" cy="96" r="2.3"/><circle cx="1230" cy="48" r="1.6"/>
+        <circle cx="1460" cy="150" r="2"/><circle cx="300" cy="130" r="1.6"/><circle cx="980" cy="140" r="1.5"/>
+        <circle cx="60" cy="160" r="1.9"/><circle cx="1540" cy="70" r="2.2"/><circle cx="740" cy="120" r="1.4"/>
+      </g>
+    </g>
+    <!-- far peaks (cloned sideways so strip windows stay filled) -->
+    <g filter="url(#soft5)" opacity=".8">
+      <use href="#farPeakPath" transform="translate(-1590 26)" opacity=".55"/>
+      <use href="#farPeakPath"/>
+      <use href="#farPeakPath" transform="translate(1590 26)" opacity=".55"/>
+    </g>
+    <g class="mistBand" opacity=".4" fill="#fbf8ef" filter="url(#soft5)">
+      <ellipse cx="500" cy="368" rx="520" ry="24"/><ellipse cx="1250" cy="392" rx="480" ry="22"/>
+    </g>
+    <!-- mid peaks with 皴法 -->
+    <g filter="url(#soft2)">
+      <path fill="url(#peakMid)" d="M-40 520 L120 300 L205 420 L330 230 L430 440 L545 270 L650 450 L770 250 L875 450 L990 280 L1100 460 L1220 260 L1330 450 L1445 300 L1540 440 L1640 340 L1640 600 L-40 600 Z"/>
+      <path fill="none" stroke="#42534c" stroke-width="2" opacity=".35"
+        d="M330 230 L400 380 M770 250 L840 400 M1220 260 L1285 405 M545 270 L600 390 M990 280 L1050 400"/>
+    </g>
+    <g>
+      <use href="#cun" transform="translate(318 258)"/>
+      <use href="#cun" transform="translate(758 278) scale(-1 1)"/>
+      <use href="#cun" transform="translate(1208 288)"/>
+      <use href="#cun" transform="translate(533 298) scale(.85)"/>
+      <use href="#cun" transform="translate(978 308) scale(-.85 .85)"/>
+      <use href="#cun" transform="translate(1433 328) scale(.8)"/>
+      <use href="#cun" transform="translate(108 328) scale(.8)"/>
+    </g>
+    <!-- drifting clouds / mist bands -->
+    <g class="cloudDrift" opacity=".5" fill="#fbf8ef" filter="url(#soft5)">
+      <ellipse cx="330" cy="330" rx="190" ry="26"/><ellipse cx="430" cy="312" rx="120" ry="20"/>
+      <ellipse cx="1250" cy="300" rx="210" ry="24"/><ellipse cx="1150" cy="282" rx="110" ry="17"/>
+    </g>
+    <g class="cloudDrift2" opacity=".42" fill="#fbf8ef" filter="url(#soft5)">
+      <ellipse cx="800" cy="420" rx="300" ry="30"/><ellipse cx="150" cy="450" rx="200" ry="24"/>
+      <ellipse cx="1480" cy="440" rx="220" ry="26"/>
+    </g>
+    <g class="mistBand" opacity=".35" fill="#fbf8ef" filter="url(#soft5)" style="animation-delay:-30s">
+      <ellipse cx="800" cy="486" rx="640" ry="26"/>
+    </g>
+
+    <!-- crane -->
+    <g class="craneFly"><g class="craneBob" fill="none" stroke="#3d4541" stroke-width="3" stroke-linecap="round">
+      <path d="M0 0 Q16 -13 34 -4 Q52 -14 68 -2"/>
+      <path d="M34 -4 L44 6 M30 -3 L24 8" stroke-width="2.4"/>
+      <circle cx="70" cy="-3" r="3.4" fill="#3d4541" stroke="none"/>
+      <circle cx="71" cy="-6" r="1.8" fill="#a83a2c" stroke="none"/>
+    </g></g>
+
+    <!-- LEFT: sect pavilion on peak -->
+    <g id="pavilion" transform="translate(215 -20)">
+      <ellipse cx="140" cy="492" rx="150" ry="20" fill="#3d4541" opacity=".14"/>
+      <path fill="url(#peakNear)" d="M-30 600 L40 420 L95 330 L150 300 L215 330 L260 430 L300 600 Z"/>
+      <path fill="none" stroke="#333b36" stroke-width="2.4" opacity=".5"
+        d="M95 330 L80 470 M150 305 L150 480 M215 330 L235 470 M60 400 L120 380 M180 385 L245 405"/>
+      <use href="#cun" transform="translate(96 356) scale(.8)"/>
+      <use href="#cun" transform="translate(196 360) scale(-.7 .7)"/>
+      <g stroke="#333b36" stroke-width="2.2">
+        <rect x="118" y="252" width="64" height="48" fill="#efe9d8"/>
+        <path d="M104 254 Q150 232 196 254 L186 242 Q150 226 114 242 Z" fill="#46524b"/>
+        <rect x="130" y="212" width="40" height="32" fill="#f4efe0"/>
+        <path d="M116 214 Q150 194 184 214 L175 203 Q150 189 125 203 Z" fill="#3d4a43"/>
+        <rect x="141" y="180" width="18" height="20" fill="#f4efe0"/>
+        <path d="M128 182 Q150 166 172 182 L164 172 Q150 161 136 172 Z" fill="#333f39"/>
+        <line x1="150" y1="161" x2="150" y2="146"/>
+        <path d="M132 300 L132 262 M150 300 L150 262 M168 300 L168 262" stroke-width="1.6" opacity=".7"/>
+      </g>
+      <!-- visual tiers: banners + lantern strings as the sect grows -->
+      <g id="pavBanners" opacity="0">
+        <g class="bannerSway">
+          <rect x="100" y="252" width="15" height="52" fill="#a83a2c"/>
+          <text x="107.5" y="274" text-anchor="middle" font-size="13" fill="#f7ead9" font-family="var(--calli)">修</text>
+          <text x="107.5" y="294" text-anchor="middle" font-size="13" fill="#f7ead9" font-family="var(--calli)">行</text>
+        </g>
+        <g class="bannerSway" style="animation-delay:-2.4s">
+          <rect x="185" y="252" width="15" height="52" fill="#a83a2c"/>
+          <text x="192.5" y="274" text-anchor="middle" font-size="13" fill="#f7ead9" font-family="var(--calli)">長</text>
+          <text x="192.5" y="294" text-anchor="middle" font-size="13" fill="#f7ead9" font-family="var(--calli)">生</text>
+        </g>
+      </g>
+      <g id="lanterns" opacity="0">
+        <circle class="lantern" cx="112" cy="262" r="7" fill="#e8a04c"/>
+        <circle class="lantern" cx="188" cy="262" r="7" fill="#e8a04c" style="animation-delay:-1.2s"/>
+        <circle cx="112" cy="262" r="16" fill="#e8a04c" opacity=".22"/>
+        <circle cx="188" cy="262" r="16" fill="#e8a04c" opacity=".22"/>
+      </g>
+      <g id="pavLanterns2" opacity="0">
+        <path d="M118 244 Q150 232 182 244" fill="none" stroke="#6d5836" stroke-width="1.6"/>
+        <circle class="lantern" cx="132" cy="244" r="5" fill="#e8a04c"/>
+        <circle class="lantern" cx="150" cy="240" r="5" fill="#d97b4a" style="animation-delay:-.8s"/>
+        <circle class="lantern" cx="168" cy="244" r="5" fill="#e8a04c" style="animation-delay:-1.7s"/>
+        <circle cx="150" cy="240" r="12" fill="#e8a04c" opacity=".2"/>
+      </g>
+      <rect x="143" y="216" width="14" height="24" fill="#a83a2c"/>
+      <text x="150" y="233" text-anchor="middle" font-size="11" fill="#f7ead9" font-family="var(--calli)">鶴</text>
+    </g>
+
+    <!-- RIGHT: herb terraces + furnace -->
+    <g id="terraces" transform="translate(-150 -118)">
+      <ellipse cx="1370" cy="592" rx="210" ry="22" fill="#3d4541" opacity=".14"/>
+      <path fill="url(#peakNear)" opacity=".92" d="M1180 600 L1245 445 L1330 400 L1440 405 L1520 460 L1560 600 Z"/>
+      <use href="#cun" transform="translate(1262 452) scale(.75)"/>
+      <use href="#cun" transform="translate(1470 458) scale(-.7 .7)"/>
+      <g id="terraceRows" stroke="#42534c" fill="none" stroke-width="2.2" opacity=".8">
+        <path d="M1252 470 Q1360 438 1478 462"/>
+        <path d="M1240 505 Q1362 472 1496 500"/>
+        <path d="M1232 542 Q1365 508 1512 538"/>
+        <path d="M1270 438 Q1365 414 1452 432" opacity=".55"/>
+      </g>
+      <g id="herbDots" fill="#5d7a5a"></g>
+      <g id="terraceLanterns" opacity="0">
+        <path d="M1286 486 L1286 452 M1452 478 L1452 446" stroke="#4a3f30" stroke-width="3" stroke-linecap="round"/>
+        <circle class="lantern" cx="1286" cy="446" r="6.5" fill="#e8a04c"/>
+        <circle class="lantern" cx="1452" cy="440" r="6.5" fill="#e8a04c" style="animation-delay:-1.4s"/>
+        <circle cx="1286" cy="446" r="15" fill="#e8a04c" opacity=".2"/>
+        <circle cx="1452" cy="440" r="15" fill="#e8a04c" opacity=".2"/>
+      </g>
+    </g>
+    <g id="furnace" transform="translate(1268 292)">
+      <g id="furnaceSmoke">
+        <g fill="#cfd6cd" class="smokePuff"><circle cx="0" cy="-58" r="13"/></g>
+        <g fill="#cfd6cd" class="smokePuff" style="animation-delay:-1.7s"><circle cx="4" cy="-58" r="16"/></g>
+        <g fill="#d8ddd4" class="smokePuff" style="animation-delay:-3.4s"><circle cx="-3" cy="-58" r="11"/></g>
+      </g>
+      <g id="furnaceBody">
+        <ellipse cx="0" cy="40" rx="52" ry="9" fill="#3d4541" opacity=".28"/>
+        <path d="M-38 -6 Q-42 30 -16 38 L16 38 Q42 30 38 -6 Q20 -16 0 -16 Q-20 -16 -38 -6 Z"
+          fill="#5c665e" stroke="#333b36" stroke-width="2.4"/>
+        <path d="M-30 -14 Q0 -34 30 -14 Q14 -22 0 -22 Q-14 -22 -30 -14 Z" fill="#46524b" stroke="#333b36" stroke-width="2"/>
+        <circle cx="0" cy="-30" r="6" fill="#a83a2c" stroke="#333b36" stroke-width="1.6"/>
+        <path d="M-26 36 L-32 52 M26 36 L32 52 M0 39 L0 54" stroke="#333b36" stroke-width="4" stroke-linecap="round"/>
+        <g id="furnaceGlowG">
+          <ellipse class="furnaceGlow" cx="0" cy="14" rx="17" ry="11" fill="#d97b4a"/>
+          <ellipse cx="0" cy="15" rx="9" ry="6" fill="#f0b26b"/>
+        </g>
+        <path d="M-38 2 Q-52 -4 -50 -18 M38 2 Q52 -4 50 -18" fill="none" stroke="#333b36" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M-34 22 Q0 32 34 22" fill="none" stroke="#333b36" stroke-width="1.6" opacity=".5"/>
+      </g>
+      <text id="furnaceGhostLabel" x="0" y="78" text-anchor="middle" font-size="21" font-weight="700" fill="#333b36" stroke="#f4f0e3" stroke-width="3.5" style="paint-order:stroke"
+        font-family="var(--calli)" opacity="0">煉丹爐 · 未建</text>
+    </g>
+
+    <!-- CENTRE: cliff + cultivator -->
+    <g id="centreCliff">
+      <ellipse cx="800" cy="578" rx="240" ry="26" fill="#3d4541" opacity=".13"/>
+      <path fill="url(#cliffInk)" d="M600 600 L645 400 L672 322 L700 298 L900 298 L930 322 L958 405 L1005 600 Z"/>
+      <path fill="none" stroke="#2f3631" stroke-width="2.6" opacity=".55"
+        d="M700 302 L688 470 M752 300 L748 540 M812 300 L820 500 M868 300 L886 470 M672 330 L640 450 M930 330 L962 455"/>
+      <path fill="none" stroke="#2f3631" stroke-width="1.8" opacity=".35"
+        d="M690 400 L760 385 M800 440 L890 425 M700 500 L790 488"/>
+      <use href="#cun" transform="translate(706 348) scale(.9)"/>
+      <use href="#cun" transform="translate(892 352) scale(-.9 .9)"/>
+      <use href="#cun" transform="translate(764 452) scale(.8)"/>
+      <ellipse cx="800" cy="300" rx="118" ry="13" fill="#79836f" opacity=".8"/>
+      <g id="arrayRing" opacity="0" fill="none" stroke="#b08d4f">
+        <ellipse cx="800" cy="302" rx="104" ry="12" stroke-width="2"/>
+        <ellipse cx="800" cy="302" rx="80" ry="9" stroke-width="1.4" stroke-dasharray="7 6"/>
+      </g>
+    </g>
+
+    <!-- waterfall -->
+    <g opacity=".8" fill="none" stroke-linecap="round">
+      <path class="waterfall" d="M668 330 Q650 420 656 520" stroke="#cfe0da" stroke-width="7"/>
+      <path class="waterfall" d="M682 336 Q668 425 674 515" stroke="#eef4ee" stroke-width="3.4" style="animation-delay:-.5s"/>
+      <ellipse cx="662" cy="528" rx="30" ry="7" fill="#eef4ee" stroke="none" opacity=".65"/>
+    </g>
+    <!-- pines: layered needle fans on gnarled branches -->
+    <g id="pineL">
+      <path d="M672 300 Q664 240 676 196 Q682 172 672 150" fill="none" stroke="#3a423c" stroke-width="6" stroke-linecap="round"/>
+      <path d="M674 205 Q640 192 612 198 M675 178 Q706 162 734 168 M672 152 Q646 138 622 142" fill="none" stroke="#3a423c" stroke-width="3.4" stroke-linecap="round"/>
+      <use href="#needleFan" transform="translate(606 202)"/>
+      <use href="#needleFan" transform="translate(740 172) scale(-1.05 1)"/>
+      <use href="#needleFan" transform="translate(618 146) scale(.85)"/>
+      <use href="#needleFan" transform="translate(680 138) scale(.72)"/>
+      <use href="#needleFan" transform="translate(648 178) scale(.6)" opacity=".85"/>
+    </g>
+    <g id="pineR">
+      <path d="M928 300 Q938 238 926 192 Q920 168 932 146" fill="none" stroke="#3a423c" stroke-width="6" stroke-linecap="round"/>
+      <path d="M927 200 Q962 186 990 194 M928 174 Q898 158 870 164 M932 148 Q958 134 982 140" fill="none" stroke="#3a423c" stroke-width="3.4" stroke-linecap="round"/>
+      <use href="#needleFan" transform="translate(996 200) scale(-1 1)"/>
+      <use href="#needleFan" transform="translate(864 168) scale(1.02 1)"/>
+      <use href="#needleFan" transform="translate(986 144) scale(-.85 .85)"/>
+      <use href="#needleFan" transform="translate(924 134) scale(.7)"/>
+      <use href="#needleFan" transform="translate(954 176) scale(-.6 .6)" opacity=".85"/>
+    </g>
+
+    <!-- plum branch with red blossom -->
+    <g id="plum">
+      <path d="M1008 380 Q1052 340 1046 296 Q1042 268 1064 246" fill="none" stroke="#3a3430" stroke-width="4" stroke-linecap="round"/>
+      <path d="M1048 322 Q1082 306 1104 312 M1052 282 Q1024 262 1002 266" fill="none" stroke="#3a3430" stroke-width="2.6" stroke-linecap="round"/>
+      <g fill="#b84a3e">
+        <circle cx="1064" cy="244" r="6"/><circle cx="1048" cy="262" r="5"/><circle cx="1106" cy="311" r="5.5"/>
+        <circle cx="1086" cy="300" r="4.5"/><circle cx="1000" cy="265" r="5"/><circle cx="1022" cy="254" r="4"/>
+        <circle cx="1058" cy="292" r="4.5"/><circle cx="1036" cy="330" r="4"/>
+      </g>
+      <g fill="#c96a5c" class="petalDrift"><ellipse cx="1060" cy="270" rx="6" ry="4"/></g>
+      <g fill="#c96a5c" class="petalDrift" style="animation-delay:-4.5s"><ellipse cx="1096" cy="316" rx="5.5" ry="3.6"/></g>
+    </g>
+
+    <!-- aura + cultivator (back view) -->
+    <circle cx="800" cy="222" r="118" fill="url(#auraGrad)"/>
+    <ellipse class="auraRing" cx="800" cy="226" rx="86" ry="80" fill="none" stroke="#b08d4f" stroke-width="2.4"/>
+    <ellipse class="auraRing2" cx="800" cy="226" rx="64" ry="59" fill="none" stroke="#c9a86a" stroke-width="1.6"/>
+    <circle id="coreGlow" cx="800" cy="228" r="26" fill="url(#auraGrad)" opacity="0"/>
+    <g id="swordOrbit" opacity="0">
+      <g transform="translate(902 222) rotate(38)">
+        <path d="M0 -34 L5 8 L0 16 L-5 8 Z" fill="#dfe6e2" stroke="#46524b" stroke-width="1.8"/>
+        <rect x="-11" y="16" width="22" height="4.6" rx="2" fill="#b08d4f"/>
+        <rect x="-2.6" y="20" width="5.2" height="15" rx="2.4" fill="#5c4632"/>
+        <circle cx="0" cy="39" r="3.6" fill="#a83a2c"/>
+        <path d="M0 42 Q6 56 0 68" fill="none" stroke="#a83a2c" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+    </g>
+    <g id="cultivator" class="breath">
+      <ellipse cx="800" cy="302" rx="70" ry="10" fill="#2f3631" opacity=".28"/>
+      <!-- crossed-leg robe base with hem folds -->
+      <path d="M726 300 Q738 260 800 256 Q862 260 874 300 Q838 312 800 312 Q762 312 726 300 Z"
+        fill="url(#robeGrad)" stroke="#3a423c" stroke-width="2.6"/>
+      <path d="M744 298 Q772 282 800 282 Q828 282 856 298" fill="none" stroke="#b6ab8e" stroke-width="1.8"/>
+      <path d="M762 304 Q786 292 800 292 Q814 292 838 304" fill="none" stroke="#c4b998" stroke-width="1.5"/>
+      <!-- torso / back -->
+      <path d="M756 268 Q752 206 776 182 Q800 168 824 182 Q848 206 844 268 Q822 278 800 278 Q778 278 756 268 Z"
+        fill="url(#robeGrad)" stroke="#3a423c" stroke-width="2.6"/>
+      <!-- robe folds down the back -->
+      <path d="M778 196 Q774 228 778 258 M822 196 Q826 228 822 258 M800 204 L800 250" fill="none" stroke="#c9bfa4" stroke-width="1.7"/>
+      <path d="M766 214 Q762 240 766 262 M834 214 Q838 240 834 262" fill="none" stroke="#d5cbb2" stroke-width="1.5"/>
+      <!-- wide sleeves resting on knees -->
+      <path d="M762 212 Q730 238 734 274 Q752 286 768 274 Q760 242 762 212 Z" fill="#e9e2cf" stroke="#3a423c" stroke-width="2.2"/>
+      <path d="M838 212 Q870 238 866 274 Q848 286 832 274 Q840 242 838 212 Z" fill="#e9e2cf" stroke="#3a423c" stroke-width="2.2"/>
+      <path d="M748 240 Q744 258 748 272 M852 240 Q856 258 852 272" fill="none" stroke="#c4b998" stroke-width="1.5"/>
+      <!-- sash with knot and flowing ribbons -->
+      <path d="M758 252 Q800 264 842 252 L842 262 Q800 274 758 262 Z" fill="#8a7a52" opacity=".85"/>
+      <circle cx="800" cy="262" r="5.5" fill="#6d5c3a"/>
+      <g class="robeSway">
+        <path d="M796 266 Q788 288 792 306 Q798 292 800 268 Z" fill="#a83a2c" opacity=".88"/>
+        <path d="M804 266 Q812 288 808 306 Q802 292 800 268 Z" fill="#8c2f23" opacity=".88"/>
+      </g>
+      <!-- back collar -->
+      <path d="M780 176 Q800 192 820 176 L814 186 Q800 196 786 186 Z" fill="#e3dbc6" stroke="#3a423c" stroke-width="1.8"/>
+      <!-- head from behind: ears, hair mass, topknot, hairpin -->
+      <circle cx="781" cy="160" r="4.6" fill="#e8cdb2" stroke="#3a423c" stroke-width="1.8"/>
+      <circle cx="819" cy="160" r="4.6" fill="#e8cdb2" stroke="#3a423c" stroke-width="1.8"/>
+      <circle cx="800" cy="158" r="19" fill="#e8cdb2" stroke="#3a423c" stroke-width="2.4"/>
+      <path d="M781 158 Q780 132 800 130 Q820 132 819 158 Q818 172 810 178 Q800 172 790 178 Q782 172 781 158 Z" fill="#33302c"/>
+      <path d="M788 140 Q800 134 812 140 M786 152 Q800 146 814 152" fill="none" stroke="#4c4842" stroke-width="1.6"/>
+      <circle cx="800" cy="126" r="8.5" fill="#33302c"/>
+      <path d="M794 121 Q800 117 806 121" fill="none" stroke="#4c4842" stroke-width="1.6"/>
+      <line x1="784" y1="122" x2="818" y2="131" stroke="#a83a2c" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="820" cy="131.5" r="3" fill="#b08d4f"/>
+    </g>
+    <rect id="cultHit" x="700" y="100" width="200" height="215" fill="transparent" style="cursor:pointer"
+      tabindex="0" role="button" aria-label="吐納，點擊或按 Enter 獲得靈氣">
+      <title>吐納</title>
+    </rect>
+
+    <!-- disciples carrying baskets -->
+    <g id="disciples" opacity="0">
+      <g class="discipleA"><g class="bobWalk">
+        <path d="M-9 0 Q-7 -26 0 -30 Q7 -26 9 0 Q0 3 -9 0Z" fill="#7d918c" stroke="#3a423c" stroke-width="1.8"/>
+        <circle cx="0" cy="-36" r="6.4" fill="#e8cdb2" stroke="#3a423c" stroke-width="1.6"/>
+        <circle cx="0" cy="-43" r="3.2" fill="#33302c"/>
+        <path d="M8 -22 Q20 -18 22 -8" fill="none" stroke="#3a423c" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M15 -9 L30 -9 L27 3 L18 3Z" fill="#a98a5a" stroke="#6d5836" stroke-width="1.6"/>
+        <circle cx="20" cy="-11" r="3.4" fill="#5d7a5a"/><circle cx="26" cy="-11" r="3" fill="#6d8a62"/>
+      </g></g>
+      <g class="discipleB"><g class="bobWalk" style="animation-delay:-.3s">
+        <path d="M-8 0 Q-6 -23 0 -27 Q6 -23 8 0 Q0 3 -8 0Z" fill="#a9bab2" stroke="#3a423c" stroke-width="1.8"/>
+        <circle cx="0" cy="-32" r="5.8" fill="#e8cdb2" stroke="#3a423c" stroke-width="1.6"/>
+        <circle cx="0" cy="-38" r="3" fill="#33302c"/>
+        <path d="M8 -19 Q19 -15 21 -6" fill="none" stroke="#3a423c" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M14 -7 L28 -7 L25 4 L17 4Z" fill="#a98a5a" stroke="#6d5836" stroke-width="1.6"/>
+        <circle cx="21" cy="-9" r="3.6" fill="#d9c9a0"/>
+      </g></g>
+    </g>
+    <!-- spirit fox with idle tail / ear motion -->
+    <g id="fox" opacity="0"><g class="foxWander">
+      <g class="foxTail">
+        <path d="M-16 -10 Q-36 -18 -40 -2 Q-29 5 -15 -2Z" fill="#f2ecdc" stroke="#8a8272" stroke-width="1.7"/>
+        <path d="M-34 -8 Q-38 -3 -34 1" fill="none" stroke="#c9bfa4" stroke-width="1.6"/>
+      </g>
+      <ellipse cx="0" cy="-8" rx="17" ry="8.5" fill="#e8e2d2" stroke="#8a8272" stroke-width="1.7"/>
+      <circle cx="17" cy="-14" r="7" fill="#f2ecdc" stroke="#8a8272" stroke-width="1.7"/>
+      <g class="foxEars">
+        <path d="M12 -20 L13 -29 L18 -21 M19 -21 L23 -29 L24 -19" fill="#f2ecdc" stroke="#8a8272" stroke-width="1.6"/>
+        <path d="M14 -22 L14.6 -26 L16.4 -22.4 M21 -22.4 L22.4 -26 L23 -21.6" fill="#d9a08e"/>
+      </g>
+      <circle cx="20" cy="-14" r="1.5" fill="#33302c"/>
+      <path d="M-10 0 L-10 7 M10 0 L10 7" stroke="#8a8272" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="17" cy="-22" r="2.2" fill="#a83a2c"/>
+    </g></g>
+    <!-- lower scene for vertical (phone) composition -->
+    <g id="lowerScene">
+      <g filter="url(#soft5)" opacity=".55">
+        <path fill="url(#peakFar)" d="M380 920 L520 700 L610 800 L720 660 L830 810 L940 690 L1050 820 L1140 720 L1240 920 Z"/>
+      </g>
+      <g opacity=".5" fill="#fbf8ef" filter="url(#soft5)">
+        <ellipse cx="800" cy="700" rx="420" ry="34"/><ellipse cx="620" cy="790" rx="340" ry="30"/>
+        <ellipse cx="980" cy="860" rx="380" ry="34"/>
+      </g>
+    </g>
+    <!-- foreground mist -->
+    <g opacity=".55" fill="#fbf8ef" filter="url(#soft5)">
+      <ellipse cx="420" cy="560" rx="380" ry="42"/><ellipse cx="1180" cy="572" rx="420" ry="46"/>
+      <ellipse cx="800" cy="596" rx="520" ry="40"/>
+    </g>
+    <rect x="-1700" y="-200" width="5000" height="1300" filter="url(#paperTex)" pointer-events="none"/>
+  </svg>
+
+  <div id="dayTint"></div>
+  <div id="tribDark"></div>
+  <canvas id="fx"></canvas>
+  <div id="pillar"></div>
+  <div id="flash"></div>
+  <div id="seasonTag" aria-hidden="true"></div>
+  <div id="goalScroll" role="status"></div>
+  <div id="splash" aria-hidden="true"><div class="sub" id="splashSub">突破</div><div class="big" id="splashBig">築基</div><div><span class="stamp">鶴鳴閣</span></div></div>
+  <div id="eventCard" role="dialog" aria-label="奇遇" aria-hidden="true"></div>
+  <div id="sectMark" aria-hidden="true">
+    <div class="vname">鶴鳴閣</div>
+    <div class="seal">修仙</div>
+  </div>
+  <div id="resources">
+    <div class="res" title="靈氣：打坐與吐納所得，積滿即可突破境界"><span class="dot">氣</span><span id="resQi">0</span><small id="resQiRate"></small></div>
+    <div class="res" title="靈石：突破獎勵與出售丹藥所得，用於升級洞府與功法"><span class="dot">石</span><span id="resStone">0</span></div>
+    <div class="res" title="靈草：靈田自動產出，煉丹原料"><span class="dot">草</span><span id="resHerb">0</span><small id="resHerbRate"></small></div>
+    <div class="res" title="丹藥：煉丹爐以靈草煉製，可服下引動靈氣潮汐或出售換靈石"><span class="dot">丹</span><span id="resPill">0</span><small id="resPillRate"></small></div>
+  </div>
+  <div id="comboTag" aria-hidden="true"><span id="comboText"></span><span class="bar"><i id="comboBar"></i></span></div>
+  <button id="tunaBtn" aria-label="吐納，點擊獲得靈氣">吐納<small id="tunaGain">+5 靈氣</small></button>
+  <div id="toast" role="status"></div>
+  <div id="inkWash" aria-hidden="true"></div>
+  <div id="welcome" role="dialog" aria-label="閉關歸來">
+    <h2>閉關歸來</h2>
+    <p id="welcomeText"></p>
+    <div class="btns">
+      <button id="welcomeDouble">雙倍領取</button>
+      <button id="welcomeBtn" class="ghost">收功</button>
+    </div>
+  </div>
+</div>
+
+<footer id="bar">
+  <div id="panel" aria-hidden="true"></div>
+  <div id="realmBox">
+    <div id="realmLine">
+      <span id="realmName">練氣</span><span id="realmStage">初期</span>
+      <span id="prestigeTag"></span>
+      <button id="breakBtn" disabled>突破</button>
+    </div>
+    <div id="progressWrap">
+      <div id="progressTrack"><div id="progressFill"></div></div>
+      <div id="progressText">
+        <span id="progNums">0 / 60（0%）</span>
+        <span id="progRate">每息 +1.2 靈氣</span>
+        <span id="progEta"></span>
+      </div>
+    </div>
+  </div>
+  <div id="boostCard"><b>靈氣潮汐</b><span class="x2">×2</span><span id="boostTime"></span></div>
+  <nav id="barBtns" aria-label="修行選單">
+    <button class="barBtn" data-panel="dongfu">洞府</button>
+    <button class="barBtn" data-panel="gongfa">功法</button>
+    <button class="barBtn" data-panel="danyao">丹藥</button>
+    <button class="barBtn" data-panel="xiuxing">修行<span class="dotBadge"></span></button>
+    <button class="barBtn" data-panel="tujian">圖鑑</button>
+    <button class="barBtn" data-panel="shezhi">設定</button>
+  </nav>
+  <div id="barMeta">
+    <span id="saveTag" title="進度自動儲存於此裝置">未存檔</span>
+    <span id="verStamp">修仙掛機 v3</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var REALMS=["練氣","築基","金丹","元嬰","化神","合體","大乘"];
+var STAGES=["初期","中期","後期","圓滿"];
+var MAX_STAGE=REALMS.length*STAGES.length-1;
+var SAVE_KEY="xiuxian-gua-ji-v1", BACKUP_KEY=SAVE_KEY+"-bak";
+
+var FACILITIES={
+  field:{name:"靈田",desc:"梯田種靈草，自動收成。",base:25,growth:1.65},
+  furnace:{name:"煉丹爐",desc:"以靈草煉丹（每丹耗 5 靈草），丹藥可催動靈氣潮汐或換靈石。",base:50,growth:1.7},
+  array:{name:"聚靈陣",desc:"崖頂陣紋聚攏天地靈氣，打坐收益提升。",base:70,growth:1.75}
+};
+var TECHS={
+  tuna:{name:"青冥吐納訣",desc:"打坐靈氣收益 +18%／重。",base:35,growth:2.4,max:10},
+  ningshen:{name:"凝神訣",desc:"吐納點擊收益 +50%／重。",base:30,growth:2.4,max:10},
+  guixi:{name:"龜息訣",desc:"離線收益效率 +5%、封頂 +2 小時／重。",base:45,growth:2.4,max:10}
+};
+var BRANCHES={
+  jian:{name:"劍修",desc:"御劍繞身，吐納收益 ×1.5。"},
+  dan:{name:"丹修",desc:"丹爐火旺，煉丹速度 ×1.5。"},
+  ti:{name:"體修",desc:"龜息深沉，離線效率 +15%。"},
+  fu:{name:"符修",desc:"符陣相生，打坐收益 ×1.15。"}
+};
+
+function freshState(){
+  return {v:3,qi:0,stone:60,herb:0,pill:1,stage:0,
+    fac:{field:1,furnace:0,array:0},tech:{tuna:0,ningshen:0,guixi:0},
+    boostUntil:0,muted:false,lastSeen:Date.now(),
+    branch:null,collection:[],audioOn:false,events:0,breaks:0,
+    prestige:0,achievements:[],clicks:0,buys:0,bestCombo:0,
+    questDay:"",questIds:[],questProg:{},questClaimed:[],
+    doubleDay:"",buyMode:1,seenEvent:false,seenBreakReady:false};
+}
+var S=freshState();
+var saveOK=true,lastBackupAt=0,lastSaveAt=0;
+try{ var probe="__x"; localStorage.setItem(probe,"1"); localStorage.removeItem(probe); }
+catch(e){ saveOK=false; }
+
+function sanitize(d){
+  var f=freshState();
+  if(!d||typeof d!=="object") return f;
+  for(var k in f){ if(d[k]!==undefined) f[k]=d[k]; }
+  f.fac=Object.assign(freshState().fac,d.fac||{});
+  f.tech=Object.assign(freshState().tech,d.tech||{});
+  ["qi","stone","herb","pill"].forEach(function(k){ f[k]=Math.max(0,+f[k]||0); });
+  f.stage=Math.max(0,Math.min(MAX_STAGE,Math.floor(+f.stage||0)));
+  ["field","furnace","array"].forEach(function(k){ f.fac[k]=Math.max(0,Math.floor(+f.fac[k]||0)); });
+  ["tuna","ningshen","guixi"].forEach(function(k){ f.tech[k]=Math.max(0,Math.min(10,Math.floor(+f.tech[k]||0))); });
+  if(!Array.isArray(f.collection)) f.collection=[];
+  if(!Array.isArray(f.achievements)) f.achievements=[];
+  if(!Array.isArray(f.questIds)) f.questIds=[];
+  if(!Array.isArray(f.questClaimed)) f.questClaimed=[];
+  if(!f.questProg||typeof f.questProg!=="object") f.questProg={};
+  if(f.branch&&!BRANCHES[f.branch]) f.branch=null;
+  f.prestige=Math.max(0,Math.floor(+f.prestige||0));
+  f.v=3;
+  return f;
+}
+function save(forceBackup){
+  S.lastSeen=Date.now();
+  if(!saveOK) return;
+  try{
+    var now=Date.now();
+    if(forceBackup||now-lastBackupAt>60000){
+      var prev=localStorage.getItem(SAVE_KEY);
+      if(prev) localStorage.setItem(BACKUP_KEY,prev);
+      lastBackupAt=now;
+    }
+    localStorage.setItem(SAVE_KEY,JSON.stringify(S));
+    lastSaveAt=now;
+    var tag=document.getElementById("saveTag");
+    if(tag){ var d=new Date(now);
+      tag.textContent="已存檔 "+String(d.getHours()).padStart(2,"0")+":"
+        +String(d.getMinutes()).padStart(2,"0")+":"+String(d.getSeconds()).padStart(2,"0"); }
+  }catch(e){ saveOK=false; }
+}
+function load(){
+  if(!saveOK) return null;
+  var keys=[SAVE_KEY,BACKUP_KEY];
+  for(var i=0;i<keys.length;i++){
+    try{
+      var raw=localStorage.getItem(keys[i]);
+      if(raw) return sanitize(JSON.parse(raw));
+    }catch(e){ /* fall through to backup slot */ }
+  }
+  return null;
+}
+function exportCode(){
+  var json=JSON.stringify(S), bin="";
+  var bytes=new TextEncoder().encode(json);
+  bytes.forEach(function(b){ bin+=String.fromCharCode(b); });
+  return "XIUXIAN3."+btoa(bin);
+}
+function importCode(code){
+  code=String(code||"").trim();
+  if(code.indexOf("XIUXIAN3.")!==0) return null;
+  try{
+    var bin=atob(code.slice(9)), bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    return sanitize(JSON.parse(new TextDecoder().decode(bytes)));
+  }catch(e){ return null; }
+}
+
+/* ----- economy (calibrated v3: smooth growth, no late wall) ----- */
+function mileMult(key,lv){
+  if(key==="array") return lv>=50?3:lv>=25?2:lv>=10?1.4:1;
+  return lv>=50?3.5:lv>=25?2.2:lv>=10?1.5:1;
+}
+function prestigeMult(){ return Math.pow(1.35,S.prestige); }
+function achieveMult(){ return 1+0.02*S.achievements.length; }
+function boostMult(){ return Date.now()<S.boostUntil?2:1; }
+function qiRateF(arrayLv,furnaceLv,tunaLv){
+  return 1.2*Math.pow(1.48,S.stage)*(1+0.18*tunaLv)*(1+0.18*arrayLv)
+    *mileMult("array",arrayLv)*(1+Math.min(0.5,0.01*furnaceLv))
+    *(S.branch==="fu"?1.15:1)*prestigeMult()*achieveMult();
+}
+function qiRate(){ return qiRateF(S.fac.array,S.fac.furnace,S.tech.tuna)*boostMult(); }
+function clickGain(){
+  return 5*Math.pow(1.35,S.stage)*(1+0.5*S.tech.ningshen)
+    *(S.branch==="jian"?1.5:1)*prestigeMult()*boostMult();
+}
+function herbRateF(fieldLv,arrayLv){
+  return fieldLv>0?0.13*Math.pow(fieldLv,1.12)*mileMult("field",fieldLv)
+    *(1+Math.min(0.6,0.015*arrayLv)):0;
+}
+function herbRate(){ return herbRateF(S.fac.field,S.fac.array); }
+function pillRateF(furnaceLv,fieldLv){
+  return furnaceLv>0?0.008*Math.pow(furnaceLv,1.05)*mileMult("furnace",furnaceLv)
+    *(1+Math.min(1,0.02*fieldLv))*(S.branch==="dan"?1.5:1):0;
+}
+function pillRate(){ return pillRateF(S.fac.furnace,S.fac.field); }
+function reqFor(stage){ return Math.round(60*Math.pow(2.08,stage)); }
+function breakReward(stage){ return Math.round(35*Math.pow(1.9,stage)); }
+function pillPrice(){ return Math.round(10*Math.pow(1.3,S.stage)); }
+function bulkCost(base,growth,lv,n){
+  var total=0;
+  for(var i=0;i<n;i++) total+=base*Math.pow(growth,lv+i);
+  return Math.round(total);
+}
+function maxAffordable(base,growth,lv,stone,cap){
+  var n=0,total=0;
+  while(n<cap){ var c=base*Math.pow(growth,lv+n);
+    if(total+c>stone) break; total+=c; n++; }
+  return n;
+}
+function buyCount(kind,key){
+  if(kind==="fac"){
+    var f=FACILITIES[key];
+    return S.buyMode==="max"?Math.max(1,maxAffordable(f.base,f.growth,S.fac[key],S.stone,100)):S.buyMode;
+  }
+  var t=TECHS[key], room=t.max-S.tech[key];
+  if(room<=0) return 0;
+  return S.buyMode==="max"?Math.min(room,Math.max(1,maxAffordable(t.base,t.growth,S.tech[key],S.stone,room)))
+    :Math.min(room,S.buyMode);
+}
+function buyCost(kind,key){
+  var n=buyCount(kind,key);
+  if(n<=0) return {n:0,cost:0};
+  var d=kind==="fac"?FACILITIES[key]:TECHS[key];
+  var lv=kind==="fac"?S.fac[key]:S.tech[key];
+  return {n:n,cost:bulkCost(d.base,d.growth,lv,n)};
+}
+function offlineEff(){ return Math.min(1,0.5+0.05*S.tech.guixi+(S.branch==="ti"?0.15:0)); }
+function offlineCapH(){ return 4+2*S.tech.guixi; }
+function isMajorBreak(){ return S.stage%4===3 && S.stage<MAX_STAGE; }
+function realmLabel(stage){ return REALMS[Math.floor(stage/4)]+STAGES[stage%4]; }
+
+/* ----- formatting ----- */
+function fmt(n){
+  if(!isFinite(n)) return "∞";
+  var neg=n<0; n=Math.abs(n);
+  var units=[[1e16,"京"],[1e12,"兆"],[1e8,"億"],[1e4,"萬"]];
+  for(var i=0;i<units.length;i++){
+    if(n>=units[i][0]){
+      var v=n/units[i][0];
+      return (neg?"-":"")+(v>=100?v.toFixed(0):v>=10?v.toFixed(1):v.toFixed(2)).replace(/\.?0+$/,"")+units[i][1];
+    }
+  }
+  return (neg?"-":"")+(n>=100?Math.floor(n).toString():n.toFixed(n%1?1:0));
+}
+function fmtRate(n){ return n<10?n.toFixed(1):fmt(n); }
+function fmtDur(sec){
+  if(sec<60) return Math.ceil(sec)+" 秒";
+  if(sec<3600) return Math.ceil(sec/60)+" 分鐘";
+  if(sec<86400) return (sec/3600).toFixed(1).replace(/\.0$/,"")+" 小時";
+  return (sec/86400).toFixed(1).replace(/\.0$/,"")+" 日";
+}
+function todayStr(){
+  var d=new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+
+/* ----- daily quests + achievements ----- */
+var QUESTS={
+  click:{name:"勤修吐納",desc:"點擊吐納 80 次",target:80},
+  break:{name:"突破精進",desc:"突破或渡劫 1 次",target:1},
+  event:{name:"隨緣奇遇",desc:"處理奇遇 2 次",target:2},
+  buy:{name:"經營洞府",desc:"升級設施或參悟功法 5 次",target:5},
+  pill:{name:"丹道日常",desc:"服丹或售丹 3 枚",target:3},
+  online:{name:"靜坐守心",desc:"在線修煉 15 分鐘",target:15}
+};
+function ensureQuests(){
+  var today=todayStr();
+  if(S.questDay===today&&S.questIds.length===3) return;
+  var seed=0; for(var i=0;i<today.length;i++) seed=seed*31+today.charCodeAt(i);
+  var pool=Object.keys(QUESTS), picks=[];
+  while(picks.length<3){
+    seed=(seed*1103515245+12345)%2147483648;
+    var k=pool[Math.abs(seed)%pool.length];
+    if(picks.indexOf(k)<0) picks.push(k);
+  }
+  S.questDay=today; S.questIds=picks; S.questProg={}; S.questClaimed=[];
+}
+function questReward(){ return Math.round(pillPrice()*4+30*Math.pow(1.6,S.stage)); }
+function bumpQuest(id,n){
+  ensureQuests();
+  if(S.questIds.indexOf(id)<0) return;
+  S.questProg[id]=(S.questProg[id]||0)+(n||1);
+}
+function questClaimable(){
+  ensureQuests();
+  return S.questIds.some(function(id){
+    return S.questClaimed.indexOf(id)<0&&(S.questProg[id]||0)>=QUESTS[id].target;
+  });
+}
+var ACHIEVEMENTS=[
+  {id:"firstBreak",seal:"初破",name:"初窺門徑",desc:"完成第一次突破",test:function(){return S.breaks>=1;}},
+  {id:"zhuji",seal:"築基",name:"築基有成",desc:"達到築基期",test:function(){return S.stage>=4;}},
+  {id:"jindan",seal:"金丹",name:"金丹凝成",desc:"達到金丹期",test:function(){return S.stage>=8;}},
+  {id:"yuanying",seal:"元嬰",name:"元嬰出竅",desc:"達到元嬰期",test:function(){return S.stage>=12;}},
+  {id:"huashen",seal:"化神",name:"化神通玄",desc:"達到化神期",test:function(){return S.stage>=16;}},
+  {id:"dacheng",seal:"大乘",name:"大乘圓滿",desc:"達到大乘圓滿",test:function(){return S.stage>=MAX_STAGE;}},
+  {id:"click100",seal:"勤修",name:"吐納百次",desc:"累計吐納 100 次",test:function(){return S.clicks>=100;}},
+  {id:"click1000",seal:"千納",name:"吐納千次",desc:"累計吐納 1,000 次",test:function(){return S.clicks>=1000;}},
+  {id:"combo30",seal:"連環",name:"氣息連環",desc:"吐納連擊達 30",test:function(){return S.bestCombo>=30;}},
+  {id:"event10",seal:"奇緣",name:"奇緣十會",desc:"處理奇遇 10 次",test:function(){return S.events>=10;}},
+  {id:"event50",seal:"仙緣",name:"仙緣深厚",desc:"處理奇遇 50 次",test:function(){return S.events>=50;}},
+  {id:"fac25",seal:"洞府",name:"洞府初具",desc:"設施總等級達 25",test:function(){return S.fac.field+S.fac.furnace+S.fac.array>=25;}},
+  {id:"fac75",seal:"仙府",name:"仙府巍然",desc:"設施總等級達 75",test:function(){return S.fac.field+S.fac.furnace+S.fac.array>=75;}},
+  {id:"collectAll",seal:"圖鑑",name:"圖鑑大成",desc:"集齊全部圖鑑收藏",test:function(){return S.collection.length>=8;}},
+  {id:"prestige1",seal:"飛升",name:"飛升轉世",desc:"完成一次飛升轉世",test:function(){return S.prestige>=1;}}
+];
+function checkAchievements(){
+  var fresh=[];
+  ACHIEVEMENTS.forEach(function(a){
+    if(S.achievements.indexOf(a.id)<0&&a.test()){ S.achievements.push(a.id); fresh.push(a); }
+  });
+  if(fresh.length){
+    save();
+    toast("成就印 <b>"+fresh[0].name+"</b> 已蓋下（打坐收益 +2%）",4200);
+  }
+  return fresh.length;
+}
+
+/* ----- DOM helpers ----- */
+var $=function(id){return document.getElementById(id);};
+var sceneWrap=$("sceneWrap"), toastEl=$("toast"), panel=$("panel");
+var toastTimer=null;
+function toast(html,ms){
+  toastEl.innerHTML=html; toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){toastEl.classList.remove("show");},ms||3200);
+}
+
+/* herb dots on terraces */
+(function(){
+  var g=$("herbDots"), rows=[[1262,462,1468],[1252,497,1486],[1244,534,1500],[1280,431,1442]];
+  var html="";
+  rows.forEach(function(r,ri){
+    for(var x=r[0];x<=r[2];x+=26){
+      var y=r[1]-Math.sin((x-r[0])/(r[2]-r[0])*Math.PI)*10;
+      html+='<circle cx="'+x+'" cy="'+y.toFixed(0)+'" r="'+(3.4+((x+ri*7)%3))+'"/>';
+    }
+  });
+  g.innerHTML=html;
+})();
+
+/* responsive scene composition: side subjects move inward on narrow
+   screens instead of being centre-cropped away */
+var LAYOUT={pav:"translate(215 -20)",terTx:-150,terTy:-118,terS:1,furX:1268,furY:292,furS:1};
+function applyFacilityVisuals(){
+  var fs=1+Math.min(S.fac.field,14)*0.016;
+  $("terraces").setAttribute("transform",
+    "translate("+LAYOUT.terTx+" "+LAYOUT.terTy+") scale("+LAYOUT.terS+")"
+    +" translate(1365 600) scale("+fs.toFixed(3)+") translate(-1365 -600)");
+  var us=(0.85+Math.min(S.fac.furnace,12)*0.04)*LAYOUT.furS;
+  $("furnace").setAttribute("transform","translate("+LAYOUT.furX+" "+LAYOUT.furY+") scale("+us.toFixed(3)+")");
+  var ghost=S.fac.furnace<=0;
+  $("furnaceBody").style.opacity=ghost?"0.32":"1";
+  $("furnaceBody").style.filter=ghost?"saturate(.15)":"";
+  $("furnaceSmoke").style.display=ghost?"none":"";
+  $("furnaceGlowG").style.display=ghost?"none":"";
+  $("furnaceGhostLabel").setAttribute("opacity",ghost?"0.9":"0");
+  $("pavilion").setAttribute("transform",LAYOUT.pav);
+  $("arrayRing").setAttribute("opacity",S.fac.array>0?Math.min(0.95,0.35+S.fac.array*0.1):0);
+  var total=S.fac.field+S.fac.furnace+S.fac.array;
+  $("disciples").setAttribute("opacity",total>=6?0.92:0);
+  $("fox").setAttribute("opacity",(S.collection.indexOf("fox")>=0||S.stage>=8)?0.95:0);
+  $("swordOrbit").setAttribute("opacity",S.stage>=4?0.95:0);
+  $("coreGlow").setAttribute("opacity",S.stage>=8?1:0);
+  /* building visual tiers */
+  $("pavBanners").setAttribute("opacity",total>=10?0.95:0);
+  $("pavLanterns2").setAttribute("opacity",total>=25?0.95:0);
+  $("terraceLanterns").setAttribute("opacity",S.fac.field>=10?0.95:0);
+}
+function fitScene(){
+  var r=sceneWrap.getBoundingClientRect();
+  var aspect=r.width/Math.max(r.height,1), W,H,x,y;
+  if(aspect>=3.1){                 /* bottom strip: full width, head + crowns kept */
+    H=350; W=H*aspect; x=800-W/2; y=12;
+    LAYOUT={pav:"translate(215 -20)",terTx:-150,terTy:-118,terS:1,furX:1268,furY:292,furS:1};
+  }else if(aspect>=1.55){          /* desktop window */
+    H=600; W=H*aspect; x=800-W/2; y=0;
+    var shift=Math.max(0,Math.min(120,(1320-W)/2));
+    LAYOUT={pav:"translate("+(215+shift)+" -20)",terTx:-150-shift,terTy:-118,terS:1,
+            furX:1268-shift,furY:292,furS:1};
+  }else if(aspect>=0.95){          /* squarish / tablet */
+    W=1080; H=W/aspect; x=260; y=Math.min(0,(700-H)/2);
+    LAYOUT={pav:"translate(330 -30) scale(.9)",terTx:-262,terTy:-92,terS:.95,furX:1088,furY:300,furS:.95};
+  }else{                           /* phone: vertical-scroll composition */
+    W=700; H=W/aspect; x=450; y=Math.max(-170,Math.min(-40,(880-H)/2));
+    /* pavilion sits low-left, clear of the sect mark above and the pine fans */
+    LAYOUT={pav:"translate(420 108) scale(.88)",terTx:6,terTy:168,terS:.74,furX:1018,furY:428,furS:.8};
+  }
+  var svg=$("scene");
+  svg.setAttribute("viewBox",x.toFixed(0)+" "+y.toFixed(0)+" "+W.toFixed(0)+" "+H.toFixed(0));
+  applyFacilityVisuals();
+}
+
+/* ----- goal scroll ----- */
+function goalHTML(){
+  if(S.stage>=MAX_STAGE)
+    return "<b>目標</b> 大乘圓滿 — 按「飛升轉世」開啟下一世，永久收益提升";
+  var req=reqFor(S.stage);
+  if(S.qi>=req)
+    return "<b>目標</b> 靈氣已滿，按「"+(isMajorBreak()?"渡劫":"突破")+"」晉升 "+realmLabel(S.stage+1);
+  if(S.stage>=4&&!S.branch)
+    return "<b>目標</b> 到「功法」擇一門本命之道（劍／丹／體／符，只揀一次）";
+  if(S.fac.furnace<=0&&S.stone>=FACILITIES.furnace.base)
+    return "<b>目標</b> 到「洞府」築煉丹爐，靈草即可煉丹";
+  if(questClaimable())
+    return "<b>目標</b> 「修行」有日課完成，可領靈石獎勵";
+  if(S.breaks===0)
+    return "<b>目標</b> 點「吐納」或修士積靈氣，滿 "+fmt(req)+" 即可突破 "
+      +"<span class='eta'>· 約 "+fmtDur((req-S.qi)/qiRate())+"</span>";
+  return "<b>目標</b> 積靈氣突破至 "+realmLabel(S.stage+1)
+    +" <span class='eta'>· 約 "+fmtDur((req-S.qi)/qiRate())+"（掛機亦可）</span>";
+}
+
+/* ----- render ----- */
+var openPanel=null;
+function render(){
+  $("resQi").textContent=fmt(S.qi);
+  $("resQiRate").textContent="+"+fmtRate(qiRate())+"/息";
+  $("resStone").textContent=fmt(S.stone);
+  $("resHerb").textContent=fmt(S.herb);
+  $("resHerbRate").textContent=herbRate()>0?"+"+fmtRate(herbRate())+"/息":"";
+  $("resPill").textContent=fmt(S.pill);
+  $("resPillRate").textContent=pillRate()>0?"+"+fmtRate(pillRate()*60)+"/分":"";
+  $("tunaGain").textContent="+"+fmt(clickGain())+" 靈氣";
+  $("prestigeTag").textContent=S.prestige>0?"第 "+(S.prestige+1)+" 世 · 收益 ×"+prestigeMult().toFixed(2):"";
+
+  $("realmName").textContent=REALMS[Math.floor(S.stage/4)];
+  $("realmStage").textContent=STAGES[S.stage%4];
+  var btn=$("breakBtn");
+  if(S.stage>=MAX_STAGE){
+    btn.textContent="飛升轉世"; btn.disabled=false; btn.classList.add("ready");
+    $("progNums").textContent="大乘圓滿 · 可飛升轉世（保留圖鑑與本命之道）";
+    $("progressFill").style.width="100%";
+    $("progEta").textContent="下一世永久收益 ×"+(prestigeMult()*1.35).toFixed(2);
+  }else{
+    var req=reqFor(S.stage), pct=Math.min(100,S.qi/req*100);
+    btn.textContent=isMajorBreak()?"渡劫":"突破";
+    btn.disabled=S.qi<req;
+    btn.classList.toggle("ready",S.qi>=req);
+    $("progressFill").style.width=pct+"%";
+    $("progNums").textContent=fmt(Math.min(S.qi,req))+" / "+fmt(req)+"（"+pct.toFixed(1)+"%）";
+    $("progEta").textContent=S.qi>=req?"靈氣已滿，可"+(isMajorBreak()?"渡劫":"突破")
+      :"距"+(isMajorBreak()?"渡劫":"突破")+"約 "+fmtDur((req-S.qi)/qiRate());
+  }
+  $("progRate").textContent="每息 +"+fmtRate(qiRate())+" 靈氣"+(boostMult()>1?"（潮汐 ×2）":"");
+
+  var remain=(S.boostUntil-Date.now())/1000;
+  $("boostCard").style.display=remain>0?"flex":"none";
+  if(remain>0) $("boostTime").textContent="餘 "+fmtDur(remain);
+
+  var gh=goalHTML();
+  if(gh!==render._goal){ render._goal=gh; $("goalScroll").innerHTML=gh; }
+
+  var badge=questClaimable()||S.stage>=MAX_STAGE;
+  document.querySelectorAll(".barBtn").forEach(function(b){
+    if(b.getAttribute("data-panel")==="xiuxing") b.classList.toggle("hasBadge",badge);
+  });
+
+  if(openPanel){
+    var sig=openPanel+"|"+Math.floor(S.stone)+"|"+Math.floor(S.pill)
+      +"|"+S.fac.field+","+S.fac.furnace+","+S.fac.array
+      +"|"+S.tech.tuna+","+S.tech.ningshen+","+S.tech.guixi
+      +"|"+S.branch+"|"+S.collection.length+"|"+S.audioOn+"|"+audioState
+      +"|"+S.buyMode+"|"+S.prestige+"|"+S.achievements.length
+      +"|"+S.questIds.join(",")+"|"+S.questClaimed.join(",")
+      +"|"+S.questIds.map(function(id){return Math.floor(S.questProg[id]||0);}).join(",")
+      +"|"+Math.floor(Math.max(0,(S.boostUntil-Date.now())/1000)/5)
+      +"|"+S.stage;
+    if(sig!==render._panelSig){ render._panelSig=sig; renderPanel(openPanel,true); }
+  }
+}
+
+/* ----- panels ----- */
+function buyToggleHTML(){
+  return '<div class="buyToggle" role="group" aria-label="購買數量">'
+    +[1,10,"max"].map(function(m){
+      return '<button data-buy-mode="'+m+'" class="'+(String(S.buyMode)===String(m)?"on":"")+'">'
+        +(m==="max"?"最多":"×"+m)+"</button>";
+    }).join("")+"</div>";
+}
+function cardHTML(title,lv,lines,btnLabel,btnAttrs,disabled){
+  return '<div class="card"><h3>'+title+(lv!==null?'<span class="lv">Lv '+lv+'</span>':"")+"</h3>"
+    +lines.map(function(l){return "<p>"+l+"</p>";}).join("")
+    +'<button class="buyBtn" '+btnAttrs+(disabled?" disabled":"")+">"+btnLabel+"</button></div>";
+}
+function mileLine(key,lv){
+  var tiers=[10,25,50], next=null;
+  tiers.forEach(function(t){ if(lv<t&&next===null) next=t; });
+  var cur=mileMult(key,lv);
+  var s=cur>1?"里程碑加成 ×"+cur+" 已生效":"";
+  if(next) s+=(s?" · ":"")+"Lv "+next+" 解鎖里程碑 ×"+mileMult(key,next);
+  else s+=(s?" · ":"")+"里程碑已全解鎖";
+  return '<span class="mile">'+s+"</span>";
+}
+function facCard(key){
+  var f=FACILITIES[key], lv=S.fac[key], bc=buyCost("fac",key);
+  var lines=[f.desc], roi="";
+  if(key==="field"){
+    lines.push('<span class="now">現產靈草 '+fmtRate(herbRate())+'／息</span>');
+    roi="下一級靈草 +"+fmtRate(herbRateF(lv+1,S.fac.array)-herbRate())+"／息";
+    lines.push("協同：靈田每級令煉丹 +2%（上限 +100%）");
+  }else if(key==="furnace"){
+    lines.push(lv>0?'<span class="now">現煉丹 '+fmtRate(pillRate()*60)+'／分鐘（耗草 '+fmtRate(pillRate()*5)+'／息）</span>'
+                    :'<span class="now">尚未築爐（場景右側灰影）</span>');
+    roi=lv>0?"下一級煉丹 +"+fmtRate((pillRateF(lv+1,S.fac.field)-pillRate())*60)+"／分鐘"
+            :"築爐後每分鐘煉丹 "+fmtRate(pillRateF(1,S.fac.field)*60);
+    lines.push("協同：丹爐每級令打坐 +1%（上限 +50%）");
+  }else{
+    lines.push('<span class="now">現加成打坐 ×'+((1+0.18*lv)*mileMult("array",lv)).toFixed(2)+"</span>");
+    var gain=(qiRateF(lv+1,S.fac.furnace,S.tech.tuna)/qiRateF(lv,S.fac.furnace,S.tech.tuna)-1)*100;
+    roi="下一級打坐收益 +"+gain.toFixed(1)+"%";
+    lines.push("協同：聚靈陣每級令靈草 +1.5%（上限 +60%）");
+  }
+  lines.push('<span class="roi">'+roi+"</span>");
+  lines.push(mileLine(key,lv));
+  var verb=lv>0?"升級":(key==="furnace"?"築爐":key==="array"?"布陣":"開墾");
+  return cardHTML(f.name,lv,lines,
+    verb+(bc.n>1?" ×"+bc.n:"")+" · "+fmt(bc.cost)+" 靈石",
+    'data-buy-fac="'+key+'"',S.stone<bc.cost);
+}
+function renderPanel(name,keepScroll){
+  var scroll=panel.scrollTop, html="";
+  if(name==="dongfu"){
+    html='<div class="panelHead"><h2>洞府</h2><span class="sealSm">經營</span>'+buyToggleHTML()
+      +'<button class="closeBtn" data-close>收起</button></div><div class="cardRow">'
+      +facCard("field")+facCard("furnace")+facCard("array")
+      +'</div><p class="hint">靈石來源：突破／渡劫獎勵、出售丹藥、日課獎勵。設施有協同與 Lv10／25／50 里程碑，升級後場景亦會長出旗幡燈籠。</p>';
+  }
+  else if(name==="gongfa"){
+    html='<div class="panelHead"><h2>功法</h2><span class="sealSm">藏經</span>'+buyToggleHTML()
+      +'<button class="closeBtn" data-close>收起</button></div>';
+    var unlocked=S.stage>=4;
+    html+='<p class="hint" style="margin:0 0 10px">'
+      +(S.branch?"已擇 <b>"+BRANCHES[S.branch].name+"</b> 為本命之道，飛升轉世亦不更改。"
+        :unlocked?"築基已成，可擇一門本命之道（永久，只揀一次）："
+        :"築基之後，可擇劍／丹／體／符一門為本命之道。")+"</p>"
+      +'<div class="branchRow">'
+      +Object.keys(BRANCHES).map(function(k){
+          var b=BRANCHES[k], chosen=S.branch===k;
+          return '<button class="branchCard'+(chosen?" chosen":"")+'" data-branch="'+k+'"'
+            +((!unlocked||S.branch)?" disabled":"")+"><h4>"+b.name+(chosen?" · 本命":"")+"</h4><p>"+b.desc+"</p></button>";
+        }).join("")+"</div>"
+      +'<div class="cardRow">';
+    Object.keys(TECHS).forEach(function(k){
+      var t=TECHS[k], lv=S.tech[k], maxed=lv>=t.max, bc=buyCost("tech",k);
+      var now=k==="tuna"?"打坐加成 ×"+(1+0.18*lv).toFixed(2)
+            :k==="ningshen"?"吐納加成 ×"+(1+0.5*lv).toFixed(2)
+            :"離線效率 "+Math.round(offlineEff()*100)+"%，封頂 "+offlineCapH()+" 小時";
+      var roi=k==="tuna"?"下一重打坐 +"+((1+0.18*(lv+1))/(1+0.18*lv)*100-100).toFixed(1)+"%"
+            :k==="ningshen"?"下一重吐納 +"+((1+0.5*(lv+1))/(1+0.5*lv)*100-100).toFixed(1)+"%"
+            :"下一重離線效率 +5%、封頂 +2 小時";
+      html+=cardHTML(t.name,lv,[t.desc,'<span class="now">'+now+"</span>",
+        maxed?"":'<span class="roi">'+roi+"</span>"],
+        maxed?"已臻圓滿":"參悟"+(bc.n>1?" ×"+bc.n:"")+" · "+fmt(bc.cost)+" 靈石",
+        'data-buy-tech="'+k+'"',maxed||S.stone<bc.cost);
+    });
+    html+='</div><p class="hint">功法以靈石參悟；本命之道與功法加成疊加。</p>';
+  }
+  else if(name==="danyao"){
+    var remain=Math.max(0,(S.boostUntil-Date.now())/1000);
+    html='<div class="panelHead"><h2>丹藥</h2><span class="sealSm">服丹</span>'
+      +'<button class="closeBtn" data-close>收起</button></div><div class="cardRow">';
+    html+=cardHTML("聚靈丹",null,
+      ["服下引動靈氣潮汐：打坐與吐納收益 ×2，持續 2 分鐘（可疊加時間）。",
+       '<span class="now">持有 '+fmt(S.pill)+' 枚'+(remain>0?" · 潮汐餘 "+fmtDur(remain):"")+"</span>"],
+      "服丹 · 靈氣潮汐 ×2",'data-use-pill',S.pill<1);
+    html+='<div class="card"><h3>出售丹藥</h3>'
+      +"<p>將丹藥售予山下坊市，換取靈石升級洞府與功法。</p>"
+      +'<p><span class="now">現價 '+fmt(pillPrice())+" 靈石／枚</span></p>"
+      +'<button class="buyBtn" data-sell-pill="1"'+(S.pill<1?" disabled":"")+">出售一枚 · +"+fmt(pillPrice())+" 靈石</button>"
+      +'<button class="buyBtn" data-sell-pill="10"'+(S.pill<1?" disabled":"")+">出售十枚 · +"+fmt(pillPrice()*Math.min(10,Math.floor(S.pill)))+" 靈石</button>"
+      +"</div>";
+    html+='</div><p class="hint">丹藥由煉丹爐以靈草煉製；靈草來自靈田。離線期間丹爐亦會照常煉丹。</p>';
+  }
+  else if(name==="xiuxing"){
+    ensureQuests();
+    html='<div class="panelHead"><h2>修行</h2><span class="sealSm">日課</span>'
+      +'<button class="closeBtn" data-close>收起</button></div>'
+      +'<p class="hint" style="margin:0">每日三項修行日課，完成可領靈石；唔做亦無礙，翌日自動刷新。</p>';
+    S.questIds.forEach(function(id){
+      var q=QUESTS[id], prog=Math.min(q.target,Math.floor(S.questProg[id]||0));
+      var claimed=S.questClaimed.indexOf(id)>=0, done=prog>=q.target;
+      html+='<div class="questRow"><span class="qName">'+q.name+'</span>'
+        +'<span class="qDesc">'+q.desc+'（獎勵 '+fmt(questReward())+' 靈石）</span>'
+        +'<span class="qProg">'+prog+" / "+q.target+"</span>"
+        +(claimed?'<span class="qProg" style="color:var(--gold)">已領</span>'
+          :'<button class="setBtn" data-claim-quest="'+id+'"'+(done?"":" disabled")+">領取</button>")
+        +"</div>";
+    });
+    html+='<div class="panelSec">成就印<span class="sealSm">'+S.achievements.length+" / "+ACHIEVEMENTS.length
+      +'</span></div><p class="hint" style="margin:0">每蓋一枚成就印，打坐收益永久 +2%（現 ×'+achieveMult().toFixed(2)+'）。</p>'
+      +'<div class="sealGrid">'
+      +ACHIEVEMENTS.map(function(a){
+          var got=S.achievements.indexOf(a.id)>=0;
+          return '<div class="sealItem '+(got?"got":"locked")+'"><div class="stamp">'+a.seal+"</div>"
+            +"<div><b>"+a.name+"</b><span>"+a.desc+"</span></div></div>";
+        }).join("")+"</div>";
+    html+='<div class="panelSec">飛升轉世<span class="sealSm">第 '+(S.prestige+1)+' 世</span></div>'
+      +'<div class="setRow"><span class="lbl">轉世</span>'
+      +'<span class="desc">大乘圓滿後可飛升轉世：境界、設施、功法與資源重置，但保留圖鑑、成就印與本命之道，'
+      +"且每世永久收益 ×1.35（現 ×"+prestigeMult().toFixed(2)
+      +(S.stage>=MAX_STAGE?"，轉世後 ×"+(prestigeMult()*1.35).toFixed(2):"")+"）。"
+      +(S.stage>=MAX_STAGE?"":"現為 "+realmLabel(S.stage)+"，未至大乘圓滿。")+"</span>"
+      +'<button class="setBtn gold" data-prestige'+(S.stage>=MAX_STAGE?"":" disabled")+">飛升轉世</button></div>";
+  }
+  else if(name==="tujian"){
+    html='<div class="panelHead"><h2>圖鑑</h2><span class="sealSm">收藏</span>'
+      +'<button class="closeBtn" data-close>收起</button></div>'
+      +'<p class="hint" style="margin:0 0 12px">奇遇之中偶得靈獸法寶，收錄於此（已得 '+S.collection.length+" / "+Object.keys(COLLECTION).length+'），飛升轉世亦保留。靈狐入圖鑑後會喺雲海邊徘徊。</p>'
+      +'<div class="collGrid">'
+      +Object.keys(COLLECTION).map(function(k){
+          var c=COLLECTION[k], got=S.collection.indexOf(k)>=0;
+          return '<div class="collItem'+(got?"":" locked")+'"><div class="glyph">'+(got?c.glyph:"？")+"</div>"
+            +"<div><b>"+(got?c.name:"未遇")+"</b><span>"+(got?c.desc:"奇遇之中或可得之")+"</span></div></div>";
+        }).join("")+"</div>";
+  }
+  else if(name==="shezhi"){
+    var audioLabel=audioState==="on"?"開啟中":audioState==="pending"?"待互動開啟":"已關閉";
+    html='<div class="panelHead"><h2>設定</h2><span class="sealSm">v3</span>'
+      +'<button class="closeBtn" data-close>收起</button></div>'
+      +'<div class="setRow"><span class="lbl">環境音</span>'
+      +'<span class="desc">古琴散音＋山風流水，程式即時生成，唔搶注意力。預設關閉；'
+      +(audioState==="pending"?"你上次開咗環境音，撳一下畫面即會開始（瀏覽器需要互動先可出聲）。":"")+"</span>"
+      +'<button class="setBtn" data-toggle-audio>'+audioLabel+"</button></div>"
+      +'<div class="setRow"><span class="lbl">橫帶形態</span>'
+      +'<span class="desc">將視窗拉到螢幕底部、高度約 220–300px，即係返工掛機嘅橫帶形態；全視窗與手機亦可正常遊玩。離線收益封頂 '
+      +offlineCapH()+' 小時，效率 '+Math.round(offlineEff()*100)+'%（龜息訣可提升），離線亦會煉丹。</span></div>'
+      +'<div class="setRow"><span class="lbl">存檔</span>'
+      +'<span class="desc">'+(saveOK?"進度自動存於此裝置瀏覽器（連備份槽），關閉後離線修煉照計。"
+        +(lastSaveAt?"最近存檔 "+new Date(lastSaveAt).toLocaleTimeString():""):"此環境未能使用本地存檔，進度只保留於今次開啟期間。")
+      +"</span>"
+      +'<button class="setBtn" data-export>匯出存檔碼</button>'
+      +'<button class="setBtn" data-import>匯入</button>'
+      +'<button class="setBtn danger" data-reset>重置存檔</button>'
+      +'<textarea id="saveCode" aria-label="存檔碼" placeholder="匯出後存檔碼會顯示喺度；匯入時將存檔碼貼入再按「匯入」"></textarea></div>'
+      +'<div class="setRow"><span class="lbl">桌面版</span>'
+      +'<span class="desc">桌面 EXE 版係螢幕底邊透明橫帶：置頂、滑鼠穿透、系統匣控制。下載同安裝步驟見專案 README；網頁版玩法完全相同。</span></div>'
+      +'<p class="hint">修仙掛機 v3 — 日夜跟真實時鐘，四季天氣流轉；奇遇偶至，唔理亦無礙。冇失敗、唔催促，望住佢慢慢修就好。</p>';
+  }
+  panel.innerHTML=html;
+  if(keepScroll) panel.scrollTop=scroll;
+}
+function setPanel(name){
+  openPanel=(openPanel===name)?null:name;
+  render._panelSig=null;
+  document.querySelectorAll(".barBtn").forEach(function(b){
+    b.classList.toggle("active",b.getAttribute("data-panel")===openPanel);
+  });
+  if(openPanel){ renderPanel(openPanel); panel.classList.add("open"); panel.setAttribute("aria-hidden","false"); }
+  else{ panel.classList.remove("open"); panel.setAttribute("aria-hidden","true"); }
+}
+document.querySelectorAll(".barBtn").forEach(function(b){
+  b.addEventListener("click",function(){ setPanel(b.getAttribute("data-panel")); });
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&openPanel) setPanel(openPanel);
+});
+panel.addEventListener("click",function(e){
+  var t=e.target.closest("button"); if(!t||t.disabled) return;
+  if(t.hasAttribute("data-close")){ setPanel(openPanel); return; }
+  var mode=t.getAttribute("data-buy-mode");
+  if(mode){ S.buyMode=mode==="max"?"max":+mode; save(); render._panelSig=null; render(); return; }
+  var fac=t.getAttribute("data-buy-fac");
+  if(fac){ var bc=buyCost("fac",fac);
+    if(bc.n>0&&S.stone>=bc.cost){ S.stone-=bc.cost; S.fac[fac]+=bc.n; S.buys+=bc.n;
+      bumpQuest("buy",bc.n); applyFacilityVisuals(); save(); checkAchievements();
+      toast("<b>"+FACILITIES[fac].name+"</b> 升至 Lv "+S.fac[fac]); render(); }
+    return; }
+  var tech=t.getAttribute("data-buy-tech");
+  if(tech){ var tc=buyCost("tech",tech);
+    if(tc.n>0&&S.stone>=tc.cost&&S.tech[tech]<TECHS[tech].max){
+      S.stone-=tc.cost; S.tech[tech]+=tc.n; S.buys+=tc.n; bumpQuest("buy",tc.n);
+      save(); toast("<b>"+TECHS[tech].name+"</b> 參悟至第 "+S.tech[tech]+" 重"); render(); }
+    return; }
+  if(t.hasAttribute("data-use-pill")&&S.pill>=1){
+    S.pill-=1; bumpQuest("pill",1);
+    S.boostUntil=Math.max(Date.now(),S.boostUntil)+120000;
+    save(); toast("<b>靈氣潮汐</b> 引動，收益 ×2"); render(); return; }
+  var sellN=t.getAttribute("data-sell-pill");
+  if(sellN){ var n=Math.min(+sellN,Math.floor(S.pill));
+    if(n>0){ S.pill-=n; S.stone+=pillPrice()*n; bumpQuest("pill",n); save();
+      toast("售出聚靈丹 ×"+n+"，<b>+"+fmt(pillPrice()*n)+" 靈石</b>"); render(); }
+    return; }
+  var questId=t.getAttribute("data-claim-quest");
+  if(questId){ ensureQuests();
+    if(S.questClaimed.indexOf(questId)<0&&(S.questProg[questId]||0)>=QUESTS[questId].target){
+      S.questClaimed.push(questId); S.stone+=questReward(); save();
+      toast("日課 <b>"+QUESTS[questId].name+"</b> 完成，靈石 +"+fmt(questReward())); render(); }
+    return; }
+  if(t.hasAttribute("data-toggle-audio")){
+    if(audioState==="on"){ S.audioOn=false; setAudio(false); }
+    else{ S.audioOn=true; setAudio(true); }
+    save(); render._panelSig=null; render(); return; }
+  var br=t.getAttribute("data-branch");
+  if(br&&!S.branch&&S.stage>=4){
+    S.branch=br; save(); applyFacilityVisuals();
+    toast("擇道 <b>"+BRANCHES[br].name+"</b>，本命既定",4200); render(); return; }
+  if(t.hasAttribute("data-export")){
+    var ta=$("saveCode"); ta.value=exportCode(); ta.select();
+    if(navigator.clipboard&&navigator.clipboard.writeText)
+      navigator.clipboard.writeText(ta.value).then(function(){ toast("存檔碼已複製"); },function(){});
+    else toast("存檔碼已顯示，可手動複製");
+    return; }
+  if(t.hasAttribute("data-import")){
+    var imported=importCode($("saveCode").value);
+    if(!imported){ toast("存檔碼唔正確，未有匯入"); return; }
+    if(t.classList.contains("armed")){
+      save(true); /* current progress goes to backup slot first */
+      S=imported; ensureQuests(); applyFacilityVisuals(); save(true);
+      setPanel(null); toast("<b>存檔已匯入</b> · "+realmLabel(S.stage)); render();
+    }else{
+      t.classList.add("armed"); t.textContent="確認覆蓋匯入？";
+      setTimeout(function(){ if(t.isConnected){t.classList.remove("armed");t.textContent="匯入";} },3500);
+    }
+    return; }
+  if(t.hasAttribute("data-prestige")){
+    if(S.stage<MAX_STAGE) return;
+    if(t.classList.contains("armed")){ doPrestige(); }
+    else{
+      t.classList.add("armed"); t.textContent="確認飛升轉世？";
+      setTimeout(function(){ if(t.isConnected){t.classList.remove("armed");t.textContent="飛升轉世";} },4000);
+    }
+    return; }
+  if(t.hasAttribute("data-reset")){
+    if(t.classList.contains("armed")){
+      var keepBranch=S.branch;
+      stopAudioHard();
+      S=freshState(); S.branch=keepBranch;
+      ensureQuests(); applyFacilityVisuals(); save(true); setPanel(null);
+      toast("已散功重修，<b>練氣初期</b> 重新開始"+(keepBranch?"（本命之道保留）":"")); render();
+    }else{
+      t.classList.add("armed"); t.textContent="確認散功重置？";
+      setTimeout(function(){ if(t.isConnected){t.classList.remove("armed");t.textContent="重置存檔";} },3500);
+    }
+    return; }
+});
+
+/* ----- 吐納 click: combo + 頓悟 crit ----- */
+var combo=0,comboExpireAt=0;
+function doTuna(x,y){
+  var now=Date.now();
+  combo=(now<comboExpireAt)?combo+1:1;
+  comboExpireAt=now+2600;
+  if(combo>S.bestCombo) S.bestCombo=combo;
+  var comboMult=1+Math.min(combo,50)*0.01;
+  var crit=Math.random()<0.08;
+  var g=clickGain()*comboMult*(crit?5:1); S.qi+=g; S.clicks++;
+  bumpQuest("click",1);
+  if(window.__fxBurst&&!reduced) window.__fxBurst(x,y,crit?26:10);
+  var el=document.createElement("div");
+  el.className="floatGain"+(crit?" crit":"");
+  el.textContent=(crit?"頓悟 +":"+")+fmt(g);
+  el.style.left=(x-14)+"px"; el.style.top=(y-30)+"px";
+  sceneWrap.appendChild(el);
+  setTimeout(function(){el.remove();},1150);
+  if(crit){
+    var seal=document.createElement("div");
+    seal.className="critSeal"; seal.textContent="頓悟";
+    seal.style.left=(x+16)+"px"; seal.style.top=(y-64)+"px";
+    sceneWrap.appendChild(seal);
+    setTimeout(function(){seal.remove();},1550);
+  }
+  var tag=$("comboTag");
+  if(combo>=3){
+    tag.classList.add("on");
+    $("comboText").textContent="連擊 ×"+combo+"（+"+Math.min(combo,50)+"%）";
+  }
+  checkAchievements();
+  render();
+}
+function tunaAtEvent(e){
+  var r=sceneWrap.getBoundingClientRect();
+  doTuna(e.clientX-r.left,e.clientY-r.top);
+}
+$("tunaBtn").addEventListener("click",tunaAtEvent);
+$("cultHit").addEventListener("click",tunaAtEvent);
+$("cultHit").addEventListener("keydown",function(e){
+  if(e.key==="Enter"||e.key===" "){
+    e.preventDefault();
+    var r=sceneWrap.getBoundingClientRect();
+    doTuna(r.width/2,r.height*0.42);
+  }
+});
+
+/* ----- breakthrough / prestige ----- */
+function petalBurst(n){
+  if(reduced) return;
+  var r=sceneWrap.getBoundingClientRect();
+  var existing=sceneWrap.querySelectorAll(".petal").length;
+  n=Math.min(n,Math.max(0,40-existing));
+  for(var i=0;i<n;i++){
+    var p=document.createElement("div"); p.className="petal";
+    p.style.left=(r.width/2+(Math.random()-0.5)*260)+"px";
+    p.style.top=(r.height*0.16+Math.random()*40)+"px";
+    p.style.setProperty("--dx",((Math.random()-0.5)*180)+"px");
+    p.style.setProperty("--dur",(2+Math.random()*1.6)+"s");
+    sceneWrap.appendChild(p);
+    (function(el){ setTimeout(function(){el.remove();},3800); })(p);
+  }
+}
+$("breakBtn").addEventListener("click",function(){
+  if(S.stage>=MAX_STAGE){ setPanel("xiuxing"); return; }
+  var req=reqFor(S.stage);
+  if(S.qi<req) return;
+  var major=isMajorBreak();
+  S.qi-=req; S.stage++; S.breaks++;
+  bumpQuest("break",1);
+  var reward=breakReward(S.stage); S.stone+=reward;
+  save(true); render(); applyFacilityVisuals();
+  showSplash(major?"渡劫成功":"突破",realmLabel(S.stage));
+  if(major) tribulationFX();
+  var pillar=$("pillar");
+  pillar.classList.remove("on"); void pillar.offsetWidth; pillar.classList.add("on");
+  petalBurst(26);
+  toast((major?"<b>渡劫成功</b>":"<b>突破</b>")+" · "+realmLabel(S.stage)
+    +"，靈石 +"+fmt(reward),4200);
+  checkAchievements();
+});
+function doPrestige(){
+  if(S.stage<MAX_STAGE) return;
+  var wash=$("inkWash");
+  wash.classList.remove("on"); void wash.offsetWidth; wash.classList.add("on");
+  setTimeout(function(){
+    var keep={branch:S.branch,collection:S.collection,achievements:S.achievements,
+      prestige:S.prestige+1,audioOn:S.audioOn,buyMode:S.buyMode,
+      questDay:S.questDay,questIds:S.questIds,questProg:S.questProg,questClaimed:S.questClaimed,
+      doubleDay:S.doubleDay,clicks:S.clicks,events:S.events,bestCombo:S.bestCombo,seenEvent:true};
+    S=freshState();
+    Object.assign(S,keep);
+    S.stone=60+S.prestige*40; S.pill=2;
+    ensureQuests(); applyFacilityVisuals(); save(true); setPanel(null);
+    showSplash("飛升轉世","第 "+(S.prestige+1)+" 世");
+    petalBurst(34);
+    toast("<b>飛升轉世</b> · 第 "+(S.prestige+1)+" 世，永久收益 ×"+prestigeMult().toFixed(2),5200);
+    checkAchievements(); render();
+  },reduced?60:950);
+}
+
+/* ===== 圖鑑 / 奇遇 (rewards ~60-120s of production, safe to ignore) ===== */
+var COLLECTION={
+  fox:{glyph:"狐",name:"雲海靈狐",desc:"尾尖一點紅，夜裡眼亮如星。"},
+  crane:{glyph:"鶴",name:"玄鶴",desc:"鶴鳴閣鎮閣靈禽，鳴聲清越。"},
+  sword:{glyph:"劍",name:"青冥劍",desc:"劍身如一泓秋水，嗡鳴自應。"},
+  pearl:{glyph:"珠",name:"避塵珠",desc:"塵埃不近，衣袂常清。"},
+  gourd:{glyph:"蘆",name:"養丹葫蘆",desc:"丹藥入葫，藥性日醇。"},
+  seal:{glyph:"印",name:"鎮山印",desc:"一印落下，山門安穩。"},
+  mirror:{glyph:"鏡",name:"照心鏡",desc:"照見心魔，亦照見本心。"},
+  pine:{glyph:"松",name:"千年古松",desc:"崖邊聽風，已歷千載。"}
+};
+function gainItem(key){
+  if(S.collection.indexOf(key)>=0) return false;
+  S.collection.push(key); applyFacilityVisuals(); return true;
+}
+function qiBonus(sec){ var g=qiRate()/boostMult()*sec; S.qi+=g; return g; }
+function stoneBonus(mult){ var g=Math.round(pillPrice()*mult); S.stone+=g; return g; }
+var EVENTS=[
+ {title:"仙人指路",body:"雲端有老者拄杖而立，笑問：「小友，山路難行，可要指點？」",
+  a:{label:"恭敬請教",hint:"得靈氣",run:function(){return "老者點化，靈氣 +"+fmt(qiBonus(90));}},
+  b:{label:"贈丹結緣",hint:"耗 1 丹，換靈石",run:function(){if(S.pill>=1){S.pill--;return "老者回贈靈石 +"+fmt(stoneBonus(2.5));}return "囊中無丹，老者一笑，留下一縷靈氣 +"+fmt(qiBonus(45));}}},
+ {title:"秘境微光",body:"瀑布之後透出微光，似有古修洞府，門縫裡靈氣外溢。",
+  a:{label:"入內探尋",hint:"或得法寶",run:function(){if(gainItem("pearl"))return "得法寶「避塵珠」，已入圖鑑。";return "洞中只剩蒲團，靜坐片刻，靈氣 +"+fmt(qiBonus(75));}},
+  b:{label:"門外打坐",hint:"穩得靈氣",run:function(){return "借洞府靈氣打坐，靈氣 +"+fmt(qiBonus(110));}}},
+ {title:"靈狐夜訪",body:"一隻白狐踏雲而來，尾尖一點紅，蹲在崖邊望住你。",
+  a:{label:"以靈草相贈",hint:"耗 8 靈草",run:function(){if(S.herb>=8){S.herb-=8;if(gainItem("fox"))return "靈狐留下，入圖鑑，自此雲海邊常有牠身影。";return "靈狐銜草而去，留下靈石 +"+fmt(stoneBonus(1.5));}return "靈草不足，靈狐嗅了嗅，留下一縷靈氣 +"+fmt(qiBonus(40));}},
+  b:{label:"靜觀不擾",hint:"得靈氣",run:function(){return "人狐相望，心境澄明，靈氣 +"+fmt(qiBonus(80));}}},
+ {title:"劍冢嗡鳴",body:"後山劍冢深處傳來嗡鳴，一柄古劍自行出鞘三寸。",
+  a:{label:"以神識相應",hint:"或得青冥劍",run:function(){if(gainItem("sword"))return "青冥劍認主，已入圖鑑。";return "劍鳴漸息，心有所悟，靈氣 +"+fmt(qiBonus(95));}},
+  b:{label:"取劍換石",hint:"換靈石",run:function(){return "坊市高價收購殘劍，靈石 +"+fmt(stoneBonus(2.5));}}},
+ {title:"心魔低語",body:"打坐至深處，心底有聲音低語：「何必苦修，不如躺平。」",
+  a:{label:"照心自省",hint:"或得照心鏡",run:function(){if(gainItem("mirror"))return "得「照心鏡」，已入圖鑑，心魔退散。";return "心境更堅，靈氣 +"+fmt(qiBonus(90));}},
+  b:{label:"服丹定神",hint:"耗 1 丹，潮汐 ×2",run:function(){if(S.pill>=1){S.pill--;S.boostUntil=Math.max(Date.now(),S.boostUntil)+150000;return "丹力化開，靈氣潮汐 ×2 兩分半鐘。";}return "無丹可服，靜心硬撐，靈氣 +"+fmt(qiBonus(50));}}},
+ {title:"玄鶴來朝",body:"鶴群繞閣三匝，為首玄鶴長鳴，聲震雲海。",
+  a:{label:"開閣迎鶴",hint:"或得玄鶴",run:function(){if(gainItem("crane"))return "玄鶴棲於閣頂，已入圖鑑。";return "鶴鳴入心，靈氣 +"+fmt(qiBonus(85));}},
+  b:{label:"採集鶴羽",hint:"換靈石",run:function(){return "鶴羽售予符師，靈石 +"+fmt(stoneBonus(2));}}},
+ {title:"古松結實",body:"崖邊千年古松忽結靈實，香氣引得蜂蝶盤旋。",
+  a:{label:"採實煉丹",hint:"得 2 丹",run:function(){S.pill+=2;return "靈實入爐，得聚靈丹 +2。";}},
+  b:{label:"留予松下",hint:"或入圖鑑",run:function(){if(gainItem("pine"))return "古松有靈，已入圖鑑，松濤陣陣。";return "松濤入耳，靈氣 +"+fmt(qiBonus(80));}}},
+ {title:"山門異動",body:"山門石階微微震動，地底似有重寶將出。",
+  a:{label:"以印鎮山",hint:"或得鎮山印",run:function(){if(gainItem("seal"))return "得「鎮山印」，已入圖鑑，山門安穩。";return "震動平息，靈石 +"+fmt(stoneBonus(2));}},
+  b:{label:"掘地尋寶",hint:"靈石＋靈草",run:function(){var g=stoneBonus(2);S.herb+=10;return "掘得靈石 +"+fmt(g)+"、靈草 +10。";}}},
+ {title:"葫蘆藤下",body:"丹房牆角生出一株葫蘆藤，結了個小小青葫蘆，搖之有聲。",
+  a:{label:"摘葫養丹",hint:"或得養丹葫蘆",run:function(){if(gainItem("gourd"))return "得「養丹葫蘆」，已入圖鑑。";S.pill+=1;return "葫蘆裡已有丹香，聚靈丹 +1。";}},
+  b:{label:"任其生長",hint:"得靈草",run:function(){var g=Math.round(12+herbRate()*60);S.herb+=g;return "藤蔓更盛，靈草 +"+fmt(g)+"。";}}},
+ {title:"坊市拍賣",body:"山下坊市拍賣一瓶「凝氣散」，散修們競相出價，場面熱鬧。",
+  a:{label:"出價競投",hint:"耗靈石換靈氣",run:function(){var cost=Math.round(pillPrice()*2);if(S.stone>=cost){S.stone-=cost;return "拍得凝氣散服下，靈氣 +"+fmt(qiBonus(150));}return "靈石不足，只能看熱鬧，靈氣 +"+fmt(qiBonus(35));}},
+  b:{label:"寄售丹藥",hint:"高價售 1 丹",run:function(){if(S.pill>=1){S.pill--;return "丹藥高價售出，靈石 +"+fmt(stoneBonus(2));}return "無丹可售，逛了一圈，靈氣 +"+fmt(qiBonus(35));}}},
+ {title:"靈泉湧現",body:"崖下石縫湧出靈泉，水聲清越，靈氣比平日濃郁數倍。",
+  a:{label:"泉邊打坐",hint:"得大量靈氣",run:function(){return "靈泉洗髓，靈氣 +"+fmt(qiBonus(120));}},
+  b:{label:"引泉灌田",hint:"得靈草",run:function(){var g=Math.round(15+herbRate()*90);S.herb+=g;return "靈泉灌溉梯田，靈草 +"+fmt(g)+"。";}}},
+ {title:"散修論道",body:"一位散修登門論道，言辭機鋒，問你修行所為何事。",
+  a:{label:"以道相答",hint:"得靈氣",run:function(){return "論道半日，茅塞頓開，靈氣 +"+fmt(qiBonus(100));}},
+  b:{label:"以丹相贈",hint:"耗 1 丹，換心得",run:function(){if(S.pill>=1){S.pill--;return "散修回贈修煉心得，靈氣 +"+fmt(qiBonus(170));}return "無丹相贈，散修一笑而去，靈氣 +"+fmt(qiBonus(45));}}},
+ {title:"夜觀星象",body:"今夜星河璀璨，北斗垂芒，正是參悟天機的好時機。",
+  a:{label:"靜觀參悟",hint:"得靈氣",run:function(){return "星輝入體，靈氣 +"+fmt(qiBonus(105));}},
+  b:{label:"繪製星圖",hint:"換靈石",run:function(){return "星圖售予天機閣，靈石 +"+fmt(stoneBonus(2));}}},
+ {title:"靈獸受傷",body:"一隻小鹿在山道邊受傷，腿上纏著獵人的繩索，眼神哀求。",
+  a:{label:"以靈草療傷",hint:"耗 6 靈草，得靈氣",run:function(){if(S.herb>=6){S.herb-=6;return "小鹿傷癒，銜來靈芝，靈氣 +"+fmt(qiBonus(130));}return "靈草不足，只好解繩放行，心境澄明，靈氣 +"+fmt(qiBonus(55));}},
+  b:{label:"解繩放行",hint:"得靈氣",run:function(){return "小鹿回望三步，沒入雲海，靈氣 +"+fmt(qiBonus(70));}}}
+];
+var eventTimer=null,eventExpire=null;
+function scheduleEvent(first){
+  clearTimeout(eventTimer);
+  eventTimer=setTimeout(showEvent,first?60000:(240+Math.random()*180)*1000);
+}
+function showEvent(){
+  if(document.hidden){ scheduleEvent(false); return; }
+  var ev=EVENTS[Math.floor(Math.random()*EVENTS.length)];
+  var card=$("eventCard");
+  card.innerHTML="<h3>"+ev.title+'<span class="sealSm">奇遇</span></h3><p>'+ev.body+"</p>"
+    +'<div class="evBtns"><button data-ev="a">'+ev.a.label+"<small>"+ev.a.hint+'</small></button>'
+    +'<button data-ev="b">'+ev.b.label+"<small>"+ev.b.hint+"</small></button></div>"
+    +'<div class="evNote">奇遇可理可不理，唔揀亦無任何損失。</div>'
+    +'<div class="evTimer"><i id="evBar"></i></div>';
+  card.classList.add("show");
+  card.setAttribute("aria-hidden","false");
+  if(!S.seenEvent){
+    S.seenEvent=true; save();
+    toast("<b>奇遇</b> 偶至 — 揀邊個都得，唔理佢亦無礙，唔會催你",5200);
+  }
+  var bar=$("evBar"); bar.style.transition="none"; bar.style.width="100%";
+  requestAnimationFrame(function(){ bar.style.transition="width 90s linear"; bar.style.width="0%"; });
+  card.querySelectorAll("button").forEach(function(btn){
+    btn.onclick=function(){
+      var msg=ev[btn.getAttribute("data-ev")].run();
+      S.events++; bumpQuest("event",1);
+      hideEvent(); save(); checkAchievements(); render();
+      toast("<b>"+ev.title+"</b> · "+msg,4600); scheduleEvent(false);
+    };
+  });
+  clearTimeout(eventExpire);
+  eventExpire=setTimeout(function(){ hideEvent(); scheduleEvent(false); },90000);
+}
+function hideEvent(){
+  var card=$("eventCard");
+  card.classList.remove("show");
+  card.setAttribute("aria-hidden","true");
+  clearTimeout(eventExpire);
+}
+
+/* ===== splash + tribulation ===== */
+function showSplash(sub,big){
+  var sp=$("splash");
+  $("splashSub").textContent=sub; $("splashBig").textContent=big;
+  sp.classList.remove("show"); void sp.offsetWidth; sp.classList.add("show");
+  if(reduced) setTimeout(function(){ sp.classList.remove("show"); },2600);
+}
+function tribulationFX(){
+  var dark=$("tribDark"), flash=$("flash");
+  dark.classList.add("on");
+  [0,260,620,1050].forEach(function(t,i){
+    setTimeout(function(){
+      if(window.__fxLightning&&!reduced) window.__fxLightning();
+      flash.style.transition="none"; flash.style.opacity=i===3?0.85:0.5;
+      requestAnimationFrame(function(){
+        flash.style.transition="opacity .38s ease"; flash.style.opacity=0;
+      });
+      thunderSound();
+    },t);
+  });
+  setTimeout(function(){ dark.classList.remove("on"); },2600);
+}
+
+/* ===== ambient audio (procedural guqin + wind/water) ===== */
+var AC=null,audioNodes=null,pluckTimer=null;
+var audioState="off"; /* off | pending (wants on, needs interaction) | on */
+function setAudio(on){
+  if(!on){
+    audioState="off";
+    clearTimeout(pluckTimer);
+    if(AC) AC.suspend();
+    return;
+  }
+  if(!AC){
+    try{
+      AC=new (window.AudioContext||window.webkitAudioContext)();
+      var master=AC.createGain(); master.gain.value=0.5; master.connect(AC.destination);
+      var len=AC.sampleRate*3, buf=AC.createBuffer(1,len,AC.sampleRate), d=buf.getChannelData(0), last=0;
+      for(var i=0;i<len;i++){ var w=Math.random()*2-1; last=(last+0.02*w)/1.02; d[i]=last*3.2; }
+      var src=AC.createBufferSource(); src.buffer=buf; src.loop=true;
+      var filt=AC.createBiquadFilter(); filt.type="lowpass"; filt.frequency.value=420;
+      var ng=AC.createGain(); ng.gain.value=0.16;
+      var lfo=AC.createOscillator(); lfo.frequency.value=0.07;
+      var lfoG=AC.createGain(); lfoG.gain.value=140;
+      lfo.connect(lfoG); lfoG.connect(filt.frequency);
+      src.connect(filt); filt.connect(ng); ng.connect(master); src.start(); lfo.start();
+      audioNodes={master:master,windGain:ng};
+    }catch(e){ AC=null; }
+  }
+  if(AC){
+    var p=AC.resume();
+    if(AC.state==="running"){ audioState="on"; schedulePluck(); }
+    else{
+      audioState="pending";
+      if(p&&p.then) p.then(function(){
+        if(S.audioOn&&AC.state==="running"){ audioState="on"; schedulePluck(); render(); }
+      });
+    }
+  }else audioState="pending";
+}
+function stopAudioHard(){
+  /* reset: silence wind noise immediately, forget the on-switch */
+  audioState="off";
+  clearTimeout(pluckTimer);
+  if(AC){
+    if(audioNodes&&audioNodes.windGain) audioNodes.windGain.gain.value=0;
+    AC.suspend();
+    if(audioNodes&&audioNodes.windGain)
+      setTimeout(function(){ if(audioNodes) audioNodes.windGain.gain.value=0.16; },400);
+  }
+}
+document.addEventListener("pointerdown",function(){
+  if(audioState==="pending"&&S.audioOn) setAudio(true);
+});
+var PENTA=[196,220,261.6,293.7,329.6,392,440,523.3];
+function schedulePluck(){
+  clearTimeout(pluckTimer);
+  pluckTimer=setTimeout(function(){
+    if(AC&&audioState==="on"&&!document.hidden){
+      var f=PENTA[Math.floor(Math.random()*PENTA.length)];
+      var t=AC.currentTime;
+      [1,2,3].forEach(function(h,i){
+        var o=AC.createOscillator(); o.type="triangle"; o.frequency.value=f*h;
+        var g=AC.createGain(); var amp=0.11/(i+1);
+        g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(amp,t+0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001,t+2.6-i*0.5);
+        o.connect(g); g.connect(audioNodes.master); o.start(t); o.stop(t+2.8);
+      });
+    }
+    if(audioState==="on") schedulePluck();
+  },2600+Math.random()*5200);
+}
+function thunderSound(){
+  if(!AC||audioState!=="on") return;
+  var t=AC.currentTime, len=Math.floor(AC.sampleRate*1.4);
+  var buf=AC.createBuffer(1,len,AC.sampleRate), d=buf.getChannelData(0), last=0;
+  for(var i=0;i<len;i++){ var w=Math.random()*2-1; last=(last+0.06*w)/1.06; d[i]=last*4*(1-i/len); }
+  var src=AC.createBufferSource(); src.buffer=buf;
+  var f=AC.createBiquadFilter(); f.type="lowpass"; f.frequency.value=180;
+  var g=AC.createGain(); g.gain.value=0.5;
+  src.connect(f); f.connect(g); g.connect(audioNodes.master); src.start(t);
+}
+
+/* ===== canvas FX: qi spiral, weather, lightning (particle-capped) ===== */
+var fx=$("fx"),fxCtx=fx.getContext("2d"),fxW=0,fxH=0;
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var weather="petals",seasonName="春",bolts=[],bursts=[],drops=[];
+function seasonOf(m){ return m>=2&&m<=4?"春":m>=5&&m<=7?"夏":m>=8&&m<=10?"秋":"冬"; }
+function pickWeather(){
+  var r=Math.random();
+  if(seasonName==="春") weather=r<0.6?"petals":r<0.85?"rain":"clear";
+  else if(seasonName==="夏") weather=r<0.45?"rain":r<0.7?"petals":"clear";
+  else if(seasonName==="秋") weather=r<0.65?"leaves":r<0.85?"clear":"rain";
+  else weather=r<0.7?"snow":"clear";
+}
+function fxResize(){
+  var r=sceneWrap.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,1.5);
+  fxW=r.width; fxH=r.height;
+  fx.width=Math.max(1,fxW*dpr); fx.height=Math.max(1,fxH*dpr);
+  fxCtx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.__fxBurst=function(x,y,n){
+  for(var i=0;i<n;i++){
+    var a=Math.random()*Math.PI*2, sp=0.4+Math.random()*1.6;
+    bursts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-0.7,life:1,r:1.6+Math.random()*2.6});
+  }
+  if(bursts.length>140) bursts.splice(0,bursts.length-140);
+};
+window.__fxLightning=function(){
+  var x=fxW*(0.38+Math.random()*0.24), pts=[[x,0]], y=0;
+  while(y<fxH*0.55){ y+=fxH*0.07+Math.random()*fxH*0.05; x+=(Math.random()-0.5)*fxW*0.05; pts.push([x,y]); }
+  bolts.push({pts:pts,life:1});
+};
+var spiral=[]; for(var si=0;si<(reduced?0:44);si++) spiral.push({a:Math.random()*6.28,r:34+Math.random()*105,h:Math.random(),sp:0.5+Math.random()*0.9});
+var lastFx=0,fxRunning=false;
+function fxFrame(ts){
+  if(document.hidden){ fxRunning=false; return; } /* rendering paused while hidden */
+  requestAnimationFrame(fxFrame);
+  if(ts-lastFx<33) return;
+  var dt=Math.min(0.05,(ts-lastFx)/1000||0.033); lastFx=ts;
+  if(!fxW) fxResize();
+  fxCtx.clearRect(0,0,fxW,fxH);
+  var cx=fxW/2, cy=fxH*0.46;
+  spiral.forEach(function(p){
+    p.a+=dt*p.sp; p.h+=dt*0.14; if(p.h>1){p.h=0;p.r=34+Math.random()*105;}
+    var rr=p.r*(1-p.h*0.72), x=cx+Math.cos(p.a)*rr, y=cy+Math.sin(p.a)*rr*0.62+(0.5-p.h)*46;
+    var al=0.14+0.5*Math.sin(p.h*Math.PI);
+    fxCtx.beginPath(); fxCtx.arc(x,y,1.4+p.h*2.2,0,6.29);
+    fxCtx.fillStyle="rgba(201,168,106,"+al.toFixed(3)+")"; fxCtx.fill();
+  });
+  var target=reduced?0:(weather==="clear"?0:weather==="rain"?70:42);
+  while(drops.length<target) drops.push({x:Math.random()*fxW,y:Math.random()*-fxH,ph:Math.random()*6.28,sp:0.6+Math.random()*0.8,sz:2+Math.random()*3.4});
+  if(drops.length>target) drops.length=target;
+  drops.forEach(function(d){
+    if(weather==="rain"){ d.y+=620*d.sp*dt; d.x+=60*dt; }
+    else if(weather==="snow"){ d.y+=42*d.sp*dt; d.x+=Math.sin(ts/900+d.ph)*22*dt; }
+    else { d.y+=52*d.sp*dt; d.x+=Math.sin(ts/700+d.ph)*46*dt-14*dt; }
+    if(d.y>fxH+12){ d.y=-12; d.x=Math.random()*fxW; }
+    if(d.x>fxW+12) d.x=-10; if(d.x<-14) d.x=fxW+10;
+    fxCtx.save(); fxCtx.translate(d.x,d.y);
+    if(weather==="rain"){
+      fxCtx.strokeStyle="rgba(125,145,140,.5)"; fxCtx.lineWidth=1.3;
+      fxCtx.beginPath(); fxCtx.moveTo(0,0); fxCtx.lineTo(-3,13*d.sp); fxCtx.stroke();
+    }else if(weather==="snow"){
+      fxCtx.beginPath(); fxCtx.arc(0,0,d.sz*0.62,0,6.29);
+      fxCtx.fillStyle="rgba(252,250,244,.9)"; fxCtx.fill();
+    }else{
+      fxCtx.rotate(d.ph+ts/640);
+      fxCtx.beginPath(); fxCtx.ellipse(0,0,d.sz,d.sz*0.55,0,0,6.29);
+      fxCtx.fillStyle=weather==="leaves"?"rgba(196,124,58,.72)":"rgba(201,106,92,.7)"; fxCtx.fill();
+    }
+    fxCtx.restore();
+  });
+  bursts=bursts.filter(function(b){ return b.life>0; });
+  bursts.forEach(function(b){
+    b.x+=b.vx; b.y+=b.vy; b.vy-=0.012; b.life-=dt*0.85;
+    fxCtx.beginPath(); fxCtx.arc(b.x,b.y,b.r,0,6.29);
+    fxCtx.fillStyle="rgba(232,217,168,"+Math.max(0,b.life*0.9).toFixed(3)+")"; fxCtx.fill();
+  });
+  bolts=bolts.filter(function(b){ return b.life>0; });
+  bolts.forEach(function(b){
+    b.life-=dt*3.4;
+    fxCtx.save();
+    fxCtx.strokeStyle="rgba(240,244,255,"+Math.max(0,b.life).toFixed(3)+")";
+    fxCtx.lineWidth=3; fxCtx.shadowColor="rgba(170,190,255,.95)"; fxCtx.shadowBlur=18;
+    fxCtx.beginPath();
+    b.pts.forEach(function(pt,i){ i?fxCtx.lineTo(pt[0],pt[1]):fxCtx.moveTo(pt[0],pt[1]); });
+    fxCtx.stroke(); fxCtx.restore();
+  });
+}
+function startFx(){
+  if(fxRunning||document.hidden) return;
+  fxRunning=true; lastFx=0;
+  requestAnimationFrame(fxFrame);
+}
+
+/* ===== day / night by real clock ===== */
+function updateSky(){
+  var now=new Date(), h=now.getHours()+now.getMinutes()/60;
+  seasonName=seasonOf(now.getMonth());
+  var tint, night=0, label;
+  if(h>=5&&h<7.5){ tint="linear-gradient(180deg,rgba(240,196,120,.20),rgba(240,196,120,.04) 60%)"; label="晨光"; }
+  else if(h>=7.5&&h<16.5){ tint="linear-gradient(180deg,rgba(250,248,238,0),rgba(250,248,238,0))"; label="日朗"; }
+  else if(h>=16.5&&h<19){ tint="linear-gradient(180deg,rgba(222,130,74,.22),rgba(168,58,44,.08) 65%)"; label="暮色"; }
+  else if(h>=19&&h<20.5){ tint="linear-gradient(180deg,rgba(70,76,110,.30),rgba(70,76,110,.14) 70%)"; night=0.55; label="入夜"; }
+  else { tint="linear-gradient(180deg,rgba(34,40,72,.42),rgba(34,40,72,.22) 72%)"; night=1; label="月明"; }
+  $("dayTint").style.background=tint;
+  $("nightSky").setAttribute("opacity",night);
+  var lant=$("lanterns"); if(lant) lant.setAttribute("opacity",night>0?night:0);
+  var wLabel={petals:"落花",rain:"山雨",leaves:"落葉",snow:"飛雪",clear:"雲開"}[weather];
+  $("seasonTag").textContent=seasonName+" · "+label+" · "+wLabel;
+}
+
+/* ----- qi particles (capped) ----- */
+var particleTimer=0;
+function spawnQi(){
+  if(document.hidden||reduced) return;
+  if(sceneWrap.querySelectorAll(".qiDot").length>=14) return;
+  var r=sceneWrap.getBoundingClientRect();
+  var el=document.createElement("div"); el.className="qiDot";
+  el.style.left=(r.width/2+(Math.random()-0.5)*150)+"px";
+  el.style.top=(r.height*0.62+Math.random()*30)+"px";
+  el.style.setProperty("--dx",((Math.random()-0.5)*70)+"px");
+  el.style.setProperty("--dur",(3.2+Math.random()*2)+"s");
+  sceneWrap.appendChild(el);
+  setTimeout(function(){el.remove();},5600);
+}
+
+/* ----- offline grant: ONE entry point, never double-counted ----- */
+var pendingGrant=null;
+function grantOffline(elapsedSec){
+  var capped=Math.min(Math.max(0,elapsedSec),offlineCapH()*3600);
+  if(capped<60) return null;
+  var eff=offlineEff();
+  var qiGain=qiRate()/boostMult()*capped*eff; /* boost does not run offline */
+  var herbGain=herbRate()*capped*eff;
+  var pillGain=0;
+  if(S.fac.furnace>0){
+    pillGain=Math.min(pillRate()*capped*eff,(S.herb+herbGain)/5);
+    herbGain-=pillGain*5;
+  }
+  S.qi+=qiGain; S.herb+=herbGain; S.pill+=pillGain;
+  return {sec:capped,qi:qiGain,herb:herbGain,pill:pillGain,
+          capped:elapsedSec>capped,eff:eff,capH:offlineCapH()};
+}
+function showWelcome(grant){
+  pendingGrant=grant;
+  var canDouble=S.doubleDay!==todayStr();
+  $("welcomeText").innerHTML="你離開咗 "+fmtDur(grant.sec)
+    +"，修士自行打坐、靈田收成、丹爐煉丹。"
+    +'<br><span class="gains">靈氣 <b>+'+fmt(grant.qi)+"</b>"
+    +(grant.herb>=1?" · 靈草 <b>+"+fmt(grant.herb)+"</b>":"")
+    +(grant.pill>=0.1?" · 丹藥 <b>+"+fmt(grant.pill)+"</b>":"")+"</span>"
+    +'<br><span class="cap">離線效率 '+Math.round(grant.eff*100)+"% · 封頂 "+grant.capH+" 小時"
+    +(grant.capped?"（今次已達封頂）":"")+"</span>"
+    +(canDouble?'<br><span class="cap">今日可免費雙倍領取一次。</span>'
+               :'<br><span class="cap">今日雙倍領取已用，明日再來。</span>');
+  $("welcomeDouble").disabled=!canDouble;
+  $("welcome").style.display="block";
+}
+$("welcomeBtn").addEventListener("click",function(){
+  $("welcome").style.display="none"; pendingGrant=null; save();
+});
+$("welcomeDouble").addEventListener("click",function(){
+  if(!pendingGrant||S.doubleDay===todayStr()) return;
+  S.doubleDay=todayStr();
+  S.qi+=pendingGrant.qi; S.herb+=Math.max(0,pendingGrant.herb); S.pill+=pendingGrant.pill;
+  $("welcome").style.display="none";
+  toast("<b>雙倍領取</b> · 靈氣再 +"+fmt(pendingGrant.qi),4200);
+  pendingGrant=null; save(); render();
+});
+function settleReturn(elapsedSec){
+  var grant=grantOffline(elapsedSec);
+  if(!grant) return;
+  if(grant.sec>=300) showWelcome(grant);
+  else toast("離線修煉 "+fmtDur(grant.sec)+"，<b>靈氣 +"+fmt(grant.qi)+"</b>"
+    +(grant.pill>=0.1?"，丹藥 +"+fmt(grant.pill):""));
+}
+
+/* ----- main loop ----- */
+var lastTick=Date.now(), saveCounter=0, achieveCounter=0;
+function tick(){
+  var now=Date.now(), dt=(now-lastTick)/1000; lastTick=now;
+  if(dt>30){
+    /* tab hidden / asleep: settle once here; visibilitychange never grants */
+    settleReturn(dt);
+    dt=0;
+  }
+  if(dt>0&&!document.hidden){
+    S.qi+=qiRate()*dt;
+    S.herb+=herbRate()*dt;
+    if(S.fac.furnace>0){
+      var want=pillRate()*dt;
+      var made=Math.min(want,S.herb/5);
+      S.herb-=made*5; S.pill+=made;
+    }
+    bumpQuest("online",dt/60);
+    if(combo>0&&now>=comboExpireAt){
+      combo=0; $("comboTag").classList.remove("on");
+    }else if(combo>=3){
+      $("comboBar").style.width=Math.max(0,(comboExpireAt-now)/2600*100)+"%";
+    }
+    if(!S.seenBreakReady&&S.stage<MAX_STAGE&&S.qi>=reqFor(S.stage)){
+      S.seenBreakReady=true; save();
+      toast("靈氣已滿 — 按底部「<b>"+(isMajorBreak()?"渡劫":"突破")+"</b>」即可晉升，唔急，幾時按都得",5200);
+    }
+    particleTimer+=dt;
+    if(particleTimer>0.8){ particleTimer=0; spawnQi(); }
+    saveCounter+=dt;
+    if(saveCounter>5){ saveCounter=0; save(); }
+    achieveCounter+=dt;
+    if(achieveCounter>6){ achieveCounter=0; checkAchievements(); }
+  }
+  if(!document.hidden) render();
+}
+setInterval(tick,250);
+
+document.addEventListener("visibilitychange",function(){
+  sceneWrap.classList.toggle("paused-anim",document.hidden);
+  if(document.hidden){ save(); }
+  else{ startFx(); }
+  /* offline gains settle in tick() via the elapsed gap — single entry point */
+});
+window.addEventListener("beforeunload",function(){ save(); });
+window.addEventListener("resize",function(){ fitScene(); fxResize(); });
+
+/* ----- boot ----- */
+var loaded=load();
+if(loaded){
+  S=loaded;
+  var elapsed=(Date.now()-(S.lastSeen||Date.now()))/1000;
+  ensureQuests();
+  settleReturn(elapsed);
+}else{
+  ensureQuests();
+}
+if(S.audioOn) audioState="pending"; /* honest state until first interaction */
+if(window.__TAURI__||/[?&]wallpaper=1/.test(location.search)) document.body.classList.add("wallpaper");
+fitScene();
+fxResize();
+seasonName=seasonOf(new Date().getMonth()); pickWeather(); updateSky();
+setInterval(function(){ pickWeather(); updateSky(); },90000);
+setInterval(updateSky,60000);
+startFx();
+scheduleEvent(true);
+checkAchievements();
+render();
+save();
+window.__xiuxian={state:function(){return S;},qiRate:qiRate,clickGain:clickGain,
+  grantOffline:grantOffline,reqFor:reqFor};
+})();
+</script>
+</body>
+</html>
