@@ -399,7 +399,59 @@
   .pathTable th,.pathTable td{border:1px solid var(--line); padding:7px 9px; text-align:left; line-height:1.55; vertical-align:top}
   .pathTable th{font-family:var(--calli); font-weight:400; font-size:18px; background:rgba(232,217,168,.35)}
   /* v8: Gary-supplied cat art (transparent cutouts, embedded) */
-  .catImg{pointer-events:none; filter:drop-shadow(0 7px 7px rgba(44,48,45,.28))}
+  .catImg{pointer-events:none; filter:drop-shadow(0 6px 6px rgba(44,48,45,.2))}
+  /* v9: living cats — tail wag (masked sprite layer), cute face, struggle face */
+  .catTailImg{pointer-events:none}
+  .squashWrap{transform-box:fill-box; transform-origin:50% 100%}
+  .cute .squashWrap{animation:cuteSquash .68s ease}
+  @keyframes cuteSquash{0%{transform:scale(1,1)}30%{transform:scale(1.07,.9)}
+    55%{transform:scale(.96,1.06)}78%{transform:scale(1.03,.97)}100%{transform:scale(1,1)}}
+  #cultivator.struggle2:not(.cute) .squashWrap{animation:tremble .3s linear infinite}
+  #cultivator.struggle3:not(.cute) .squashWrap{animation:trembleHard .17s linear infinite}
+  @keyframes tremble{0%,100%{transform:translate(0,0) rotate(0deg)}
+    25%{transform:translate(-1.3px,.5px) rotate(-.4deg)}75%{transform:translate(1.3px,-.5px) rotate(.4deg)}}
+  @keyframes trembleHard{0%,100%{transform:translate(0,0) rotate(0deg)}
+    25%{transform:translate(-2.4px,.8px) rotate(-.8deg)}75%{transform:translate(2.4px,-.8px) rotate(.8deg)}}
+  .cuteFx,.struggleFx,.struggleAura{opacity:0; transition:opacity .18s ease; pointer-events:none}
+  .cute .cuteFx{opacity:1}
+  .struggleFx .s1,.struggleFx .s2,.struggleFx .s3{opacity:0; transition:opacity .25s ease}
+  #cultivator.struggle1 .struggleFx,#cultivator.struggle2 .struggleFx,#cultivator.struggle3 .struggleFx{opacity:1}
+  #cultivator.struggle1 .struggleFx .s1{opacity:1}
+  #cultivator.struggle2 .struggleFx .s1,#cultivator.struggle2 .struggleFx .s2{opacity:1}
+  #cultivator.struggle3 .struggleFx .s1,#cultivator.struggle3 .struggleFx .s2,
+  #cultivator.struggle3 .struggleFx .s3{opacity:1}
+  #cultivator.struggle1 .struggleAura{opacity:.4; stroke:#d9a441}
+  #cultivator.struggle2 .struggleAura{opacity:.6; stroke:#d97b4a}
+  #cultivator.struggle3 .struggleAura{opacity:.85; stroke:#c23a2c}
+  #cultivator.cute .struggleFx,#cultivator.cute .struggleAura{opacity:0 !important}
+  .sweatDrop{transform-box:fill-box; animation:sweatFall 1.15s ease-in infinite}
+  @keyframes sweatFall{0%{transform:translateY(-3px); opacity:0}30%{opacity:1}
+    100%{transform:translateY(15px); opacity:0}}
+  .cuteSpark{transform-box:fill-box; transform-origin:center; animation:cuteSpark 1s ease-in-out infinite}
+  @keyframes cuteSpark{0%,100%{transform:scale(.75) rotate(0deg); opacity:.55}
+    50%{transform:scale(1.2) rotate(20deg); opacity:1}}
+  .heartFloat{position:absolute; z-index:8; color:#e85d75; pointer-events:none;
+    text-shadow:0 1px 0 rgba(250,247,236,.95),0 0 10px rgba(242,160,168,.8);
+    animation:heartRise 1.3s ease-out forwards; line-height:1}
+  @keyframes heartRise{0%{opacity:0; transform:translateY(10px) scale(.55) rotate(-10deg)}
+    25%{opacity:1}100%{opacity:0; transform:translateY(-68px) scale(1.15) rotate(12deg)}}
+  #petCat{cursor:pointer; outline:none}
+  #petCat:focus .compHalo,#petCat:hover .compHalo{opacity:.85}
+  /* v9: music button + volume sliders */
+  #musicBtn{position:absolute; right:16px; bottom:18px; z-index:7; border-radius:999px;
+    border:1.5px solid var(--ink-soft); background:rgba(250,247,236,.92); color:var(--ink);
+    font-family:var(--calli); font-size:17px; padding:5px 16px; min-height:38px;
+    box-shadow:0 2px 10px rgba(44,48,45,.18)}
+  #musicBtn.on{border-color:var(--red); color:var(--red-deep)}
+  #musicBtn.pending{border-color:var(--gold); color:#7d5f2c; animation:readyPulse 1.8s ease-in-out infinite}
+  .volSlider{width:150px; accent-color:var(--red); vertical-align:middle}
+  .volPct{font-size:13px; color:var(--ink-soft); min-width:38px; display:inline-block}
+  #portrait img{animation:portraitBob 3.6s ease-in-out infinite}
+  @keyframes portraitBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+  .createCard img,.outfitCard img{animation:catBobImg 3.8s ease-in-out infinite}
+  .outfitCard:nth-child(2n) img{animation-delay:-1.3s}
+  .outfitCard:nth-child(3n) img{animation-delay:-2.4s}
+  @keyframes catBobImg{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-4px) rotate(.4deg)}}
   .spinSlow{transform-box:view-box;animation:spinSlow 46s linear infinite}
   .spinRev{transform-box:view-box;animation:spinSlow 60s linear infinite reverse}
   @keyframes spinSlow{to{transform:rotate(360deg)}}
@@ -452,6 +504,7 @@
     #toast{top:48px}
     #panel{max-height:80vh}
     #barMeta{display:none}
+    #musicBtn{right:10px; bottom:10px; font-size:14px; padding:3px 12px; min-height:32px}
   }
   /* narrow / phone */
   @media (max-width:640px){
@@ -478,6 +531,8 @@
     #createModal .modal{padding:14px 14px 12px}
     #createModal .modal h2{font-size:26px}
     #createModal .modal p{font-size:13.5px;line-height:1.6}
+    #musicBtn{right:12px; bottom:14px; font-size:15px; padding:4px 13px}
+    .volSlider{width:118px}
   }
 </style>
 </head>
@@ -818,6 +873,7 @@
   </div>
   <div id="comboTag" aria-hidden="true"><span id="comboText"></span><span class="bar"><i id="comboBar"></i></span></div>
   <button id="tunaBtn" aria-label="吐納，點擊獲得靈氣">吐納<small id="tunaGain">+5 靈氣</small></button>
+  <button id="musicBtn" class="pending" aria-pressed="true" aria-label="音樂開關">♪ 撳一下開音樂</button>
   <div id="toast" role="status"></div>
   <div id="inkWash" aria-hidden="true"></div>
   <div id="breakModal" class="modalWrap" role="dialog" aria-modal="true" aria-label="突破確認"><div class="modal" id="breakModalBody"></div></div>
@@ -882,7 +938,7 @@
   </nav>
   <div id="barMeta">
     <span id="saveTag" title="進度自動儲存於此裝置">未存檔</span>
-    <span id="verStamp">修仙掛機 v8 · 貓貓圖 by Gary</span>
+    <span id="verStamp">修仙掛機 v9 · 貓貓圖 by Gary</span>
   </div>
 </footer>
 
@@ -906,7 +962,7 @@ var TECHS={
 };
 var BRANCHES={
   jian:{name:"劍修",accent:"#5d7285",desc:"吐納 ×1.5、頓悟率翻倍（16%）、秘境傷害 +35%。秘境掉劍道法寶。",
-    teacher:"劍尊 · 凌霄子",teacherLine:"劍心通明，喵。突破時為師以劍氣護法，尾巴都唔搖。",raidLoot:"劍道法寶（傷害／頓悟／突破）"},
+    teacher:"劍尊 · 凌霄子",teacherLine:"劍心通明，喵。突破時為師以劍氣護法，尾巴搖住都護得住。",raidLoot:"劍道法寶（傷害／頓悟／突破）"},
   dan:{name:"丹修",accent:"#5d7a5a",desc:"煉丹速度 ×1.5、丹藥藥力 ×1.5、突破成功率 +5%。秘境掉丹方神爐。",
     teacher:"丹老 · 藥塵翁",teacherLine:"丹道即天道，喵。食啱丹，突破事半功倍，唔好偷食。",raidLoot:"丹道法寶（煉丹／藥力／突破）"},
   ti:{name:"體修",accent:"#a83a2c",desc:"吐納點擊 ×2.2、連擊窗口更長兼加成翻倍、肉球狂潮更勁。秘境掉煉體法寶。",
@@ -977,13 +1033,123 @@ function playerArtKey(gender,tier,path){
   if(tier>=1) return gender==="female"?"f2":"m2";
   return gender==="female"?"f1":"m1";
 }
-/* SVG <image> with origin at the feet, centred horizontally */
-function catImageSVG(key,w,h){
-  return '<image class="catImg" href="'+CAT_ART[key]+'" x="'+(-w/2)+'" y="'+(-h)
-    +'" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMax meet"/>';
+/* ===== v9 living cats =====
+   Every sprite is a raster, so the tail is cut out with an SVG mask: the
+   body image has the tail polygon masked away, and a second copy of the
+   same image clipped to that polygon sits behind it, rotating around the
+   tail base (SMIL animateTransform, omitted under prefers-reduced-motion).
+   Face overlays (cute hearts / struggle sweat+brows) are drawn at each
+   sprite's measured eye position and toggled purely by CSS classes. */
+var CAT_FACE={ /* [eyeX from centre, eyeY] as fractions of the sprite box */
+  m1:[.105,.295],m2:[.105,.300],m3:[.110,.285],f1:[.105,.300],f2:[.105,.300],f3:[.110,.280],
+  jian:[.100,.335],dan:[.100,.330],ti:[.100,.325],fu:[.100,.325],
+  master:[.095,.345],partnerM:[.095,.330],partnerF:[.090,.290],
+  kid:[.115,.385],friend:[.105,.292],pet:[.110,.415]
+};
+var TAIL_DEF={base:[.72,.82],pts:[[.72,.86],[.76,.75],[.81,.66],[.88,.59],[.93,.62],[.91,.74],[.84,.83],[.75,.87]]};
+var CAT_TAIL={
+  m3:{base:[.72,.78],pts:[[.72,.82],[.76,.72],[.81,.64],[.88,.58],[.93,.61],[.90,.72],[.82,.80],[.75,.83]]},
+  f3:{base:[.72,.78],pts:[[.72,.82],[.76,.72],[.81,.64],[.88,.58],[.93,.61],[.90,.72],[.82,.80],[.75,.83]]},
+  dan:{base:[.73,.85],pts:[[.73,.88],[.79,.79],[.88,.74],[.95,.77],[.93,.86],[.81,.90],[.75,.89]]},
+  ti:{base:[.71,.83],pts:[[.71,.86],[.76,.73],[.83,.64],[.90,.65],[.89,.77],[.79,.87],[.73,.87]]},
+  fu:{base:[.71,.79],pts:[[.72,.81],[.77,.69],[.84,.58],[.92,.56],[.95,.64],[.88,.76],[.78,.83],[.72,.83]]},
+  partnerM:{base:[.78,.80],pts:[[.75,.84],[.79,.69],[.83,.57],[.89,.54],[.92,.61],[.87,.76],[.81,.85]]},
+  partnerF:{base:[.70,.73],pts:[[.70,.76],[.74,.63],[.80,.54],[.87,.52],[.91,.59],[.84,.70],[.75,.77]]},
+  kid:{base:[.70,.84],pts:[[.68,.82],[.76,.78],[.86,.78],[.94,.82],[.94,.88],[.82,.91],[.71,.89]]},
+  pet:{base:[.66,.78],pts:[[.60,.72],[.72,.61],[.86,.57],[.93,.63],[.89,.78],[.77,.85],[.69,.93],[.62,.99],[.51,.97],[.57,.85]]}
+};
+var catUid=0;
+function heartPath(x,y,sc,fill,op){
+  return '<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+sc.toFixed(2)+')" opacity="'+op+'">'
+    +'<path d="M0 3.4 C-1.6 -1.4 -8.6 -2.6 -8.6 2.6 C-8.6 7 -3.4 9.6 0 13.4 C3.4 9.6 8.6 7 8.6 2.6 C8.6 -2.6 1.6 -1.4 0 3.4 Z"'
+    +' fill="'+fill+'" stroke="#fff6f0" stroke-width="1.3"/></g>';
+}
+function sparkPath(x,y,sc,delay){
+  return '<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+sc.toFixed(2)+')">'
+    +'<g class="cuteSpark" style="animation-delay:'+delay+'s">'
+    +'<path d="M0 -8 L2 -2 L8 0 L2 2 L0 8 L-2 2 L-8 0 L-2 -2 Z" fill="#e8c96a" stroke="#fff6e0" stroke-width=".8"/></g></g>';
+}
+function sweatPath(x,y,sc,cls,delay){
+  return '<g class="'+cls+'"><g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+sc.toFixed(2)+')">'
+    +'<g class="sweatDrop" style="animation-delay:'+delay+'s">'
+    +'<path d="M0 -8 C4.6 -1.4 6.4 2.2 6.4 5.4 A6.4 6.4 0 1 1 -6.4 5.4 C-6.4 2.2 -4.6 -1.4 0 -8 Z"'
+    +' fill="#8fc7e8" stroke="#eaf6ff" stroke-width="1.1" opacity=".95"/>'
+    +'<circle cx="-2" cy="4.6" r="1.7" fill="#ffffff" opacity=".9"/></g></g></g>';
+}
+function faceFxSVG(key,w,h,struggle){
+  var f=CAT_FACE[key]||[.105,.27], sc=w/212;
+  var ex=f[0]*w, ey=-h+f[1]*h, my=-h+(f[1]+.115)*h;
+  var s='<g class="cuteFx">'
+    +heartPath(-ex,ey-8*sc,1.75*sc,"#e85d75",1)
+    +heartPath(ex,ey-8*sc,1.75*sc,"#e85d75",1)
+    +'<ellipse cx="'+(-ex-18*sc).toFixed(1)+'" cy="'+(ey+16*sc).toFixed(1)+'" rx="'+(12*sc)+'" ry="'+(6.2*sc)+'" fill="#f2a0a8" opacity=".85"/>'
+    +'<ellipse cx="'+(ex+18*sc).toFixed(1)+'" cy="'+(ey+16*sc).toFixed(1)+'" rx="'+(12*sc)+'" ry="'+(6.2*sc)+'" fill="#f2a0a8" opacity=".85"/>'
+    +'<path d="M'+(-8*sc)+' 0 Q'+(-4*sc)+' '+(6*sc)+' 0 0 Q'+(4*sc)+' '+(6*sc)+' '+(8*sc)+' 0" transform="translate(0 '+my.toFixed(1)+')"'
+    +' fill="none" stroke="#7a3b3b" stroke-width="'+(2.3*sc)+'" stroke-linecap="round"/>'
+    +heartPath(-ex-36*sc,ey-16*sc,.55*sc,"#f28ba0",.92)
+    +heartPath(ex+36*sc,ey-24*sc,.48*sc,"#f28ba0",.92)
+    +sparkPath(-ex-30*sc,ey-34*sc,sc,0)
+    +sparkPath(ex+30*sc,ey-40*sc,.8*sc,-.5)
+    +'</g>';
+  if(struggle){
+    var brow=function(side){
+      var x1=side*(ex+12*sc), x2=side*(ex-11*sc);
+      return '<path class="s1" d="M'+x1.toFixed(1)+' '+(ey-19*sc).toFixed(1)+' L'+x2.toFixed(1)+' '+(ey-11*sc).toFixed(1)+'"'
+        +' stroke="#4a3428" stroke-width="'+(4.4*sc)+'" stroke-linecap="round" fill="none"/>';
+    };
+    s+='<g class="struggleFx">'
+      +brow(-1)+brow(1)
+      +sweatPath(ex+36*sc,ey-26*sc,sc,"s1",0)
+      +sweatPath(-ex-36*sc,ey-18*sc,.9*sc,"s2",-.55)
+      +sweatPath(ex+45*sc,ey+4*sc,.82*sc,"s3",-.3)
+      /* gritted teeth */
+      +'<g class="s2"><rect x="'+(-10*sc)+'" y="'+(my-4*sc).toFixed(1)+'" width="'+(20*sc)+'" height="'+(9.5*sc)+'" rx="'+(3*sc)+'"'
+      +' fill="#fffdf6" stroke="#7a3b3b" stroke-width="'+(1.5*sc)+'"/>'
+      +'<path d="M'+(-10*sc)+' '+(my+.7*sc).toFixed(1)+' l'+(5*sc)+' '+(3.4*sc)+' l'+(5*sc)+' '+(-3.4*sc)
+      +' l'+(5*sc)+' '+(3.4*sc)+' l'+(5*sc)+' '+(-3.4*sc)+'" fill="none" stroke="#7a3b3b" stroke-width="'+(1.3*sc)+'"/></g>'
+      /* vein mark */
+      +'<g class="s3" transform="translate('+(ex+31*sc).toFixed(1)+' '+(ey-44*sc).toFixed(1)+') scale('+sc.toFixed(2)+')"'
+      +' fill="none" stroke="#c23a2c" stroke-width="2.6" stroke-linecap="round">'
+      +'<path d="M-7 -7 Q-1 -3 -7 3 Q-11 -2 -7 -7"/><path d="M7 -7 Q1 -3 7 3 Q11 -2 7 -7"/>'
+      +'<path d="M-7 8 Q-1 4 -7 -2"/><path d="M7 8 Q1 4 7 -2"/></g>'
+      +'</g>';
+  }
+  return s;
+}
+/* SVG cat with origin at the feet, centred horizontally.
+   opts: {delay:seconds stagger, dur:tail wag seconds, struggle:bool} */
+function catImageSVG(key,w,h,opts){
+  opts=opts||{};
+  var uid=++catUid, tail=CAT_TAIL[key]||TAIL_DEF;
+  var pts=tail.pts.map(function(pt){
+    return (-w/2+pt[0]*w).toFixed(1)+","+(-h+pt[1]*h).toFixed(1);
+  }).join(" ");
+  var bx=(-w/2+tail.base[0]*w).toFixed(1), by=(-h+tail.base[1]*h).toFixed(1);
+  var delay=opts.delay||0, dur=opts.dur||1.7;
+  var wag=reduced?"":'<animateTransform attributeName="transform" type="rotate"'
+    +' values="-7 '+bx+' '+by+'; 8 '+bx+' '+by+'; -7 '+bx+' '+by+'"'
+    +' dur="'+dur+'s" begin="'+(-delay).toFixed(2)+'s" repeatCount="indefinite"/>';
+  var sway=reduced?"":'<animateTransform attributeName="transform" type="rotate"'
+    +' values="-1.15 0 0; 1.15 0 0; -1.15 0 0" dur="'+(3.6+delay*.7).toFixed(2)+'s"'
+    +' begin="'+(-delay*1.7).toFixed(2)+'s" repeatCount="indefinite"/>';
+  var img=function(cls,extra){
+    return '<image class="'+cls+'" href="'+CAT_ART[key]+'" x="'+(-w/2)+'" y="'+(-h)
+      +'" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMax meet" '+extra+'/>';
+  };
+  return '<g class="catUnit">'+sway+'<g class="squashWrap">'
+    +(opts.struggle?'<ellipse class="struggleAura" cx="0" cy="'+(-h*.52)+'" rx="'+(w*.47)+'" ry="'+(h*.46)
+      +'" fill="none" stroke="#d9a441" stroke-width="3" stroke-dasharray="7 6"/>':"")
+    +'<defs><clipPath id="tailClip'+uid+'"><polygon points="'+pts+'"/></clipPath>'
+    +'<mask id="tailMask'+uid+'" maskUnits="userSpaceOnUse" x="'+(-w/2-4)+'" y="'+(-h-4)+'" width="'+(w+8)+'" height="'+(h+8)+'">'
+    +'<rect x="'+(-w/2-4)+'" y="'+(-h-4)+'" width="'+(w+8)+'" height="'+(h+8)+'" fill="#fff"/>'
+    +'<polygon points="'+pts+'" fill="#000"/></mask></defs>'
+    +'<g class="tailWag">'+wag+img("catTailImg",'clip-path="url(#tailClip'+uid+')"')+'</g>'
+    +img("catImg",'mask="url(#tailMask'+uid+')"')
+    +faceFxSVG(key,w,h,!!opts.struggle)
+    +'</g></g>';
 }
 function playerFigureSVG(gender,tier,path){
-  return catImageSVG(playerArtKey(gender,tier,path),212,283);
+  return catImageSVG(playerArtKey(gender,tier,path),212,283,{struggle:true,dur:1.6});
 }
 function magicCircleSVG(cx,cy,r,color,glow,doubleRing){
   var glyphs="☰☱☲☳☴☵☶☷", s="";
@@ -1074,10 +1240,10 @@ function effectsSVG(tier,path){
   return s;
 }
 function companionFigure(key){
-  if(key==="teacher") return catImageSVG("master",212,283);
-  if(key==="partner") return catImageSVG(S.gender==="female"?"partnerM":"partnerF",212,283);
-  if(key==="kid") return catImageSVG("kid",212,283);
-  return catImageSVG("friend",212,283);
+  if(key==="teacher") return catImageSVG("master",212,283,{delay:.9,dur:2.2});
+  if(key==="partner") return catImageSVG(S.gender==="female"?"partnerM":"partnerF",212,283,{delay:.45,dur:1.8});
+  if(key==="kid") return catImageSVG("kid",212,283,{delay:1.25,dur:1.35});
+  return catImageSVG("friend",212,283,{delay:.7,dur:1.5});
 }
 function petUnlocked(){ return realmTier()>=4||S.collection.indexOf("fox")>=0; }
 /*ART_END*/
@@ -1123,13 +1289,14 @@ function companionName(key){
 }
 
 function freshState(){
-  return {v:8,gender:null,qi:0,stone:60,herb:0,pill:1,stage:0,
+  return {v:9,gender:null,qi:0,stone:60,herb:0,pill:1,stage:0,
     pillStock:{break:0,humai:0,heal:0},hardTrain:0,injuryUntil:0,injuryLevel:0,
     helpBuff:0,helpSource:"",helpReady:{},frenzyUntil:0,
     raidTokens:1,raidTokenAt:Date.now(),raidWins:0,raidRuns:0,artifacts:[],breakFails:0,
     fac:{field:1,furnace:0,array:0},tech:{tuna:0,ningshen:0,guixi:0},
     boostUntil:0,muted:false,lastSeen:Date.now(),
-    branch:null,collection:[],audioOn:false,events:0,breaks:0,
+    branch:null,collection:[],audioOn:true,musicOn:true,sfxOn:true,musicVol:0.65,sfxVol:0.75,
+    events:0,breaks:0,
     prestige:0,achievements:[],clicks:0,buys:0,bestCombo:0,
     questDay:"",questIds:[],questProg:{},questClaimed:[],
     doubleDay:"",buyMode:1,seenEvent:false,seenBreakReady:false,seenTeacher:false,seenComp:{}};
@@ -1172,7 +1339,15 @@ function sanitize(d){
   if(f.branch&&!BRANCHES[f.branch]) f.branch=null;
   if(f.gender!=="male"&&f.gender!=="female") f.gender=null; /* v4 saves: prompt once, progress kept */
   f.prestige=Math.max(0,Math.floor(+f.prestige||0));
-  f.v=8;
+  /* v9: full audio suite. Older saves predate the music/sfx split, so they
+     start with both on (pending first interaction, per autoplay rules);
+     v9 saves keep whatever the player chose. */
+  if((+d.v||0)<9){ f.musicOn=true; f.sfxOn=true; }
+  else{ f.musicOn=f.musicOn!==false; f.sfxOn=f.sfxOn!==false; }
+  f.musicVol=isFinite(+f.musicVol)?Math.max(0,Math.min(1,+f.musicVol)):0.65;
+  f.sfxVol=isFinite(+f.sfxVol)?Math.max(0,Math.min(1,+f.sfxVol)):0.75;
+  f.audioOn=f.musicOn;
+  f.v=9;
   return f;
 }
 function save(forceBackup){
@@ -1208,11 +1383,11 @@ function exportCode(){
   var json=JSON.stringify(S), bin="";
   var bytes=new TextEncoder().encode(json);
   bytes.forEach(function(b){ bin+=String.fromCharCode(b); });
-  return "XIUXIAN6."+btoa(bin);
+  return "XIUXIAN9."+btoa(bin);
 }
 function importCode(code){
   code=String(code||"").trim();
-  if(!/^XIUXIAN[3456]\./.test(code)) return null;
+  if(!/^XIUXIAN[34569]\./.test(code)) return null;
   try{
     var bin=atob(code.slice(9)), bytes=new Uint8Array(bin.length);
     for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
@@ -1382,7 +1557,7 @@ function checkAchievements(){
     if(S.achievements.indexOf(a.id)<0&&a.test()){ S.achievements.push(a.id); fresh.push(a); }
   });
   if(fresh.length){
-    save();
+    save(); playSfx("achieve");
     toast("成就印 <b>"+fresh[0].name+"</b> 已蓋下（打坐收益 +2%）",4200);
   }
   return fresh.length;
@@ -1438,14 +1613,16 @@ function applyFacilityVisuals(){
 }
 function applyCharacterVisuals(){
   var tier=realmTier();
-  var sig=[S.gender||"male",tier,S.branch||"",S.stage>=4,S.stage>=8,S.stage>=12,S.stage>=16,petUnlocked()].join("|");
+  var sig=[S.gender||"none",tier,S.branch||"",S.stage>=4,S.stage>=8,S.stage>=12,S.stage>=16,petUnlocked()].join("|");
   if(sig!==applyCharacterVisuals._sig){
     applyCharacterVisuals._sig=sig;
     var ps=S.branch?PATH_STYLE[S.branch]:null;
     $("fxBehind").innerHTML=effectsSVG(tier,S.branch);
     $("mainInner").innerHTML=playerFigureSVG(S.gender||"male",tier,S.branch);
     $("fxFront").innerHTML=petUnlocked()
-      ?'<g transform="translate(908 258)"><g class="floaty">'+catImageSVG("pet",104,139)+"</g></g>":"";
+      ?'<g id="petCat" transform="translate(908 258)" tabindex="0" role="button" aria-label="冰藍靈寵，撳下佢" style="pointer-events:auto">'
+        +'<ellipse class="compHalo" cx="0" cy="-70" rx="58" ry="72" fill="url(#auraGrad)"/>'
+        +'<g class="floaty">'+catImageSVG("pet",104,139,{delay:.3,dur:1.45})+"</g></g>":"";
     ["teacher","partner","kid","friend"].forEach(function(key){
       var inner=$("compInner-"+key);
       if(inner) inner.innerHTML=hasCompanion(key)?companionFigure(key):"";
@@ -1472,6 +1649,7 @@ function applyCharacterVisuals(){
     if(got&&!S.seenComp[key]){
       S.seenComp[key]=true; if(key==="teacher") S.seenTeacher=true; save();
       (function(k){ setTimeout(function(){
+        playSfx("arrival"); cuteCat(k,true);
         toast("<b>緣分任務完成！</b> "+companionName(k)+" 嚟到你身邊，喵 — 撳佢可以傾偈同請佢幫手",6000);
       },700); })(key);
     }
@@ -1487,6 +1665,7 @@ function chooseGender(g,quiet){
   if(g!=="male"&&g!=="female") return;
   S.gender=g; save(); applyCharacterVisuals();
   $("createModal").classList.remove("show");
+  if(!quiet){ cuteCat("player"); playSfx("chime"); }
   if(!quiet) toast(g==="female"?"<b>女貓</b> 踏入仙途，喵 · 衣裝隨境界與路線改變"
                         :"<b>男貓</b> 踏入仙途，喵 · 衣裝隨境界與路線改變",4600);
   render._panelSig=null; render();
@@ -1545,6 +1724,8 @@ function goalHTML(){
 /* ----- render ----- */
 var openPanel=null;
 function render(){
+  updateStruggleFace();
+  updateMusicBtn();
   $("resQi").textContent=fmt(S.qi);
   $("resQiRate").textContent="+"+fmtRate(qiRate())+"/息";
   $("resStone").textContent=fmt(S.stone);
@@ -1597,7 +1778,7 @@ function render(){
     var sig=openPanel+"|"+Math.floor(S.stone)+"|"+Math.floor(S.pill)
       +"|"+S.fac.field+","+S.fac.furnace+","+S.fac.array
       +"|"+S.tech.tuna+","+S.tech.ningshen+","+S.tech.guixi
-      +"|"+S.branch+"|"+S.gender+"|"+S.collection.length+"|"+S.audioOn+"|"+audioState
+      +"|"+S.branch+"|"+S.gender+"|"+S.collection.length+"|"+S.musicOn+"|"+S.sfxOn+"|"+audioState
       +"|"+S.buyMode+"|"+S.prestige+"|"+S.achievements.length
       +"|"+S.questIds.join(",")+"|"+S.questClaimed.join(",")
       +"|"+S.questIds.map(function(id){return Math.floor(S.questProg[id]||0);}).join(",")
@@ -1842,8 +2023,9 @@ function renderPanel(name,keepScroll){
         :'<p class="hint">未有法寶。緣分到後到「歷練」入秘境，通關可得永久法寶，打坐速度同突破成功率永久提升。</p>');
   }
   else if(name==="shezhi"){
-    var audioLabel=audioState==="on"?"開啟中":audioState==="pending"?"待互動開啟":"已關閉";
-    html='<div class="panelHead"><h2>設定</h2><span class="sealSm">v8</span>'
+    var musicLabel=!S.musicOn?"已關閉":audioState==="on"?"開啟中":"待撳一下開啟";
+    var sfxLabel=!S.sfxOn?"已關閉":audioState==="on"?"開啟中":"待撳一下開啟";
+    html='<div class="panelHead"><h2>設定</h2><span class="sealSm">v9</span>'
       +'<button class="closeBtn" data-close>收起</button></div>'
       +'<div class="setRow"><span class="lbl">貓貓造型</span>'
       +'<span class="desc">現為 <b>'+(S.gender==="female"?"女貓":"男貓")+'</b>，著「'+outfitName(realmTier(),S.branch,S.gender)+'」'
@@ -1851,10 +2033,17 @@ function renderPanel(name,keepScroll){
       +'。隨時免費切換，造型即刻跟住變，進度唔受影響。</span>'
       +'<span class="genderBtns"><button class="togBtn'+(S.gender!=="female"?" on":"")+'" data-gender="male">男貓</button>'
       +'<button class="togBtn'+(S.gender==="female"?" on":"")+'" data-gender="female">女貓</button></span></div>'
-      +'<div class="setRow"><span class="lbl">環境音</span>'
-      +'<span class="desc">古琴散音＋山風流水，程式即時生成，唔搶注意力。預設關閉；'
-      +(audioState==="pending"?"你上次開咗環境音，撳一下畫面即會開始（瀏覽器需要互動先可出聲）。":"")+"</span>"
-      +'<button class="setBtn" data-toggle-audio>'+audioLabel+"</button></div>"
+      +'<div class="setRow"><span class="lbl">音樂</span>'
+      +'<span class="desc">古琴旋律＋低音＋和聲墊，連山風、流水、雀仔聲，全部程式即時生成。'
+      +(audioState==="pending"&&S.musicOn?"撳一下畫面即會開始（瀏覽器需要互動先可出聲）。":"")+"</span>"
+      +'<input class="volSlider" type="range" min="0" max="100" value="'+Math.round(S.musicVol*100)+'" data-vol-music aria-label="音樂音量">'
+      +'<span class="volPct" id="musicVolPct">'+Math.round(S.musicVol*100)+'%</span>'
+      +'<button class="setBtn" data-toggle-music>'+musicLabel+"</button></div>"
+      +'<div class="setRow"><span class="lbl">音效</span>'
+      +'<span class="desc">撳貓喵聲同煲水聲、吐納、突破、食丹、秘境打鬥、奇遇、天雷，全部有聲。</span>'
+      +'<input class="volSlider" type="range" min="0" max="100" value="'+Math.round(S.sfxVol*100)+'" data-vol-sfx aria-label="音效音量">'
+      +'<span class="volPct" id="sfxVolPct">'+Math.round(S.sfxVol*100)+'%</span>'
+      +'<button class="setBtn" data-toggle-sfx>'+sfxLabel+"</button></div>"
       +'<div class="setRow"><span class="lbl">橫帶形態</span>'
       +'<span class="desc">將視窗拉到螢幕底部、高度約 220–300px，即係返工掛機嘅橫帶形態；全視窗與手機亦可正常遊玩。離線收益封頂 '
       +offlineCapH()+' 小時，效率 '+Math.round(offlineEff()*100)+'%（龜息訣可提升），離線亦會煉丹。</span></div>'
@@ -1870,7 +2059,7 @@ function renderPanel(name,keepScroll){
       +'<span class="desc">桌面 EXE 版係螢幕底邊透明橫帶：置頂、滑鼠穿透、系統匣控制。下載同安裝步驟見專案 README；網頁版玩法完全相同。</span></div>'
       +'<div class="setRow"><span class="lbl">角色美術</span>'
       +'<span class="desc">全部貓貓角色圖由 <b>Gary</b> 提供（16 張：主角男女各三階段、劍／丹／體／符路線圖，同緣分到先現身嘅同伴）。</span></div>'
-      +'<div class="panelSec">玩法說明<span class="sealSm">v8</span></div>'
+      +'<div class="panelSec">玩法說明<span class="sealSm">v9</span></div>'
       +'<p class="hint" style="margin:0">開局揀男貓／女貓，修仙貓正面企喺崖頂，衣裝隨境界同路線改變'
       +'（粗布貓袍→宗門道袍／櫻紋法衣→劍／丹／體／符路線法衣→飛升仙衣）；'
       +'金丹背後旋轉法陣、元嬰腳下蓮台加浮空法器、大乘光輪雲海。圖鑑有全套衣著預覽；'
@@ -1878,8 +2067,9 @@ function renderPanel(name,keepScroll){
       +"突破冇 100%：成功率隨修為進度上升，未積滿都可搏；食境界丹／聚氣丹、額外苦修都加成功率（上限 95%）。"
       +"失敗損失部分修為兼經脈受損，但唔跌境界、唔清存檔。<br>"
       +"奇遇約八成吉、兩成凶（符修凶率 12%），唔想冒險可婉拒。緣分到後可入秘境歷練，通關得永久法寶。"
-      +"劍／丹／體／符四條路線嘅加成、衣裝同秘境獎勵全部唔同，詳見「圖鑑」路線表。</p>"
-      +'<p class="hint">修仙掛機 v8 · 貓貓圖 by Gary — 日夜跟真實時鐘，四季天氣流轉。慢慢修，唔催促，喵。</p>';
+      +"劍／丹／體／符四條路線嘅加成、衣裝同秘境獎勵全部唔同，詳見「圖鑑」路線表。<br>"
+      +"全部貓貓都會呼吸浮動、尾巴搖搖；撳佢哋會變可愛臉兼喵一聲。修為越滿、突破成功率越低、苦修得越勁，主角貓個樣就越掙扎（出汗、皺眉、震）。</p>"
+      +'<p class="hint">修仙掛機 v9 · 貓貓圖 by Gary — 古琴音樂同全套音效即時生成，音樂／音效可分開開關同調音量。日夜跟真實時鐘，四季天氣流轉。慢慢修，唔催促，喵。</p>';
   }
   panel.innerHTML=html;
   if(keepScroll) panel.scrollTop=scroll;
@@ -1908,50 +2098,49 @@ panel.addEventListener("click",function(e){
   if(mode){ S.buyMode=mode==="max"?"max":+mode; save(); render._panelSig=null; render(); return; }
   var fac=t.getAttribute("data-buy-fac");
   if(fac){ var bc=buyCost("fac",fac);
-    if(bc.n>0&&S.stone>=bc.cost){ S.stone-=bc.cost; S.fac[fac]+=bc.n; S.buys+=bc.n;
+    if(bc.n>0&&S.stone>=bc.cost){ S.stone-=bc.cost; S.fac[fac]+=bc.n; S.buys+=bc.n; playSfx("buy");
       bumpQuest("buy",bc.n); applyFacilityVisuals(); save(); checkAchievements();
       toast("<b>"+FACILITIES[fac].name+"</b> 升至 Lv "+S.fac[fac]); render(); }
     return; }
   var tech=t.getAttribute("data-buy-tech");
   if(tech){ var tc=buyCost("tech",tech);
     if(tc.n>0&&S.stone>=tc.cost&&S.tech[tech]<TECHS[tech].max){
-      S.stone-=tc.cost; S.tech[tech]+=tc.n; S.buys+=tc.n; bumpQuest("buy",tc.n);
+      S.stone-=tc.cost; S.tech[tech]+=tc.n; S.buys+=tc.n; bumpQuest("buy",tc.n); playSfx("buy");
       save(); toast("<b>"+TECHS[tech].name+"</b> 參悟至第 "+S.tech[tech]+" 重"); render(); }
     return; }
   if(t.hasAttribute("data-use-pill")&&S.pill>=1){
-    S.pill-=1; bumpQuest("pill",1);
+    S.pill-=1; bumpQuest("pill",1); playSfx("pillUse"); cuteCat("player",true);
     S.boostUntil=Math.max(Date.now(),S.boostUntil)+120000;
     save(); toast("<b>靈氣潮汐</b> 引動，收益 ×2"); render(); return; }
   var sellN=t.getAttribute("data-sell-pill");
   if(sellN){ var n=Math.min(+sellN,Math.floor(S.pill));
-    if(n>0){ S.pill-=n; S.stone+=pillPrice()*n; bumpQuest("pill",n); save();
+    if(n>0){ S.pill-=n; S.stone+=pillPrice()*n; bumpQuest("pill",n); playSfx("coin"); save();
       toast("售出聚靈丹 ×"+n+"，<b>+"+fmt(pillPrice()*n)+" 靈石</b>"); render(); }
     return; }
   var questId=t.getAttribute("data-claim-quest");
   if(questId){ ensureQuests();
     if(S.questClaimed.indexOf(questId)<0&&(S.questProg[questId]||0)>=QUESTS[questId].target){
-      S.questClaimed.push(questId); S.stone+=questReward(); save();
+      S.questClaimed.push(questId); S.stone+=questReward(); playSfx("quest"); save();
       toast("日課 <b>"+QUESTS[questId].name+"</b> 完成，靈石 +"+fmt(questReward())); render(); }
     return; }
   var craft=t.getAttribute("data-craft-pill");
   if(craft){ var pc=pillCost(craft);
     if(S.stone>=pc.stone&&S.herb>=pc.herb){
       S.stone-=pc.stone; S.herb-=pc.herb; S.pillStock[craft]++;
+      playSfx("pillCraft");
       save(); toast("煉成 <b>"+PILLS[craft].name()+"</b>（持有 "+S.pillStock[craft]+"）"); render();
     }
     return; }
   if(t.hasAttribute("data-use-heal")&&S.pillStock.heal>=1){
-    S.pillStock.heal--; S.injuryUntil=0; S.injuryLevel=0;
+    S.pillStock.heal--; S.injuryUntil=0; S.injuryLevel=0; playSfx("pillUse"); cuteCat("player",true);
     save(); toast("<b>療傷丹</b> 服下，經脈痊癒，修煉速度回復"); render(); return; }
   var raidTier=t.getAttribute("data-raid-start");
   if(raidTier!==null){ setPanel(null); startRaid(+raidTier); return; }
-  if(t.hasAttribute("data-toggle-audio")){
-    if(audioState==="on"){ S.audioOn=false; setAudio(false); }
-    else{ S.audioOn=true; setAudio(true); }
-    save(); render._panelSig=null; render(); return; }
+  if(t.hasAttribute("data-toggle-music")){ setMusic(!S.musicOn); return; }
+  if(t.hasAttribute("data-toggle-sfx")){ setSfx(!S.sfxOn); return; }
   var br=t.getAttribute("data-branch");
   if(br&&!S.branch&&S.stage>=4){
-    S.branch=br; save(); applyFacilityVisuals();
+    S.branch=br; save(); applyFacilityVisuals(); playSfx("arrival"); cuteCat("player",true);
     toast("擇道 <b>"+BRANCHES[br].name+"</b>，本命既定，喵 — 師父係"+BRANCHES[br].teacher+"，衣裝換上「"+outfitName(realmTier(),br,S.gender)+"」，秘境獎勵跟路線變",5600); render(); return; }
   if(t.hasAttribute("data-export")){
     var ta=$("saveCode"); ta.value=exportCode(); ta.select();
@@ -1982,8 +2171,9 @@ panel.addEventListener("click",function(e){
   if(t.hasAttribute("data-reset")){
     if(t.classList.contains("armed")){
       var keepBranch=S.branch, keepGender=S.gender;
-      stopAudioHard();
+      var keepAudio={musicOn:S.musicOn,sfxOn:S.sfxOn,musicVol:S.musicVol,sfxVol:S.sfxVol};
       S=freshState(); S.branch=keepBranch; S.gender=keepGender;
+      Object.assign(S,keepAudio); S.audioOn=S.musicOn; stopAudioHard(); playSfx("eventBad");
       ensureQuests(); applyFacilityVisuals(); save(true); setPanel(null);
       toast("已散功重修，<b>練氣初期</b> 重新開始"+(keepBranch?"（本命之道保留）":"")); render();
     }else{
@@ -1992,6 +2182,67 @@ panel.addEventListener("click",function(e){
     }
     return; }
 });
+
+panel.addEventListener("input",function(e){
+  var t=e.target;
+  if(t.hasAttribute&&t.hasAttribute("data-vol-music")){
+    S.musicVol=Math.max(0,Math.min(1,(+t.value||0)/100));
+    var pct=$("musicVolPct"); if(pct) pct.textContent=Math.round(S.musicVol*100)+"%";
+    applyAudioGains(false); save();
+  }else if(t.hasAttribute&&t.hasAttribute("data-vol-sfx")){
+    S.sfxVol=Math.max(0,Math.min(1,(+t.value||0)/100));
+    var pct2=$("sfxVolPct"); if(pct2) pct2.textContent=Math.round(S.sfxVol*100)+"%";
+    applyAudioGains(false); save();
+    playSfx("ui");
+  }
+});
+
+/* ----- v9 cute face + struggle face ----- */
+var cuteTimers={}, strugglePulseUntil=0;
+function spawnHearts(rect,n){
+  if(reduced||!rect) return;
+  var wrap=sceneWrap.getBoundingClientRect();
+  for(var i=0;i<(n||5);i++){
+    var h=document.createElement("div");
+    h.className="heartFloat"; h.textContent="♥";
+    h.style.fontSize=(15+Math.random()*13)+"px";
+    h.style.left=(rect.left-wrap.left+rect.width*(0.28+Math.random()*0.44))+"px";
+    h.style.top=(rect.top-wrap.top+rect.height*(0.16+Math.random()*0.2))+"px";
+    h.style.animationDelay=(i*0.09)+"s";
+    sceneWrap.appendChild(h);
+    (function(el){ setTimeout(function(){ el.remove(); },1700); })(h);
+  }
+}
+var CUTE_PITCH={player:1,teacher:0.78,partner:1.14,kid:1.32,friend:0.94,pet:1.45};
+function cuteCat(who,silent){
+  var el=who==="player"?$("cultivator")
+    :who==="pet"?$("petCat")
+    :document.querySelector('.companion[data-comp="'+who+'"]');
+  if(!el) return;
+  el.classList.add("cute");
+  clearTimeout(cuteTimers[who]);
+  cuteTimers[who]=setTimeout(function(){ el.classList.remove("cute"); },1750);
+  spawnHearts(el.getBoundingClientRect(),who==="player"?6:5);
+  if(!silent) playSfx("meow",CUTE_PITCH[who]||1);
+}
+/* Struggle grows with how full the cultivation bar is, how low the
+   breakthrough % is, extra hard training, injury and major tribulations. */
+function struggleInfo(){
+  if(S.stage>=MAX_STAGE) return {tier:0,intensity:0,chance:100,prog:1};
+  var c=breakChance({}), prog=c.prog;
+  var intensity=Math.pow(prog,1.5)*(0.35+0.65*(1-c.total/95))
+    +S.hardTrain*0.09+(Date.now()<S.injuryUntil?0.25:0)+(c.major?0.08:0);
+  if(Date.now()<strugglePulseUntil) intensity+=0.3;
+  var tier=intensity>=0.62?3:intensity>=0.38?2:intensity>=0.18?1:0;
+  return {tier:tier,intensity:intensity,chance:c.total,prog:prog};
+}
+function updateStruggleFace(){
+  var el=$("cultivator"); if(!el) return;
+  var info=struggleInfo();
+  [1,2,3].forEach(function(n){ el.classList.toggle("struggle"+n,info.tier===n); });
+  el.setAttribute("data-struggle",info.tier);
+  return info;
+}
 
 /* ----- 吐納 click: combo + 頓悟 crit ----- */
 var combo=0,comboExpireAt=0;
@@ -2004,6 +2255,8 @@ function doTuna(x,y){
   var crit=Math.random()<critChance();
   var g=clickGain()*comboMult*(crit?5:1); S.qi+=g; S.clicks++;
   bumpQuest("click",1);
+  playSfx("tuna",combo);
+  if(crit) playSfx("crit");
   if(window.__fxBurst&&!reduced) window.__fxBurst(x,y,crit?26:10);
   var el=document.createElement("div");
   el.className="floatGain"+(crit?" crit":"");
@@ -2032,12 +2285,25 @@ function tunaAtEvent(e){
   doTuna(e.clientX-r.left,e.clientY-r.top);
 }
 $("tunaBtn").addEventListener("click",tunaAtEvent);
-$("cultHit").addEventListener("click",tunaAtEvent);
+$("cultHit").addEventListener("click",function(e){ cuteCat("player"); tunaAtEvent(e); });
 $("cultHit").addEventListener("keydown",function(e){
   if(e.key==="Enter"||e.key===" "){
     e.preventDefault();
+    cuteCat("player");
     var r=sceneWrap.getBoundingClientRect();
     doTuna(r.width/2,r.height*0.42);
+  }
+});
+/* spirit pet: click for a cute face + meow (no economy change) */
+$("fxFront").addEventListener("click",function(e){
+  if(e.target.closest&&e.target.closest("#petCat")){
+    cuteCat("pet");
+    toast("<b>冰藍靈寵</b>：「喵嗚——」雙尾搖到星光都跌出嚟。",3000);
+  }
+});
+$("fxFront").addEventListener("keydown",function(e){
+  if((e.key==="Enter"||e.key===" ")&&e.target.id==="petCat"){
+    e.preventDefault(); cuteCat("pet");
   }
 });
 
@@ -2049,15 +2315,15 @@ function companionHelp(key){
   if(key==="kid"){
     if(now<readyAt){ toast("<b>"+name+"</b>：「師父，我去採靈草，陣間返，喵！」（冷卻 "+fmtDur((readyAt-now)/1000)+"）"); return; }
     S.helpReady[key]=now+20*60000;
-    var herbGift=Math.round(10+herbRate()*120); S.herb+=herbGift;
+    var herbGift=Math.round(10+herbRate()*120); S.herb+=herbGift; playSfx("chime");
     save(); toast("<b>"+name+"</b>：「"+COMPANIONS.kid.line+"」靈草 +"+fmt(herbGift),4600); render(); return;
   }
   if(key==="friend"){
     if(now<readyAt){ toast("<b>"+name+"</b>：「"+COMPANIONS.friend.line+"」（冷卻 "+fmtDur((readyAt-now)/1000)+"）"); return; }
     S.helpReady[key]=now+30*60000;
-    if(raidTokenCount()<3){ S.raidTokens++; save();
+    if(raidTokenCount()<3){ S.raidTokens++; playSfx("coin"); save();
       toast("<b>"+name+"</b> 塞咗塊秘境令牌俾你：「一齊去闖，喵！」令牌 +1",4600); }
-    else { var g=stoneBonus(2); save();
+    else { var g=stoneBonus(2); playSfx("coin"); save();
       toast("<b>"+name+"</b>：「令牌夠啦，呢啲靈石拎去用。」靈石 +"+fmt(g),4600); }
     render(); return;
   }
@@ -2067,7 +2333,7 @@ function companionHelp(key){
       +(S.helpBuff>0?"（現有護法 +"+S.helpBuff+"%）":""),4200);
     return;
   }
-  S.helpReady[key]=now+(key==="teacher"?30:45)*60000;
+  S.helpReady[key]=now+(key==="teacher"?30:45)*60000; playSfx("chime");
   if(key==="teacher"&&S.branch==="ti"){
     S.frenzyUntil=now+60000;
     S.helpBuff=Math.max(S.helpBuff,4); S.helpSource=name;
@@ -2082,9 +2348,9 @@ function companionHelp(key){
 }
 document.querySelectorAll(".companion").forEach(function(el){
   var key=el.getAttribute("data-comp");
-  el.addEventListener("click",function(){ companionHelp(key); });
+  el.addEventListener("click",function(){ cuteCat(key); companionHelp(key); });
   el.addEventListener("keydown",function(e){
-    if(e.key==="Enter"||e.key===" "){ e.preventDefault(); companionHelp(key); }
+    if(e.key==="Enter"||e.key===" "){ e.preventDefault(); cuteCat(key); companionHelp(key); }
   });
 });
 
@@ -2131,6 +2397,7 @@ function openBreakDialog(){
   var req=reqFor(S.stage);
   if(S.qi<req*0.1){ toast("修為未夠一成，先吐納積修為再搏"); return; }
   breakOpts={useBreakPill:S.pillStock.break>0,useJuqi:false,useHumai:S.pillStock.humai>0};
+  playSfx("eventAppear");
   renderBreakDialog();
   $("breakModal").classList.add("show");
 }
@@ -2180,7 +2447,8 @@ $("breakModalBody").addEventListener("click",function(e){
   if(t.hasAttribute("data-hard-train")){
     var cost=Math.round(reqFor(S.stage)*0.06);
     if(S.hardTrain<5&&S.qi>=cost+reqFor(S.stage)*0.1){
-      S.qi-=cost; S.hardTrain++; save(); renderBreakDialog(); render();
+      S.qi-=cost; S.hardTrain++; strugglePulseUntil=Date.now()+1600;
+      playSfx("hardTrain"); save(); renderBreakDialog(); render();
       toast("<b>苦修</b> · 成功率 +2%（共 +"+(S.hardTrain*2)+"%）");
     }
     return;
@@ -2205,6 +2473,7 @@ function attemptBreakthrough(forceRoll){
     bumpQuest("break",1);
     var reward=breakReward(S.stage); S.stone+=reward;
     save(true); render(); applyFacilityVisuals();
+    playSfx("breakOk"); cuteCat("player",true);
     showSplash(major?"渡劫成功":"突破成功",realmLabel(S.stage));
     if(major) tribulationFX();
     var pillar=$("pillar");
@@ -2227,6 +2496,7 @@ function attemptBreakthrough(forceRoll){
   S.injuryLevel=humai?2:1;
   bumpQuest("break",1);
   save(true); render(); applyFacilityVisuals();
+  playSfx("breakFail"); strugglePulseUntil=Date.now()+2000; updateStruggleFace();
   var dark=$("tribDark"); dark.classList.add("on");
   setTimeout(function(){ dark.classList.remove("on"); },1400);
   showSplash("突破失敗","經脈受損");
@@ -2242,13 +2512,15 @@ function doPrestige(){
   wash.classList.remove("on"); void wash.offsetWidth; wash.classList.add("on");
   setTimeout(function(){
     var keep={branch:S.branch,gender:S.gender,collection:S.collection,achievements:S.achievements,artifacts:S.artifacts,
-      prestige:S.prestige+1,audioOn:S.audioOn,buyMode:S.buyMode,
+      prestige:S.prestige+1,audioOn:S.musicOn,musicOn:S.musicOn,sfxOn:S.sfxOn,
+      musicVol:S.musicVol,sfxVol:S.sfxVol,buyMode:S.buyMode,
       questDay:S.questDay,questIds:S.questIds,questProg:S.questProg,questClaimed:S.questClaimed,
       doubleDay:S.doubleDay,clicks:S.clicks,events:S.events,bestCombo:S.bestCombo,seenEvent:true};
     S=freshState();
     Object.assign(S,keep);
     S.stone=60+S.prestige*40; S.pill=2; S.raidTokens=1; S.raidTokenAt=Date.now();
     ensureQuests(); applyFacilityVisuals(); save(true); setPanel(null);
+    playSfx("prestige"); cuteCat("player",true);
     showSplash("飛升轉世","第 "+(S.prestige+1)+" 世");
     petalBurst(34);
     toast("<b>飛升轉世</b> · 第 "+(S.prestige+1)+" 世，永久收益 ×"+prestigeMult().toFixed(2),5200);
@@ -2353,6 +2625,7 @@ function showEvent(){
     +'<div class="evTimer"><i id="evBar"></i></div>';
   card.classList.add("show");
   card.setAttribute("aria-hidden","false");
+  playSfx("eventAppear");
   if(!S.seenEvent){
     S.seenEvent=true; save();
     toast("<b>奇遇</b> 偶至 — 約八成吉、兩成凶，唔想冒險可以婉拒",5200);
@@ -2364,12 +2637,13 @@ function showEvent(){
       var which=btn.getAttribute("data-ev");
       hideEvent(); scheduleEvent(false);
       if(which==="decline"){
+        playSfx("ui");
         toast("<b>"+ev.title+"</b> · 你婉拒離開，安然無事",3600);
         return;
       }
       var msg;
-      if(Math.random()<eventHarmChance()) msg=eventHarm(ev);
-      else msg=ev[which].run();
+      if(Math.random()<eventHarmChance()){ msg=eventHarm(ev); playSfx("eventBad"); strugglePulseUntil=Date.now()+1500; }
+      else{ msg=ev[which].run(); playSfx("eventGood"); }
       S.events++; bumpQuest("event",1);
       save(); checkAchievements(); render();
       toast("<b>"+ev.title+"</b> · "+msg,5200);
@@ -2403,7 +2677,7 @@ function startRaid(tierIdx){
   var tier=RAID_TIERS[tierIdx];
   if(!tier||S.stage<tier.stage){ toast("境界未夠，入唔到呢個秘境"); return; }
   if(raidTokenCount()<1){ toast("冇秘境令牌 — 令牌每 15 分鐘回復一塊（上限 3）"+(hasCompanion("friend")?"，好友亦會送":"")); return; }
-  S.raidTokens--; S.raidTokenAt=Date.now(); S.raidRuns++;
+  S.raidTokens--; S.raidTokenAt=Date.now(); S.raidRuns++; playSfx("raidStart");
   bumpQuest("raid",1);
   var depth=3+Math.min(2,tierIdx);
   raid={tier:tierIdx,depth:depth,step:0,hp:raidMaxHp(),maxHp:raidMaxHp(),
@@ -2442,8 +2716,11 @@ function raidDamage(fromClick){
   var dmg=raidPower()*(0.85+Math.random()*0.4)*(crit?2.2:1)
     *(fromClick?(S.branch==="ti"?1.6:1.15):1);
   raid.foeHp-=dmg;
+  playSfx("raidHit",crit?1:0);
+  if(crit) playSfx("crit");
   raid.log.push((fromClick?"你主動出招":"你自動應戰")+(crit?"，頓悟一擊":"")+"，"+raid.foe+" 受傷 -"+fmt(dmg));
   if(raid.foeHp<=0){
+    playSfx("foeDown");
     raid.log.push("擊敗 "+raid.foe+"！戰利品："+raidLootGain(raid.step>=raid.depth-1?2.2:1));
     raid.step++;
     if(raid.step>=raid.depth){ raidFinish(true); return; }
@@ -2458,6 +2735,7 @@ function raidTick(){
   var shield=S.branch==="fu"?0.75:1;
   var dmg=raid.foeAtk*shield*(0.85+Math.random()*0.35);
   raid.hp-=dmg;
+  playSfx("raidHurt");
   raid.log.push(raid.foe+" 反擊，你氣血 -"+fmt(dmg)+(S.branch==="fu"?"（符盾卸力）":""));
   if(raid.hp<=0){ raid.hp=0; raidFinish(false); return; }
   renderRaid();
@@ -2490,6 +2768,8 @@ function raidFinish(won,retreated){
       +(art?"，更得永久法寶「"+art.name+"」（"+art.desc+"）":"")
     :retreated?"見好就收，撤出秘境，帶回靈石 +"+fmt(st)+"、靈草 +"+fmt(hb)+(pl?"、聚氣丹 +"+pl:"")
     :"不敵守關獸，被令牌傳送返山門，只帶回一半戰利品，經脈受損 8 分鐘。");
+  playSfx(won?"raidWin":retreated?"chime":"raidLose");
+  if(won) cuteCat("player",true);
   save(true); checkAchievements(); render(); applyFacilityVisuals();
   renderRaid();
 }
@@ -2543,7 +2823,7 @@ $("raidModalBody").addEventListener("click",function(e){
   var t=e.target.closest("button"); if(!t||t.disabled||!raid) return;
   if(t.hasAttribute("data-raid-attack")) raidDamage(true);
   else if(t.hasAttribute("data-raid-pill")&&S.pill>=1&&!raid.done){
-    S.pill--;
+    S.pill--; playSfx("pillUse");
     var heal=raid.maxHp*(S.branch==="dan"?0.45:0.3);
     raid.hp=Math.min(raid.maxHp,raid.hp+heal);
     raid.log.push("服聚氣丹，氣血回復 +"+fmt(heal)+(S.branch==="dan"?"（丹修藥力）":""));
@@ -2578,84 +2858,340 @@ function tribulationFX(){
   setTimeout(function(){ dark.classList.remove("on"); },2600);
 }
 
-/* ===== ambient audio (procedural guqin + wind/water) ===== */
-var AC=null,audioNodes=null,pluckTimer=null;
+/* ===== v9 full audio suite: procedural guqin BGM + ambience + SFX =====
+   Everything is synthesised with WebAudio — no audio files. Music and SFX
+   have separate toggles and volumes. Browsers require a user gesture before
+   sound, so enabled-but-not-started is an honest "pending" state and the
+   first pointer/key interaction starts the engine. */
+var AC=null,musicGain=null,sfxGain=null,ambientGain=null,delaySend=null,noiseBuf=null;
 var audioState="off"; /* off | pending (wants on, needs interaction) | on */
-function setAudio(on){
-  if(!on){
-    audioState="off";
-    clearTimeout(pluckTimer);
-    if(AC) AC.suspend();
-    return;
-  }
+var bgmTimer=null,bgmBeat=0,bgmNextAt=0;
+var lastSfxAt={};
+function audioWanted(){ return !!(S.musicOn||S.sfxOn); }
+function refreshAudioState(){
+  audioState=(AC&&AC.state==="running"&&audioWanted())?"on":(audioWanted()?"pending":"off");
+  updateMusicBtn();
+}
+function updateMusicBtn(){
+  var b=$("musicBtn"); if(!b) return;
+  var label,cls;
+  if(!S.musicOn){ label="♪ 音樂已關"; cls=""; }
+  else if(audioState==="on"){ label="♪ 音樂開"; cls="on"; }
+  else{ label="♪ 撳一下開音樂"; cls="pending"; }
+  if(b.textContent!==label) b.textContent=label;
+  if(b.className!==cls) b.className=cls;
+  b.setAttribute("aria-pressed",S.musicOn?"true":"false");
+}
+function ensureAudio(){
+  if(!audioWanted()){ refreshAudioState(); return; }
   if(!AC){
     try{
       AC=new (window.AudioContext||window.webkitAudioContext)();
-      var master=AC.createGain(); master.gain.value=0.5; master.connect(AC.destination);
-      var len=AC.sampleRate*3, buf=AC.createBuffer(1,len,AC.sampleRate), d=buf.getChannelData(0), last=0;
+      var comp=AC.createDynamicsCompressor();
+      comp.threshold.value=-20; comp.ratio.value=6; comp.connect(AC.destination);
+      musicGain=AC.createGain(); musicGain.connect(comp);
+      sfxGain=AC.createGain(); sfxGain.connect(comp);
+      ambientGain=AC.createGain(); ambientGain.gain.value=1; ambientGain.connect(musicGain);
+      /* gentle echo so the guqin sits in a valley, not a cupboard */
+      var delay=AC.createDelay(1); delay.delayTime.value=0.38;
+      var fb=AC.createGain(); fb.gain.value=0.32;
+      var dFilt=AC.createBiquadFilter(); dFilt.type="lowpass"; dFilt.frequency.value=1800;
+      var wet=AC.createGain(); wet.gain.value=0.16;
+      delaySend=AC.createGain(); delaySend.gain.value=1;
+      delaySend.connect(delay); delay.connect(dFilt); dFilt.connect(fb); fb.connect(delay);
+      delay.connect(wet); wet.connect(musicGain);
+      /* shared noise buffer for wind / water / whooshes */
+      var len=AC.sampleRate*3;
+      noiseBuf=AC.createBuffer(1,len,AC.sampleRate);
+      var d=noiseBuf.getChannelData(0), last=0;
       for(var i=0;i<len;i++){ var w=Math.random()*2-1; last=(last+0.02*w)/1.02; d[i]=last*3.2; }
-      var src=AC.createBufferSource(); src.buffer=buf; src.loop=true;
-      var filt=AC.createBiquadFilter(); filt.type="lowpass"; filt.frequency.value=420;
-      var ng=AC.createGain(); ng.gain.value=0.16;
-      var lfo=AC.createOscillator(); lfo.frequency.value=0.07;
-      var lfoG=AC.createGain(); lfoG.gain.value=140;
-      lfo.connect(lfoG); lfoG.connect(filt.frequency);
-      src.connect(filt); filt.connect(ng); ng.connect(master); src.start(); lfo.start();
-      audioNodes={master:master,windGain:ng};
+      /* mountain wind */
+      var wind=AC.createBufferSource(); wind.buffer=noiseBuf; wind.loop=true;
+      var windF=AC.createBiquadFilter(); windF.type="lowpass"; windF.frequency.value=400;
+      var windG=AC.createGain(); windG.gain.value=0.038;
+      var windLfo=AC.createOscillator(); windLfo.frequency.value=0.07;
+      var windLfoG=AC.createGain(); windLfoG.gain.value=150;
+      windLfo.connect(windLfoG); windLfoG.connect(windF.frequency);
+      wind.connect(windF); windF.connect(windG); windG.connect(ambientGain);
+      wind.start(); windLfo.start();
+      /* waterfall / stream */
+      var water=AC.createBufferSource(); water.buffer=noiseBuf; water.loop=true;
+      water.playbackRate.value=1.7;
+      var waterF=AC.createBiquadFilter(); waterF.type="bandpass"; waterF.frequency.value=950; waterF.Q.value=0.55;
+      var waterG=AC.createGain(); waterG.gain.value=0.013;
+      var waterLfo=AC.createOscillator(); waterLfo.frequency.value=0.13;
+      var waterLfoG=AC.createGain(); waterLfoG.gain.value=0.005;
+      waterLfo.connect(waterLfoG); waterLfoG.connect(waterG.gain);
+      water.connect(waterF); waterF.connect(waterG); waterG.connect(ambientGain);
+      water.start(); waterLfo.start();
     }catch(e){ AC=null; }
   }
   if(AC){
+    applyAudioGains(true);
     var p=AC.resume();
-    if(AC.state==="running"){ audioState="on"; schedulePluck(); }
-    else{
-      audioState="pending";
-      if(p&&p.then) p.then(function(){
-        if(S.audioOn&&AC.state==="running"){ audioState="on"; schedulePluck(); render(); }
-      });
-    }
-  }else audioState="pending";
+    if(p&&p.then) p.then(function(){ refreshAudioState(); startBgm(); render._panelSig=null; });
+    refreshAudioState(); startBgm();
+  }else refreshAudioState();
 }
-function stopAudioHard(){
-  /* reset: silence wind noise immediately, forget the on-switch */
-  audioState="off";
-  clearTimeout(pluckTimer);
-  if(AC){
-    if(audioNodes&&audioNodes.windGain) audioNodes.windGain.gain.value=0;
-    AC.suspend();
-    if(audioNodes&&audioNodes.windGain)
-      setTimeout(function(){ if(audioNodes) audioNodes.windGain.gain.value=0.16; },400);
+function applyAudioGains(instant){
+  if(!AC||!musicGain) return;
+  var t=AC.currentTime;
+  var mv=S.musicOn?S.musicVol*0.85:0, sv=S.sfxOn?S.sfxVol*0.9:0;
+  if(instant){ musicGain.gain.value=mv; sfxGain.gain.value=sv; }
+  else{
+    musicGain.gain.cancelScheduledValues(t);
+    musicGain.gain.setTargetAtTime(mv,t,0.25);
+    sfxGain.gain.cancelScheduledValues(t);
+    sfxGain.gain.setTargetAtTime(sv,t,0.08);
   }
 }
-document.addEventListener("pointerdown",function(){
-  if(audioState==="pending"&&S.audioOn) setAudio(true);
-});
-var PENTA=[196,220,261.6,293.7,329.6,392,440,523.3];
-function schedulePluck(){
-  clearTimeout(pluckTimer);
-  pluckTimer=setTimeout(function(){
-    if(AC&&audioState==="on"&&!document.hidden){
-      var f=PENTA[Math.floor(Math.random()*PENTA.length)];
-      var t=AC.currentTime;
-      [1,2,3].forEach(function(h,i){
-        var o=AC.createOscillator(); o.type="triangle"; o.frequency.value=f*h;
-        var g=AC.createGain(); var amp=0.11/(i+1);
-        g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(amp,t+0.012);
-        g.gain.exponentialRampToValueAtTime(0.0001,t+2.6-i*0.5);
-        o.connect(g); g.connect(audioNodes.master); o.start(t); o.stop(t+2.8);
-      });
+function setMusic(on){
+  S.musicOn=!!on; S.audioOn=S.musicOn; save();
+  if(on) ensureAudio(); else{ applyAudioGains(false); stopBgm(); refreshAudioState(); }
+  render._panelSig=null; render();
+}
+function setSfx(on){
+  S.sfxOn=!!on; save();
+  if(on) ensureAudio(); else{ applyAudioGains(false); refreshAudioState(); }
+  render._panelSig=null; render();
+}
+function stopAudioHard(){
+  /* reset keeps the player's audio settings; just re-apply them */
+  applyAudioGains(false); refreshAudioState();
+}
+document.addEventListener("pointerdown",function(){ if(audioState==="pending") ensureAudio(); },true);
+document.addEventListener("keydown",function(){ if(audioState==="pending") ensureAudio(); },true);
+$("musicBtn").addEventListener("click",function(){ setMusic(!S.musicOn); });
+
+/* ----- BGM: guqin melody + bass + pad over a 32-beat pentatonic loop ----- */
+var SCALE_SEMI=[0,2,4,7,9,12,14,16,19,21,24,26,28];
+function scaleFreq(deg,base){ return (base||146.83)*Math.pow(2,SCALE_SEMI[Math.max(0,Math.min(SCALE_SEMI.length-1,deg))]/12); }
+/* [beat, scale degree, length in beats, velocity] — a slow, sparse phrase */
+var MELODY=[
+  [0,7,2,.9],[2,9,1,.7],[3,7,1,.6],[4,4,2,.8],[6,5,2,.65],
+  [8,4,2,.85],[10,2,1,.6],[11,4,1,.65],[12,5,3,.8],[15,4,1,.5],
+  [16,7,2,.9],[18,9,1,.7],[19,10,1,.75],[20,9,2,.8],[22,7,2,.6],
+  [24,5,2,.85],[26,4,1,.6],[27,2,1,.55],[28,4,2,.75],[30,0,2,.6]
+];
+var CHORDS=[ /* per 8 beats: [bass freq, pad degrees] D – Bm – G – A */
+  [73.42,[0,4,7]],[61.74,[-1,2,5]],[98.00,[-3,0,4]],[110.00,[-2,2,5]]
+];
+function pluck(freq,when,vel,decay,bus){
+  if(!AC) return;
+  var out=bus||musicGain;
+  var filt=AC.createBiquadFilter(); filt.type="lowpass"; filt.frequency.value=2600;
+  filt.connect(out); if(delaySend&&out===musicGain) filt.connect(delaySend);
+  [[1,"triangle",1],[2,"sine",0.42],[3,"sine",0.16]].forEach(function(h){
+    var o=AC.createOscillator(); o.type=h[1]; o.frequency.value=freq*h[0];
+    var g=AC.createGain(), amp=vel*0.13*h[2];
+    g.gain.setValueAtTime(0,when);
+    g.gain.linearRampToValueAtTime(amp,when+0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001,when+(decay||2.6)/h[0]);
+    o.connect(g); g.connect(filt); o.start(when); o.stop(when+(decay||2.6)+0.1);
+  });
+  /* fingernail pick transient */
+  var src=AC.createBufferSource(); src.buffer=noiseBuf;
+  var bp=AC.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=3200; bp.Q.value=1.2;
+  var ng=AC.createGain();
+  ng.gain.setValueAtTime(vel*0.018,when);
+  ng.gain.exponentialRampToValueAtTime(0.0001,when+0.05);
+  src.connect(bp); bp.connect(ng); ng.connect(out);
+  src.start(when,Math.random()*2); src.stop(when+0.07);
+}
+function padChord(degs,when,dur){
+  degs.forEach(function(deg){
+    var f=deg<0?146.83*Math.pow(2,deg/12):scaleFreq(deg);
+    [-4,4].forEach(function(cents){
+      var o=AC.createOscillator(); o.type="sine"; o.frequency.value=f; o.detune.value=cents;
+      var filt=AC.createBiquadFilter(); filt.type="lowpass"; filt.frequency.value=900;
+      var g=AC.createGain();
+      g.gain.setValueAtTime(0,when);
+      g.gain.linearRampToValueAtTime(0.016,when+dur*0.35);
+      g.gain.setValueAtTime(0.016,when+dur*0.7);
+      g.gain.linearRampToValueAtTime(0,when+dur);
+      o.connect(filt); filt.connect(g); g.connect(musicGain);
+      o.start(when); o.stop(when+dur+0.1);
+    });
+  });
+}
+function birdChirp(when){
+  var base=2300+Math.random()*900;
+  [0,0.16].forEach(function(off,i){
+    var o=AC.createOscillator(); o.type="sine";
+    var t=when+off;
+    o.frequency.setValueAtTime(base*(i?1.12:1),t);
+    o.frequency.exponentialRampToValueAtTime(base*1.35,t+0.07);
+    o.frequency.exponentialRampToValueAtTime(base*1.05,t+0.13);
+    var g=AC.createGain();
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(0.014,t+0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+0.15);
+    o.connect(g); g.connect(ambientGain); o.start(t); o.stop(t+0.18);
+  });
+}
+var BEAT=60/72;
+function scheduleBeat(beat,when){
+  var bar=Math.floor(beat/8)%4, chord=CHORDS[bar];
+  if(beat%8===0){ pluck(chord[0],when,0.85,4.2); padChord(chord[1],when,BEAT*8); }
+  if(beat%8===4) pluck(chord[0]*1.5,when,0.4,3.2);
+  MELODY.forEach(function(n){
+    if(n[0]===beat) pluck(scaleFreq(n[1]),when,n[3],2.4+n[2]*0.5);
+  });
+  var hour=new Date().getHours();
+  if(hour>=6&&hour<19&&Math.random()<0.10) birdChirp(when+Math.random()*BEAT*0.7);
+}
+function startBgm(){
+  if(!AC||AC.state!=="running"||!S.musicOn||bgmTimer) return;
+  bgmNextAt=Math.max(bgmNextAt,AC.currentTime+0.08);
+  bgmTimer=setInterval(function(){
+    if(!S.musicOn||!AC||AC.state!=="running"){ stopBgm(); return; }
+    if(document.hidden){ bgmNextAt=AC.currentTime+0.1; return; }
+    while(bgmNextAt<AC.currentTime+0.7){
+      scheduleBeat(bgmBeat%32,bgmNextAt);
+      bgmBeat++; bgmNextAt+=BEAT;
     }
-    if(audioState==="on") schedulePluck();
-  },2600+Math.random()*5200);
+  },240);
+}
+function stopBgm(){ if(bgmTimer){ clearInterval(bgmTimer); bgmTimer=null; } }
+
+/* ----- SFX synth ----- */
+function sfxReady(){ return AC&&AC.state==="running"&&S.sfxOn; }
+function tone(freq0,freq1,dur,type,amp,when,filterFreq){
+  if(!sfxReady()) return;
+  var t=when||AC.currentTime;
+  var o=AC.createOscillator(); o.type=type||"sine";
+  o.frequency.setValueAtTime(freq0,t);
+  if(freq1&&freq1!==freq0) o.frequency.exponentialRampToValueAtTime(Math.max(20,freq1),t+dur);
+  var g=AC.createGain();
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(amp,t+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  var head=g;
+  if(filterFreq){
+    var f=AC.createBiquadFilter(); f.type="lowpass"; f.frequency.value=filterFreq;
+    o.connect(f); head=f;
+  }else o.connect(g);
+  if(filterFreq) head.connect(g);
+  g.connect(sfxGain); o.start(t); o.stop(t+dur+0.05);
+}
+function noiseHit(dur,filterType,filterFreq,amp,when,sweepTo){
+  if(!sfxReady()) return;
+  var t=when||AC.currentTime;
+  var src=AC.createBufferSource(); src.buffer=noiseBuf; src.loop=true;
+  var f=AC.createBiquadFilter(); f.type=filterType||"lowpass"; f.frequency.value=filterFreq||800;
+  if(sweepTo) f.frequency.exponentialRampToValueAtTime(sweepTo,t+dur);
+  var g=AC.createGain();
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(amp,t+Math.min(0.03,dur*0.25));
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  src.connect(f); f.connect(g); g.connect(sfxGain);
+  src.start(t,Math.random()*2); src.stop(t+dur+0.05);
+}
+function arp(degs,step,amp,base){
+  if(!sfxReady()) return;
+  var t=AC.currentTime;
+  degs.forEach(function(deg,i){
+    var f=scaleFreq(deg,base||293.66);
+    tone(f,f,0.9,"triangle",amp,t+i*step);
+    tone(f*2,f*2,0.5,"sine",amp*0.35,t+i*step);
+  });
+}
+function meowSound(pitch){
+  if(!sfxReady()) return;
+  var t=AC.currentTime, p=pitch||1;
+  var o=AC.createOscillator(); o.type="sawtooth";
+  o.frequency.setValueAtTime(520*p,t);
+  o.frequency.exponentialRampToValueAtTime(790*p,t+0.14);
+  o.frequency.exponentialRampToValueAtTime(610*p,t+0.3);
+  o.frequency.exponentialRampToValueAtTime(430*p,t+0.44);
+  var vib=AC.createOscillator(); vib.frequency.value=26;
+  var vibG=AC.createGain(); vibG.gain.value=14*p;
+  vib.connect(vibG); vibG.connect(o.frequency);
+  var form=AC.createBiquadFilter(); form.type="bandpass"; form.Q.value=2.2;
+  form.frequency.setValueAtTime(750,t);
+  form.frequency.exponentialRampToValueAtTime(1150,t+0.16);
+  form.frequency.exponentialRampToValueAtTime(620,t+0.44);
+  var g=AC.createGain();
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(0.075,t+0.06);
+  g.gain.setValueAtTime(0.075,t+0.3);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+0.48);
+  o.connect(form); form.connect(g); g.connect(sfxGain);
+  o.start(t); o.stop(t+0.52); vib.start(t); vib.stop(t+0.52);
+  /* purr underneath the tail of the meow */
+  var po=AC.createOscillator(); po.type="sine"; po.frequency.value=54*p;
+  var am=AC.createOscillator(); am.frequency.value=24;
+  var amG=AC.createGain(); amG.gain.value=0.02;
+  var pg=AC.createGain(); pg.gain.value=0;
+  pg.gain.setValueAtTime(0,t+0.32);
+  pg.gain.linearRampToValueAtTime(0.032,t+0.45);
+  pg.gain.linearRampToValueAtTime(0,t+1.15);
+  am.connect(amG); amG.connect(pg.gain);
+  po.connect(pg); pg.connect(sfxGain);
+  po.start(t+0.32); po.stop(t+1.2); am.start(t+0.32); am.stop(t+1.2);
+}
+function gongSound(amp){
+  if(!sfxReady()) return;
+  var t=AC.currentTime;
+  [98,147,196,261,392].forEach(function(f,i){
+    tone(f,f*0.995,2.6-i*0.3,"sine",amp/(i+1),t);
+  });
+  noiseHit(0.5,"bandpass",2400,amp*0.25,t);
 }
 function thunderSound(){
-  if(!AC||audioState!=="on") return;
-  var t=AC.currentTime, len=Math.floor(AC.sampleRate*1.4);
-  var buf=AC.createBuffer(1,len,AC.sampleRate), d=buf.getChannelData(0), last=0;
-  for(var i=0;i<len;i++){ var w=Math.random()*2-1; last=(last+0.06*w)/1.06; d[i]=last*4*(1-i/len); }
-  var src=AC.createBufferSource(); src.buffer=buf;
-  var f=AC.createBiquadFilter(); f.type="lowpass"; f.frequency.value=180;
-  var g=AC.createGain(); g.gain.value=0.5;
-  src.connect(f); f.connect(g); g.connect(audioNodes.master); src.start(t);
+  if(!sfxReady()) return;
+  noiseHit(1.5,"lowpass",170,0.5,AC.currentTime,60);
+  noiseHit(0.28,"highpass",1400,0.10,AC.currentTime);
+}
+function playSfx(name,opt){
+  if(!S.sfxOn||!AC) return; /* never create a context without a gesture */
+  if(AC.state!=="running"){ AC.resume(); return; }
+  var now=performance.now();
+  var minGap={tuna:70,meow:240,ui:60,raidHit:180}[name]||0;
+  if(minGap&&now-(lastSfxAt[name]||0)<minGap) return;
+  lastSfxAt[name]=now;
+  var t=AC.currentTime;
+  switch(name){
+    case "ui": tone(660,590,0.07,"triangle",0.035); break;
+    case "meow": meowSound(opt||1); break;
+    case "tuna":
+      pluck(scaleFreq(4+Math.min(6,Math.floor((opt||0)/4)),293.66),t,0.5,1.6,sfxGain);
+      noiseHit(0.22,"bandpass",620,0.028,t,980);
+      break;
+    case "crit": arp([7,9,10,12],0.07,0.06); noiseHit(0.4,"highpass",5200,0.03); break;
+    case "buy": tone(1318,1318,0.16,"sine",0.055); tone(1760,1760,0.24,"sine",0.05,t+0.07); break;
+    case "coin": tone(1568,1568,0.14,"sine",0.05); tone(2093,2093,0.22,"sine",0.045,t+0.06); break;
+    case "pillUse":
+      tone(420,760,0.32,"sine",0.06); arp([5,7,9],0.09,0.045);
+      noiseHit(0.3,"bandpass",1400,0.02,t,2600); break;
+    case "pillCraft":
+      noiseHit(0.35,"bandpass",900,0.05,t,500);
+      tone(523,523,0.5,"triangle",0.055,t+0.18); tone(784,784,0.7,"triangle",0.05,t+0.3); break;
+    case "hardTrain":
+      tone(120,70,0.28,"sine",0.11); noiseHit(0.3,"bandpass",480,0.045,t,300);
+      tone(220,180,0.2,"triangle",0.04,t+0.05); break;
+    case "breakOk": gongSound(0.11); arp([4,7,9,12],0.13,0.065); break;
+    case "breakFail":
+      tone(196,82,0.9,"triangle",0.10); noiseHit(0.7,"lowpass",300,0.09,t,90);
+      tone(147,98,0.8,"sine",0.06,t+0.12); break;
+    case "prestige": gongSound(0.12); arp([0,4,7,9,12],0.16,0.07,220); break;
+    case "eventAppear": tone(1046,1046,1.1,"sine",0.05); tone(1568,1568,0.9,"sine",0.03,t+0.12); break;
+    case "eventGood": arp([4,7,9],0.1,0.055); break;
+    case "eventBad": tone(233,155,0.55,"triangle",0.07); noiseHit(0.4,"lowpass",420,0.05); break;
+    case "arrival": meowSound(1.08); arp([5,7,9,12],0.12,0.05); break;
+    case "chime": arp([7,9],0.1,0.045); break;
+    case "quest": arp([4,7,12],0.09,0.055); break;
+    case "achieve": gongSound(0.06); arp([7,9,12],0.11,0.05); break;
+    case "raidStart": noiseHit(0.55,"bandpass",500,0.07,t,2400); tone(196,392,0.5,"triangle",0.05); break;
+    case "raidHit":
+      noiseHit(0.16,"bandpass",1800,opt?0.075:0.045,t,700);
+      tone(opt?180:140,70,0.18,"sine",opt?0.11:0.07); break;
+    case "raidHurt": tone(160,90,0.25,"triangle",0.07); noiseHit(0.2,"lowpass",500,0.05); break;
+    case "foeDown": arp([9,7,4],0.08,0.05); noiseHit(0.35,"lowpass",600,0.06); break;
+    case "raidWin": gongSound(0.09); arp([4,7,9,12,14],0.12,0.06); break;
+    case "raidLose": tone(262,131,0.9,"triangle",0.08); tone(196,98,0.9,"sine",0.06,t+0.15); break;
+    case "thunder": thunderSound(); break;
+  }
 }
 
 /* ===== canvas FX: qi spiral, weather, lightning (particle-capped) ===== */
@@ -2823,6 +3359,7 @@ $("welcomeDouble").addEventListener("click",function(){
   S.doubleDay=todayStr();
   S.qi+=pendingGrant.qi; S.herb+=Math.max(0,pendingGrant.herb); S.pill+=pendingGrant.pill;
   $("welcome").style.display="none";
+  playSfx("quest"); cuteCat("player",true);
   toast("<b>雙倍領取</b> · 靈氣再 +"+fmt(pendingGrant.qi),4200);
   pendingGrant=null; save(); render();
 });
@@ -2881,6 +3418,13 @@ document.addEventListener("visibilitychange",function(){
 window.addEventListener("beforeunload",function(){ save(); });
 window.addEventListener("resize",function(){ fitScene(); fxResize(); });
 
+document.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest("button"):null;
+  if(!b||b.disabled) return;
+  if(b.id==="tunaBtn"||b.id==="musicBtn"||b.hasAttribute("data-create-gender")) return;
+  playSfx("ui");
+});
+
 /* ----- boot ----- */
 var loaded=load();
 if(loaded){
@@ -2891,7 +3435,8 @@ if(loaded){
 }else{
   ensureQuests();
 }
-if(S.audioOn) audioState="pending"; /* honest state until first interaction */
+audioState=audioWanted()?"pending":"off"; /* honest state until first interaction */
+updateMusicBtn();
 if(window.__TAURI__||/[?&]wallpaper=1/.test(location.search)) document.body.classList.add("wallpaper");
 fitScene();
 fxResize();
@@ -2909,7 +3454,12 @@ window.__xiuxian={state:function(){return S;},qiRate:qiRate,clickGain:clickGain,
   attemptBreakthrough:attemptBreakthrough,startRaid:startRaid,
   companionHelp:companionHelp,eventHarmChance:eventHarmChance,
   playerArtKey:playerArtKey,playerFigureSVG:playerFigureSVG,companionFigure:companionFigure,effectsSVG:effectsSVG,outfitName:outfitName,petUnlocked:petUnlocked,
-  applyCharacterVisuals:applyCharacterVisuals,chooseGender:chooseGender};
+  applyCharacterVisuals:applyCharacterVisuals,chooseGender:chooseGender,
+  struggleInfo:struggleInfo,updateStruggleFace:updateStruggleFace,cuteCat:cuteCat,
+  playSfx:playSfx,setMusic:setMusic,setSfx:setSfx,
+  audioInfo:function(){return {state:audioState,musicOn:S.musicOn,sfxOn:S.sfxOn,
+    musicVol:S.musicVol,sfxVol:S.sfxVol,ctx:AC?AC.state:null,
+    musicGain:musicGain?musicGain.gain.value:null,sfxGain:sfxGain?sfxGain.gain.value:null};}};
 })();
 </script>
 </body>

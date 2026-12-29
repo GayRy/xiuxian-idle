@@ -30,3 +30,11 @@
 ## v8 (2026-12-29)
 - All Muse-drawn cats deleted. Character art now 16 images supplied by Gary (male 01→02→03, female 04→05→06, path cats 07 sword / 08 alchemist / 09 body / 10 talisman, NPC 11 master, 12/13 partner, 14 disciple, 15 friend, 16 spirit pet), white backgrounds removed, embedded WebP, single file ~1.1MB.
 - Secret companions unchanged; all systems retained; save migration unchanged.
+
+## v9 (2026-12-29) 全套音訊 + 貓貓動畫
+- 全套程序生成音訊（WebAudio，零音檔）：古琴旋律＋低音＋和聲墊 BGM、山風流水雀仔環境聲；音效包括撳貓喵聲／煲水聲、吐納、突破成功／失敗、食丹煉丹、買嘢、秘境打鬥勝敗、奇遇出現／選擇、同伴到達、天雷、UI 點擊。
+- 音樂同音效分開開關、各自音量 slider（設定頁）；場景右下有音樂掣。預設開，瀏覽器規矩要首次互動先出聲，掣會誠實顯示待開啟狀態。
+- 全部貓（主角、師父、道侶、徒弟、好友、靈寵）呼吸浮動錯開節奏；尾巴由原圖遮罩剪出、繞尾根真搖，唔雙尾、唔白框。
+- 撳任何貓：心心眼可愛臉＋面紅＋彈跳＋飄心＋喵聲，主角照俾吐納、同伴照護法。
+- 主角掙扎臉三級：修為越滿、突破成功率越低、苦修越多、受傷／渡劫，越出汗皺眉咬牙震，橙紅光環；可愛臉暫時蓋過。
+- 存檔自動遷移（舊存檔音樂／音效預設開、待互動）；匯出碼 XIUXIAN9，舊碼照匯入。prefers-reduced-motion 停動畫。
