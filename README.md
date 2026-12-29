@@ -7,13 +7,13 @@ cultivate while you work or play other games.
 
 ## Concept / creation
 
-- Art direction from Gary's reference: pale ink, lots of whitespace,
-  blue-grey peaks, a large white-robed cultivator meditating at the centre,
-  red seals, calligraphy UI （吐納 / 功法 / 丹藥 / 渡劫）.
+- Art direction: pale ink, lots of whitespace, blue-grey peaks, red seals,
+  calligraphy UI （吐納 / 功法 / 丹藥 / 渡劫） — and, since v6, Japanese
+  anime-style cultivation **cats** in tiny fitted hanfu at the centre.
 - Day/night follows your real clock; four-season weather; 靈氣 spirals into
   the body; flying sword after 築基， golden light after 金丹， 渡劫 lightning
-  with calligraphy realm seals; disciples, a spirit fox, optional guqin-style
-  ambient audio (off by default).
+  with calligraphy realm seals; disciple kittens, a spirit kitten, optional
+  guqin-style ambient audio (off by default).
 - v3 (2026-12-29) went through 10 documented dev/artist/QA polish cycles —
   see `CYCLES-10.md`.
 
@@ -46,10 +46,9 @@ No install, no account; progress saves locally in your browser.
 
 ## v4 (2026-12-29) — Gary's playtest redesign
 
-- Front-facing cultivator with designed face + portrait icon; outfit changes
-  per realm （素白道袍 → 帝金袍）; companions join beside him as realm rises:
-  師父 teacher （築基）, 道侶 partner （金丹）, 徒弟 disciple （元嬰）, 好友 friend
-  （化神+), each clickable for help （護法 breakthrough guard, gifts, raid tokens).
+- Front-facing character with designed face + portrait icon; outfit changes
+  per realm; secret 緣分任務 companions join beside you as you progress
+  (who arrives, and when, is never previewed), each clickable for help.
 - Breakthrough is no longer 100%: attempt anytime, success % shown with full
   breakdown (base + cultivation progress + pills + companion guard + extra
   training, capped 95%). Different pills: 聚氣丹 / 境界丹 （築基丹・結金丹…) /
@@ -58,13 +57,13 @@ No install, no account; progress saves locally in your browser.
   Simulated: ~86% at full cultivation early → ~35% late realms before bonuses.
 - 奇遇 sudden quests: ~80% good / 20% harmful outcomes, risk hints shown,
   can decline safely.
-- 秘境歷練 raid: teacher grants entry tokens; auto-battle ink beasts stage by
+- 秘境歷練 raid: entry tokens; auto-battle ink beasts stage by
   stage, advance/retreat choices; permanent artifacts boost training speed
   and breakthrough chance forever; loot scales with realm tier.
 - Path-dependent everything （劍/丹/體/符）: 體修 = click speed + click bonus
-  focus (teacher specialises in it); 劍修 = crit/頓悟 + raid damage; 丹修 =
-  pill potency + breakthrough; 符修 = offline gains + event luck. Teacher
-  title/outfit, outfit accent, raid loot and companion help all follow path.
+  focus; 劍修 = crit/頓悟 + raid damage; 丹修 =
+  pill potency + breakthrough; 符修 = offline gains + event luck. Outfit
+  accent, raid loot and companion help all follow path.
 - v3 saves migrate automatically (same save key); offline, backup slot and
   export/import preserved. QA: audit pass, no console errors, mobile 390px
   no overflow; breakthrough/raid balance simulated, Gary playtest pending.
@@ -77,14 +76,34 @@ ice-blue figures) and asked for proper character creation. Original
 illustrated SVG art inspired by that level of layering — not photoreal CG,
 and no reference art copied.
 
-- Choose 男修 / 女修 at start (existing saves prompted once, progress kept);
-  switch free anytime in settings. Distinct face/hair/body/outfit cut.
-- Outfit = realm tier （粗布行裝 → 宗門道袍 → 錦繡法衣 → 雲霞仙裳 →
-  帝金天衣 → 玄天法袍 → 飛升仙衣） × path theme （劍 white/teal+sword,
-  丹 teal/green+pill gourd, 體 crimson/bronze+bracers, 符 purple/gold+talismans)
-  × teacher emblem/sash after 師承 unlocks.
+- Choose your character at start (existing saves prompted once, progress
+  kept); switch free anytime in settings.
+- Outfit = realm tier × path theme （劍 white/teal+sword,
+  丹 teal/green+pill gourd, 體 crimson/bronze+bracers, 符 purple/gold+talismans).
 - Effects unlock by realm: aura → rotating 法陣 magic circle （金丹） →
   蓮台 lotus seat + floating path items （元嬰） → 靈寵 pet + double circle
   （化神） → halo + cloud sea （大乘）.
-- Companions （師父/道侶/徒弟/好友） redrawn to match; 圖鑑 shows full
-  outfit progression preview. All v4 systems preserved; save migrates.
+- 圖鑑 shows full outfit progression preview. All v4 systems preserved;
+  save migrates.
+
+## v6 (2026-12-29) — Japanese anime cats + secret companions
+
+Gary called the v5 characters ugly and ordered a complete art pivot: every
+character is now a Japanese anime-style cat. 喵.
+
+- Main character: choose 男貓 / 女貓 (switch free in settings, saves keep
+  progress). Big sparkling eyes, ears, fluffy striped tail, paws with pink
+  pads, whiskers, blush, bells and bows, chibi proportions.
+- Every NPC is a cat too, each with its own fur, outfit and accessories
+  fitted to a round cat body: tiny hanfu robes, hats, glasses, scarves,
+  baskets, staffs. Disciple kittens and the wandering spirit kitten included.
+- Outfits still follow realm tier （粗布貓袍 → 飛升仙衣） × path
+  （劍 sword / 丹 gourd / 體 headband + wrist guards / 符 talisman), with
+  magic circle, lotus seat, floating items, spirit-kitten pet and halo
+  effects sized for the cat.
+- **Companions are secret.** The game never shows who will arrive, their
+  role, or the condition — no silhouettes, names or previews anywhere.
+  Instead there is a mystery 緣分任務 (？？？ · 緣分未到）; arrivals are a
+  surprise reveal.
+- All v4/v5 systems preserved: breakthrough %, 80/20 events, raid, path
+  buffs, offline gains, backup/export. Save migrates to v6 automatically.
