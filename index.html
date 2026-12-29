@@ -416,7 +416,7 @@
   .miniFace{width:46px; height:46px; border-radius:50%; overflow:hidden; border:1.5px solid var(--line); flex:0 0 auto;
     background:radial-gradient(circle at 50% 30%,#fbf8ef,#e6ddc6)}
   .miniFace svg{width:100%; height:100%; display:block}
-  /* v6 cat art motion + creation + outfit preview */
+  /* v7 kimono/samurai cat art motion + creation + outfit preview */
   .spinSlow{transform-box:view-box;animation:spinSlow 46s linear infinite}
   .spinRev{transform-box:view-box;animation:spinSlow 60s linear infinite reverse}
   @keyframes spinSlow{to{transform:rotate(360deg)}}
@@ -432,13 +432,14 @@
   #createModal{z-index:46;position:fixed;inset:0}
   .createGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
   .createCard{border:1.5px solid var(--line);border-radius:8px;padding:10px 8px 12px;text-align:center;
-    background:radial-gradient(120% 90% at 50% 0%,#fdfaf0,#efe7d2);color:var(--ink);width:100%}
+    background:radial-gradient(120% 90% at 50% 0%,#fdf6e3,#eadfc4);color:var(--ink);width:100%}
   .createCard:hover,.createCard:focus-visible{border-color:var(--gold);box-shadow:0 6px 20px rgba(176,141,79,.35)}
   .createCard svg{width:100%;height:min(300px,44vh);display:block}
   .createCard b{font-family:var(--calli);font-weight:400;font-size:30px;display:block;line-height:1.15}
   .createCard span{font-size:13px;color:var(--ink-soft);line-height:1.55;display:block}
   .outfitGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(106px,1fr));gap:10px;margin-top:8px}
-  .outfitCard{border:1px solid var(--line);border-radius:6px;padding:8px 6px;text-align:center;background:rgba(255,253,246,.65)}
+  .outfitCard{border:1px solid var(--line);border-radius:6px;padding:8px 6px;text-align:center;
+    background:radial-gradient(120% 90% at 50% 0%,#fdf6e3,rgba(234,223,196,.75))}
   .outfitCard svg{width:100%;height:132px;display:block}
   .outfitCard b{font-family:var(--calli);font-weight:400;font-size:17px;display:block;line-height:1.25}
   .outfitCard span{font-size:11.5px;color:var(--ink-soft);line-height:1.45;display:block}
@@ -761,7 +762,7 @@
       <g fill="#c96a5c" class="petalDrift" style="animation-delay:-4.5s"><ellipse cx="1096" cy="316" rx="5.5" ry="3.6"/></g>
     </g>
 
-    <!-- v6: Japanese anime cats (figureSVG); companions stay completely hidden until they arrive -->
+    <!-- v7: Japanese kimono/samurai cats (figureSVG); companions stay completely hidden until they arrive -->
     <g id="fxBehind" pointer-events="none"></g>
     <g id="compTeacher" class="companion" data-comp="teacher" tabindex="-1" role="button" aria-label="" aria-hidden="true" style="display:none">
       <ellipse class="compHalo" cx="600" cy="212" rx="66" ry="112" fill="url(#auraGrad)"/>
@@ -798,45 +799,78 @@
     </g>
     <g id="fxFront" pointer-events="none"></g>
 
-    <!-- disciple kittens carrying baskets -->
+    <!-- disciple kittens in tiny kimono carrying baskets (v7) -->
     <g id="disciples" opacity="0">
       <g class="discipleA"><g class="bobWalk">
-        <path d="M8 -6 Q20 -8 21 -20" fill="none" stroke="#fdf3df" stroke-width="6" stroke-linecap="round"/>
-        <path d="M-10 0 Q-9 -24 0 -27 Q9 -24 10 0 Q0 3 -10 0Z" fill="#8fc7c0" stroke="#4a3a34" stroke-width="1.8"/>
-        <path d="M-8 -38 L-9 -48 L-2 -42 M2 -42 L9 -48 L8 -38" fill="#fdf3df" stroke="#4a3a34" stroke-width="1.6" stroke-linejoin="round"/>
-        <circle cx="0" cy="-34" r="9" fill="#fdf3df" stroke="#4a3a34" stroke-width="1.7"/>
-        <circle cx="-3.4" cy="-35" r="1.7" fill="#26303a"/><circle cx="3.4" cy="-35" r="1.7" fill="#26303a"/>
-        <path d="M-1.6 -30 q1.6 1.8 3.2 0" fill="none" stroke="#c25a72" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M8 -18 Q18 -15 20 -7" fill="none" stroke="#4a3a34" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M14 -8 L29 -8 L26 3 L17 3Z" fill="#c8a86a" stroke="#7a5a2a" stroke-width="1.6"/>
-        <circle cx="19" cy="-10" r="3.4" fill="#7dba72"/><circle cx="25" cy="-10" r="3" fill="#93c98f"/>
+        <path d="M8 -6 Q21 -8 22 -21" fill="none" stroke="#38281f" stroke-width="7.4" stroke-linecap="round"/>
+        <path d="M8 -6 Q21 -8 22 -21" fill="none" stroke="#fdf1dc" stroke-width="5.6" stroke-linecap="round"/>
+        <path d="M17 -13 q4 1 5 4" fill="none" stroke="#e09a52" stroke-width="3" stroke-linecap="round"/>
+        <path d="M-11 0 Q-10 -25 0 -28 Q10 -25 11 0 Q0 3 -11 0Z" fill="#2e5a7a" stroke="#38281f" stroke-width="1.8"/>
+        <path d="M-6 -27 L1 -18 L7 -27 L4 -28 L1 -22 L-3 -28Z" fill="#fffaf0"/>
+        <path d="M-10 -13 Q0 -10 10 -13 L10 -7 Q0 -4 -10 -7Z" fill="#c23a2c"/>
+        <circle cx="0" cy="-10" r="2.2" fill="#f2c94c"/>
+        <path d="M-8 -38 L-10 -49 L-2 -42 M2 -42 L10 -49 L8 -38" fill="#fdf1dc" stroke="#38281f" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M-7 -41 L-8 -46 L-4 -42 M4 -42 L8 -46 L7 -41" fill="#f2a8b8"/>
+        <circle cx="0" cy="-34" r="9.4" fill="#fdf1dc" stroke="#38281f" stroke-width="1.7"/>
+        <path d="M-7 -41 Q0 -46 7 -41 Q3 -37 0 -38 Q-3 -37 -7 -41Z" fill="#e09a52"/>
+        <path d="M-3 -43 v4 M2 -43 v4" stroke="#a8622c" stroke-width="1.7" stroke-linecap="round"/>
+        <ellipse cx="-3.6" cy="-34.6" rx="1.9" ry="2.4" fill="#26303a"/><ellipse cx="3.6" cy="-34.6" rx="1.9" ry="2.4" fill="#26303a"/>
+        <circle cx="-4.2" cy="-35.6" r=".7" fill="#fff"/><circle cx="3" cy="-35.6" r=".7" fill="#fff"/>
+        <path d="M-1.6 -29.6 q1.6 1.8 3.2 0" fill="none" stroke="#c25a72" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M6 -31 q7 -1 11 1 M6 -28.6 q6 1 10 3.4 M-6 -31 q-7 -1 -11 1" fill="none" stroke="#b8a48c" stroke-width="1.1" stroke-linecap="round"/>
+        <path d="M8 -18 Q18 -15 20 -7" fill="none" stroke="#38281f" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M14 -8 L30 -8 L27 3 L17 3Z" fill="#c8a86a" stroke="#7a5a2a" stroke-width="1.6"/>
+        <path d="M15 -3 H28 M20 -8 L21 3 M25 -8 L24 3" stroke="#7a5a2a" stroke-width="1.1"/>
+        <circle cx="19" cy="-10.4" r="3.6" fill="#7dba72"/><circle cx="25.4" cy="-10.4" r="3.2" fill="#93c98f"/>
+        <circle cx="22" cy="-12.6" r="1.8" fill="#f7c8d4"/>
       </g></g>
       <g class="discipleB"><g class="bobWalk" style="animation-delay:-.3s">
-        <path d="M-8 -5 Q-19 -7 -20 -18" fill="none" stroke="#fff6ee" stroke-width="5.4" stroke-linecap="round"/>
-        <path d="M-9 0 Q-8 -21 0 -24 Q8 -21 9 0 Q0 3 -9 0Z" fill="#e8b8c8" stroke="#4a3a34" stroke-width="1.8"/>
-        <path d="M-7 -34 L-8 -43 L-2 -38 M2 -38 L8 -43 L7 -34" fill="#fff6ee" stroke="#4a3a34" stroke-width="1.5" stroke-linejoin="round"/>
-        <circle cx="0" cy="-30" r="8.2" fill="#fff6ee" stroke="#4a3a34" stroke-width="1.6"/>
-        <circle cx="-3" cy="-31" r="1.6" fill="#26303a"/><circle cx="3" cy="-31" r="1.6" fill="#26303a"/>
-        <path d="M-1.4 -26.4 q1.4 1.6 2.8 0" fill="none" stroke="#c25a72" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M8 -15 Q17 -12 19 -5" fill="none" stroke="#4a3a34" stroke-width="2" stroke-linecap="round"/>
-        <path d="M13 -6 L27 -6 L24 4 L16 4Z" fill="#c8a86a" stroke="#7a5a2a" stroke-width="1.5"/>
-        <circle cx="20" cy="-8" r="3.4" fill="#f2d98a"/>
+        <path d="M-8 -5 Q-20 -7 -21 -19" fill="none" stroke="#38281f" stroke-width="6.8" stroke-linecap="round"/>
+        <path d="M-8 -5 Q-20 -7 -21 -19" fill="none" stroke="#fff8ee" stroke-width="5" stroke-linecap="round"/>
+        <path d="M-15 -11 q-4 0 -5.4 3" fill="none" stroke="#4a3a34" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M-10 0 Q-9 -22 0 -25 Q9 -22 10 0 Q0 3 -10 0Z" fill="#8a3a4a" stroke="#38281f" stroke-width="1.8"/>
+        <path d="M-5.4 -24 L1 -16 L6.4 -24 L3.6 -25 L1 -20 L-2.6 -25Z" fill="#fffaf0"/>
+        <path d="M-9 -11.4 Q0 -8.8 9 -11.4 L9 -6 Q0 -3.4 -9 -6Z" fill="#e0a83c"/>
+        <path d="M-7 -34 L-9 -44 L-2 -38 M2 -38 L9 -44 L7 -34" fill="#fff8ee" stroke="#38281f" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M-6 -37 L-7 -41.4 L-3.6 -38 M3.6 -38 L7 -41.4 L6 -37" fill="#f2a8b8"/>
+        <circle cx="0" cy="-30" r="8.6" fill="#fff8ee" stroke="#38281f" stroke-width="1.6"/>
+        <ellipse cx="-4.4" cy="-36" rx="4.4" ry="3.4" fill="#d97e4a"/>
+        <ellipse cx="5.4" cy="-33" rx="3.2" ry="4" fill="#4a3a34" opacity=".9"/>
+        <ellipse cx="-3.2" cy="-30.4" rx="1.8" ry="2.3" fill="#26303a"/><ellipse cx="3.2" cy="-30.4" rx="1.8" ry="2.3" fill="#26303a"/>
+        <circle cx="-3.8" cy="-31.4" r=".7" fill="#fff"/><circle cx="2.6" cy="-31.4" r=".7" fill="#fff"/>
+        <path d="M-1.4 -26 q1.4 1.6 2.8 0" fill="none" stroke="#c25a72" stroke-width="1.3" stroke-linecap="round"/>
+        <ellipse cx="-5.6" cy="-27" rx="2.2" ry="1.3" fill="#f7a8b8" opacity=".65"/>
+        <ellipse cx="5.6" cy="-27" rx="2.2" ry="1.3" fill="#f7a8b8" opacity=".65"/>
+        <path d="M5.4 -27.4 q6 -1 10 1 M-5.4 -27.4 q-6 -1 -10 1" fill="none" stroke="#b8a48c" stroke-width="1" stroke-linecap="round"/>
+        <circle cx="6.4" cy="-37.4" r="2.6" fill="#e06a8a"/><circle cx="6.4" cy="-37.4" r="1" fill="#f2c94c"/>
+        <path d="M8 -15 Q17 -12 19 -5" fill="none" stroke="#38281f" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M13 -6 L28 -6 L25 4 L16 4Z" fill="#c8a86a" stroke="#7a5a2a" stroke-width="1.5"/>
+        <path d="M14 -1 H26.4" stroke="#7a5a2a" stroke-width="1"/>
+        <circle cx="20.4" cy="-8.4" r="3.6" fill="#f2d98a"/><circle cx="17" cy="-7.6" r="2.4" fill="#93c98f"/>
       </g></g>
     </g>
-    <!-- wandering spirit kitten -->
+    <!-- wandering spirit kitten (v7) -->
     <g id="fox" opacity="0"><g class="foxWander">
       <g class="foxTail">
-        <path d="M-14 -10 Q-34 -16 -36 -34" fill="none" stroke="#fff6ee" stroke-width="10" stroke-linecap="round"/>
-        <circle cx="-36" cy="-34" r="5.4" fill="#f2c4ce"/>
+        <path d="M-14 -10 Q-35 -16 -37 -35" fill="none" stroke="#38281f" stroke-width="12" stroke-linecap="round"/>
+        <path d="M-14 -10 Q-35 -16 -37 -35" fill="none" stroke="#fff6ee" stroke-width="9.4" stroke-linecap="round"/>
+        <path d="M-29 -18 q-6 -2 -8.4 -8" fill="none" stroke="#f0b878" stroke-width="4.6" stroke-linecap="round"/>
+        <circle cx="-37" cy="-35" r="5.8" fill="#f2c4ce" stroke="#38281f" stroke-width="1.4"/>
       </g>
-      <ellipse cx="0" cy="-8" rx="17" ry="9" fill="#fffaf2" stroke="#b8a898" stroke-width="1.7"/>
-      <path d="M10 -18 L11 -28 L17 -20 M19 -20 L25 -28 L25 -17" fill="#fffaf2" stroke="#b8a898" stroke-width="1.6" stroke-linejoin="round"/>
-      <path d="M12.6 -21 L13.2 -25 L15.4 -21.4 M21.6 -21.4 L23.4 -25 L23.6 -20.6" fill="#f7b8c4"/>
-      <circle cx="17" cy="-13" r="8" fill="#fffaf2" stroke="#b8a898" stroke-width="1.7"/>
-      <circle cx="14.6" cy="-14" r="1.7" fill="#26303a"/><circle cx="20.4" cy="-14" r="1.7" fill="#26303a"/>
-      <path d="M16 -9.6 q1.4 1.6 2.8 0" fill="none" stroke="#c25a72" stroke-width="1.3" stroke-linecap="round"/>
-      <path d="M-9 0 L-9 7 M9 0 L9 7" stroke="#b8a898" stroke-width="2.8" stroke-linecap="round"/>
-      <circle cx="12" cy="-6" r="3" fill="#f2c94c" stroke="#a87f2a" stroke-width="1.2"/>
+      <ellipse cx="0" cy="-8" rx="17.5" ry="9.4" fill="#fffaf2" stroke="#38281f" stroke-width="1.7"/>
+      <path d="M-13 -14 q9 -5 20 -3" fill="none" stroke="#f0b878" stroke-width="4.4" stroke-linecap="round" opacity=".85"/>
+      <path d="M9 -18 L10 -29 L17 -20 M19 -20 L26 -29 L26 -17" fill="#fffaf2" stroke="#38281f" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M12 -21.4 L12.6 -25.6 L15.2 -21.8 M21.8 -21.8 L23.8 -25.6 L24 -21" fill="#f7b8c4"/>
+      <circle cx="17.4" cy="-13" r="8.4" fill="#fffaf2" stroke="#38281f" stroke-width="1.7"/>
+      <path d="M11 -19.4 q6 -3.4 12 -1.4" fill="none" stroke="#f0b878" stroke-width="3.6" stroke-linecap="round"/>
+      <ellipse cx="14.6" cy="-13.4" rx="1.9" ry="2.5" fill="#26303a"/><ellipse cx="20.8" cy="-13.4" rx="1.9" ry="2.5" fill="#26303a"/>
+      <circle cx="14" cy="-14.4" r=".7" fill="#fff"/><circle cx="20.2" cy="-14.4" r=".7" fill="#fff"/>
+      <path d="M16.4 -9.2 q1.4 1.6 3 0" fill="none" stroke="#c25a72" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M23 -11 q7 -1.4 11 .6 M23 -8.4 q6 .8 10 3.4" fill="none" stroke="#b8a48c" stroke-width="1.1" stroke-linecap="round"/>
+      <ellipse cx="10.4" cy="-9.6" rx="2.4" ry="1.4" fill="#f7a8b8" opacity=".65"/>
+      <path d="M-9 0 L-9 7 M9 0 L9 7" stroke="#38281f" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="12" cy="-5.4" r="3.2" fill="#f2c94c" stroke="#a87f2a" stroke-width="1.2"/>
+      <path d="M9.4 -4.4 Q12 -2.8 14.6 -4.4" fill="none" stroke="#a87f2a" stroke-width="1.1"/>
     </g></g>
     <!-- lower scene for vertical (phone) composition -->
     <g id="lowerScene">
@@ -884,20 +918,21 @@
   <div id="createModal" class="modalWrap" role="dialog" aria-modal="true" aria-label="揀選修仙貓">
     <div class="modal" style="width:min(620px,96vw)">
       <h2>踏入仙途<span class="sealSm">揀貓</span></h2>
-      <p>揀你嘅修仙貓。細件漢服會跟你嘅<b>境界同本命之道</b>改變：由粗布貓袍一路升到帝金天衣，
-      背後法陣、腳下蓮台、身邊小靈寵逐級解鎖。之後喺「設定」隨時免費轉男貓／女貓，進度唔受影響。
+      <p>揀你嘅修仙貓。層疊和風衣裝會跟你嘅<b>境界同本命之道</b>改變：由粗布貓袍一路升到帝金天衣，
+      櫻紋／波紋布料、寬腰帶、簪花流蘇逐級華麗，劍修更有肩甲同腰間刀；背後法陣、腳下蓮台、
+      身邊小靈寵逐級解鎖。之後喺「設定」隨時免費轉男貓／女貓，進度唔受影響。
       山門仲有緣分任務等緊你——邊個會嚟，緣分到先知，喵。</p>
       <div class="createGrid">
         <button class="createCard" data-create-gender="male" aria-label="揀男貓">
           <svg id="createMale" viewBox="-95 -268 190 278" aria-hidden="true"></svg>
-          <b>男貓</b><span>大眼閃閃 · 小髮髻金冠<br>交領廣袖，尾巴蓬鬆</span>
+          <b>男貓</b><span>薑黃虎斑 · 髮髻簪刀<br>武士肩甲，腰間佩刀</span>
         </button>
         <button class="createCard" data-create-gender="female" aria-label="揀女貓">
           <svg id="createFemale" viewBox="-95 -268 190 278" aria-hidden="true"></svg>
-          <b>女貓</b><span>蝴蝶結 · 腮紅鬍鬚<br>層紗流裙，鈴鐺叮噹</span>
+          <b>女貓</b><span>三花貓 · 簪花流蘇<br>櫻紋和服，寬腰帶蝴蝶結</span>
         </button>
       </div>
-      <p style="font-size:12.5px">預覽為高境界造型；開局著粗布貓袍，升境界、擇道之後逐級換裝，配飾跟貓身形度身訂造。</p>
+      <p style="font-size:12.5px">預覽為高境界造型；開局著粗布貓袍，升境界、擇道之後逐級換裝，毛紋、鬍鬚同衣紋跟貓身形度身訂造。</p>
     </div>
   </div>
   <div id="welcome" role="dialog" aria-label="閉關歸來">
@@ -940,7 +975,7 @@
   </nav>
   <div id="barMeta">
     <span id="saveTag" title="進度自動儲存於此裝置">未存檔</span>
-    <span id="verStamp">修仙掛機 v6 · 貓</span>
+    <span id="verStamp">修仙掛機 v7 · 和風貓</span>
   </div>
 </footer>
 
@@ -981,20 +1016,25 @@ var COMPANIONS={
   friend:{stage:16,rel:"好友",name:"陸青雲",line:"多年不見，你都咁勁啦，喵。得閒一齊去秘境闖下？"}
 };
 /*ART_START*/
-/* ===== v6 character art: Japanese anime cats in tiny hanfu =====
-   outfit = realm tier x path x teacher; gender/role change fur, face, accessories.
-   Origin at feet, head centre ~(0,-188), ears to ~-262, hem width ~+-54. */
+/* ===== v7 character art: Japanese kimono / samurai cats =====
+   Original procedural SVG informed by kimono-cat portrait, samurai-cat
+   illustration and black-cat sakura references: realistic tabby/calico
+   markings, long whiskers, amber expressive eyes, layered eri collars,
+   patterned kimono (sakura / seigaiha waves / asanoha), wide brocade obi
+   with obijime cord, kanzashi ornaments, and samurai sode + katana for
+   the sword path. outfit = realm tier x path x teacher; gender/role
+   change fur, face and accessories. Origin at feet, ears to ~-266. */
 var PATH_STYLE={
-  jian:{light:"#eaf6fb",main:"#8fc7e8",deep:"#2e6b8a",accent:"#35b6c9",trim:"#c9a86a",glow:"#8fe8f5",iris:"#1f6f9e",femaleMain:"#a8d8f0"},
-  dan:{light:"#f0f8e8",main:"#93c98f",deep:"#2f6b4f",accent:"#e0a83c",trim:"#c9a86a",glow:"#ffd98a",iris:"#2f8a4f",femaleMain:"#7fc8a8"},
-  ti:{light:"#fdf0e6",main:"#e89a7a",deep:"#8a3226",accent:"#e05a3c",trim:"#b08d4f",glow:"#ffb27a",iris:"#a84a22",femaleMain:"#e88a8a"},
-  fu:{light:"#f4eefb",main:"#b7a3e0",deep:"#4a3577",accent:"#9a6ee0",trim:"#c9a86a",glow:"#cfa8ff",iris:"#6a439e",femaleMain:"#c39ae0"}
+  jian:{light:"#f4ecd9",main:"#2e5a7a",deep:"#1b3247",accent:"#c23a2c",trim:"#c9a86a",glow:"#9fe2f2",iris:"#2e7aa8",femaleMain:"#4a7aa0"},
+  dan:{light:"#f2efdc",main:"#3d7a5c",deep:"#21402f",accent:"#d9a441",trim:"#c9a86a",glow:"#ffd98a",iris:"#3d8a4f",femaleMain:"#5f9a72"},
+  ti:{light:"#f6ecdc",main:"#a83a2c",deep:"#5e2018",accent:"#e0a83c",trim:"#c9a86a",glow:"#ffb27a",iris:"#b05a22",femaleMain:"#c25a4a"},
+  fu:{light:"#f0eaf4",main:"#5d4a8a",deep:"#33254f",accent:"#c9a86a",trim:"#d9bc7a",glow:"#cfa8ff",iris:"#7a55b8",femaleMain:"#8266ac"}
 };
 var TEACHER_STYLE={
-  jian:{color:"#35b6c9",emblem:"劍"},dan:{color:"#d9a441",emblem:"丹"},
-  ti:{color:"#e05a3c",emblem:"體"},fu:{color:"#9a6ee0",emblem:"符"}
+  jian:{color:"#2e5a7a",emblem:"劍"},dan:{color:"#3d7a5c",emblem:"丹"},
+  ti:{color:"#a83a2c",emblem:"體"},fu:{color:"#5d4a8a",emblem:"符"}
 };
-var OUTFIT_NAMES=["粗布貓袍","宗門道袍","錦繡法衣","雲霞仙裳","帝金天衣","玄天法袍","飛升仙衣"];
+var OUTFIT_NAMES=["粗布貓袍","宗門道袍","櫻紋法衣","雲霞仙裳","帝金天衣","玄天法袍","飛升仙衣"];
 var EFFECT_NAMES=["靈氣微塵","護體靈光","旋轉法陣 · 金丹光","蓮台 · 浮空法器","靈寵 · 雙重法陣","靈寵 · 天衣流光","光輪 · 雲海"];
 function outfitName(tier,path,gender){
   tier=Math.max(0,Math.min(6,tier|0));
@@ -1005,269 +1045,514 @@ function outfitName(tier,path,gender){
 function teacherOf(){ return S.branch?BRANCHES[S.branch].teacher:null; }
 var __uid=0;
 function paletteFor(o){
-  var ps=o.path?PATH_STYLE[o.path]:{light:"#f7f3e8",main:"#c3cfc2",deep:"#54655e",accent:"#e08aa0",trim:"#b08d4f",glow:"#e8d9a8",iris:"#3a6a5a",femaleMain:"#e8b8c4"};
+  var ps=o.path?PATH_STYLE[o.path]:{light:"#f4ecd9",main:"#6d7f6a",deep:"#3d4a3c",accent:"#c23a2c",trim:"#c9a86a",glow:"#f2d9a0",iris:"#8a5a22",femaleMain:"#a86a7a"};
   var p={light:ps.light,main:ps.main,deep:ps.deep,accent:ps.accent,trim:ps.trim,glow:ps.glow,iris:ps.iris};
-  if(o.tier===0){ p={light:"#e8d8b8",main:"#c2a878",deep:"#7a6248",accent:o.path?ps.accent:"#c26a5a",trim:"#8a6d45",glow:"#e8d9a8",iris:ps.iris}; }
-  else if(o.tier===1){ p.main=ps.light; }
-  else if(o.tier===3){ p.main=o.gender==="female"?ps.femaleMain:ps.light; }
-  else if(o.tier>=4){ p.main=o.gender==="female"?ps.femaleMain:ps.main; if(o.tier>=5&&o.gender!=="female") p.main=ps.deep; }
-  if(o.tier===6){ p.light="#fff8e6"; p.main=o.gender==="female"?ps.femaleMain:"#f0d9a0"; p.trim="#c9a86a"; }
+  if(o.tier===0){ p={light:"#e8dcc2",main:"#8a7a5e",deep:"#574a36",accent:o.path?ps.accent:"#a83a2c",trim:"#6d5a3e",glow:"#e8d9a8",iris:ps.iris}; }
+  else if(o.tier===1){ p.main=o.gender==="female"?ps.femaleMain:ps.main; }
+  else if(o.tier===3){ p.main=o.gender==="female"?ps.femaleMain:ps.main; }
+  else if(o.tier===4){ p.main=o.gender==="female"?ps.femaleMain:ps.main; }
+  else if(o.tier===5){ p.main=ps.deep; }
+  if(o.tier===6){ p.light="#fff8e6"; p.main=o.gender==="female"?"#e8d9b8":"#f0d9a0"; p.deep="#b08d4f"; p.trim="#c9a86a"; }
   if(o.palette){ for(var k in o.palette) p[k]=o.palette[k]; }
   return p;
+}
+function sakuraMotif(x,y,s,color,op,rot){
+  var pet="";
+  for(var i=0;i<5;i++){
+    pet+='<ellipse cx="0" cy="'+(-5.2*s)+'" rx="'+(3.1*s)+'" ry="'+(5.4*s)+'" fill="'+color
+      +'" transform="rotate('+(i*72)+')"/>';
+  }
+  return '<g transform="translate('+x+' '+y+') rotate('+(rot||0)+')" opacity="'+op+'">'+pet
+    +'<circle cx="0" cy="0" r="'+(1.7*s)+'" fill="#f2c94c"/></g>';
 }
 function cloudSwirl(x,y,s,color,op){
   return '<path d="M'+x+' '+y+' q'+(10*s)+' '+(-9*s)+' '+(20*s)+' 0 q'+(8*s)+' '+(7*s)+' '+(-2*s)+' '+(11*s)
     +' q'+(-9*s)+' '+(3*s)+' '+(-10*s)+' '+(-5*s)+'" fill="none" stroke="'+color+'" stroke-width="'+(1.7*s)
     +'" stroke-linecap="round" opacity="'+op+'"/>';
 }
+function tasselSVG(x,y,len,color){
+  return '<g><path d="M'+x+' '+y+' v'+(len*0.35)+'" stroke="'+color+'" stroke-width="2.4" stroke-linecap="round"/>'
+    +'<circle cx="'+x+'" cy="'+(y+len*0.35)+'" r="3" fill="'+color+'"/>'
+    +'<path d="M'+(x-4)+' '+(y+len*0.45)+' L'+(x-2.4)+' '+(y+len)+' M'+x+' '+(y+len*0.45)+' L'+x+' '+(y+len+2)
+    +' M'+(x+4)+' '+(y+len*0.45)+' L'+(x+2.4)+' '+(y+len)+'" stroke="'+color+'" stroke-width="2.2" stroke-linecap="round"/></g>';
+}
 function bowSVG(x,y,s,c1,c2){
   return '<g transform="translate('+x+' '+y+') scale('+s+')">'
-    +'<path d="M0 0 L-20 -11 Q-26 0 -20 11 Z" fill="'+c1+'" stroke="'+c2+'" stroke-width="2"/>'
-    +'<path d="M0 0 L20 -11 Q26 0 20 11 Z" fill="'+c1+'" stroke="'+c2+'" stroke-width="2"/>'
-    +'<path d="M-4 6 L-10 22 L-2 19 L2 24 L4 7Z" fill="'+c1+'" stroke="'+c2+'" stroke-width="1.8"/>'
-    +'<circle cx="0" cy="0" r="6" fill="'+c2+'"/><circle cx="-2" cy="-2" r="2" fill="#fff" opacity=".7"/></g>';
+    +'<path d="M0 0 L-22 -12 Q-28 0 -22 12 Z" fill="'+c1+'" stroke="'+c2+'" stroke-width="1.8"/>'
+    +'<path d="M0 0 L22 -12 Q28 0 22 12 Z" fill="'+c1+'" stroke="'+c2+'" stroke-width="1.8"/>'
+    +'<path d="M-18 -8 Q-8 -3 0 0 M18 -8 Q8 -3 0 0" fill="none" stroke="'+c2+'" stroke-width="1.4" opacity=".6"/>'
+    +'<path d="M-5 6 L-11 24 L-2 20 L2 26 L5 7Z" fill="'+c1+'" stroke="'+c2+'" stroke-width="1.6"/>'
+    +'<circle cx="0" cy="0" r="6.4" fill="'+c2+'"/><circle cx="-2" cy="-2" r="2" fill="#fff" opacity=".8"/></g>';
 }
 function bellSVG(x,y,r){
-  return '<g><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#f2c94c" stroke="#a87f2a" stroke-width="1.8"/>'
-    +'<path d="M'+(x-r)+' '+(y+r*0.25)+' Q'+x+' '+(y+r*0.75)+' '+(x+r)+' '+(y+r*0.25)+'" fill="none" stroke="#a87f2a" stroke-width="1.6"/>'
-    +'<circle cx="'+x+'" cy="'+(y+r*0.62)+'" r="'+(r*0.2)+'" fill="#7a5a1a"/>'
-    +'<ellipse cx="'+(x-r*0.35)+'" cy="'+(y-r*0.4)+'" rx="'+(r*0.32)+'" ry="'+(r*0.2)+'" fill="#fff" opacity=".75"/></g>';
+  return '<g><path d="M'+(x-2.4)+' '+(y-r-3)+' h4.8" stroke="#a87f2a" stroke-width="2.6" stroke-linecap="round"/>'
+    +'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#f2c94c" stroke="#a87f2a" stroke-width="1.7"/>'
+    +'<path d="M'+(x-r)+' '+(y+r*0.22)+' Q'+x+' '+(y+r*0.72)+' '+(x+r)+' '+(y+r*0.22)+'" fill="none" stroke="#a87f2a" stroke-width="1.6"/>'
+    +'<circle cx="'+x+'" cy="'+(y+r*0.6)+'" r="'+(r*0.2)+'" fill="#7a5a1a"/>'
+    +'<ellipse cx="'+(x-r*0.36)+'" cy="'+(y-r*0.42)+'" rx="'+(r*0.34)+'" ry="'+(r*0.2)+'" fill="#fff" opacity=".85"/></g>';
 }
+/* red-sun + sakura backdrop for creation / outfit cards (original motif) */
+function figureBackdropSVG(accent){
+  var s='<circle cx="0" cy="-168" r="88" fill="#c23a2c" opacity=".92"/>'
+    +'<circle cx="0" cy="-168" r="88" fill="none" stroke="#8c2f23" stroke-width="2.4"/>'
+    +'<circle cx="0" cy="-168" r="76" fill="none" stroke="#f2d9a0" stroke-width="1.6" stroke-dasharray="3 7" opacity=".8"/>';
+  s+='<path d="M-92 -252 Q-52 -232 -30 -244 M-70 -240 Q-58 -224 -44 -220" fill="none" stroke="#3a2c26" stroke-width="4" stroke-linecap="round"/>';
+  s+=sakuraMotif(-78,-250,1.15,"#f7c8d4",.95,12)+sakuraMotif(-52,-236,0.9,"#f2a8b8",.95,-18)
+    +sakuraMotif(-34,-246,0.75,"#fbdce4",.95,30)+sakuraMotif(74,-238,0.95,"#f7c8d4",.9,-10)
+    +sakuraMotif(88,-214,0.7,"#f2a8b8",.85,22);
+  [[-84,-196],[-70,-158],[82,-176],[70,-128],[-88,-116]].forEach(function(pt,i){
+    s+='<ellipse cx="'+pt[0]+'" cy="'+pt[1]+'" rx="6" ry="3.6" fill="#f7c8d4" opacity=".85" transform="rotate('+(i*37-40)+' '+pt[0]+' '+pt[1]+')"/>';
+  });
+  s+='<g fill="#f7ead9" opacity=".95"><ellipse cx="-52" cy="-6" rx="46" ry="13"/><ellipse cx="0" cy="0" rx="58" ry="15"/>'
+    +'<ellipse cx="54" cy="-6" rx="46" ry="13"/></g>'
+    +'<path d="M-78 -12 q14 -10 28 0 M24 -14 q14 -10 28 0" fill="none" stroke="'+(accent||"#c9a86a")+'" stroke-width="2" opacity=".7"/>';
+  return s;
+}
+var FUR_MARKS={
+  ginger:{base:"#fdf1dc",light:"#fffaf0",patch:"#e09a52",patch2:"#c47a3a",stripe:"#a8622c",muzzle:"#fffaf0",shadow:"#ecc9a0",nose:"#d96a7a"},
+  calico:{base:"#fff8ee",light:"#fffdf8",patch:"#d97e4a",patch2:"#4a3a34",stripe:"#7a5a44",muzzle:"#fffdf8",shadow:"#ecd9c4",nose:"#d96a7a"},
+  black:{base:"#3d424e",light:"#5a6272",patch:"#23262e",patch2:"#14161c",stripe:"#1c1f26",muzzle:"#6a7282",shadow:"#262a33",nose:"#2c2c34"},
+  silver:{base:"#eef0ea",light:"#ffffff",patch:"#9aa8a0",patch2:"#6f7f76",stripe:"#5f6f66",muzzle:"#ffffff",shadow:"#cdd6cf",nose:"#c26a72"},
+  slate:{base:"#eef3f8",light:"#ffffff",patch:"#5d7a94",patch2:"#33424f",stripe:"#42586c",muzzle:"#ffffff",shadow:"#c4d2de",nose:"#c26a72"},
+  cream:{base:"#fff6ee",light:"#fffdf8",patch:"#f0b878",patch2:"#d98a4a",stripe:"#b96f32",muzzle:"#fffdf8",shadow:"#f0dcc4",nose:"#d96a7a"}
+};
 function figureSVG(o){
   o=o||{}; var gender=o.gender==="female"?"female":"male";
   var tier=Math.max(0,Math.min(6,o.tier|0)), path=o.path||null, role=o.role||"main";
   var p=paletteFor({gender:gender,tier:tier,path:path,palette:o.palette});
   var uid="g"+(++__uid);
   var F=gender==="female", kid=role==="kid", teacher=role==="teacher";
-  var fur=o.fur||(F?{base:"#fff6ee",patch:"#f2c4ce",stripe:"#d99aaa",muzzle:"#fffdf8"}
-                    :{base:"#fdf3df",patch:"#e8c49a",stripe:"#c49a6a",muzzle:"#fffaf0"});
-  var ink="#4a3a34", line='stroke="'+ink+'" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"';
+  var mark=o.mark||(role==="teacher"?"silver":role==="kid"?"cream":role==="friend"?"slate"
+    :role==="partner"?(F?"calico":"black"):F?"calico":"ginger");
+  var fur={}; var baseFur=FUR_MARKS[mark]||FUR_MARKS.ginger;
+  for(var fk in baseFur) fur[fk]=baseFur[fk];
+  if(o.fur){ for(var ok in o.fur) fur[ok]=o.fur[ok]; }
+  var eyeC=o.eye||(mark==="black"?"#e0aa3e":mark==="silver"?"#7a9a8a":p.iris);
+  var ink="#38281f", line='stroke="'+ink+'" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"';
+  var thin='stroke="'+ink+'" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"';
+  var hem=F?60:54;
+  var robePath="M-34 -142 Q0 -154 34 -142 L"+(hem-8)+" -64 Q"+hem+" -18 "+(hem-14)+" 0 L-"+(hem-14)
+    +" 0 Q-"+hem+" -18 -"+(hem-8)+" -64 Z";
+  var headPath="M-56 -188 Q-59 -226 -36 -241 Q-14 -252 12 -250 Q40 -247 53 -225 Q60 -201 52 -173"
+    +" Q44 -148 22 -139 Q0 -133 -24 -140 Q-47 -148 -56 -173 Z";
+  var patKind=path==="jian"?"waves":path==="ti"?"diamonds":path==="fu"?"clouds":"sakura";
+  var patMotif="";
+  if(patKind==="waves"){
+    patMotif='<g fill="none" stroke="#ffffff" stroke-width="1.8" opacity=".55">'
+      +'<path d="M-18 8 a9 9 0 0 1 18 0 a9 9 0 0 1 18 0"/><path d="M-27 17 a9 9 0 0 1 18 0 a9 9 0 0 1 18 0 a9 9 0 0 1 18 0"/>'
+      +'<path d="M-18 -1 a9 9 0 0 1 18 0 a9 9 0 0 1 18 0"/></g>';
+  }else if(patKind==="diamonds"){
+    patMotif='<g fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".5">'
+      +'<path d="M0 -12 L12 0 L0 12 L-12 0Z"/><path d="M0 -6 L6 0 L0 6 L-6 0Z"/>'
+      +'<path d="M-18 -18 L-6 -6 M18 -18 L6 -6 M-18 18 L-6 6 M18 18 L6 6"/></g>';
+  }else if(patKind==="clouds"){
+    patMotif='<g opacity=".6">'+cloudSwirl(-16,-6,0.95,"#ffffff",.8)+cloudSwirl(2,10,0.75,"#f2d9a0",.8)
+      +'<circle cx="14" cy="-12" r="2.2" fill="#ffffff"/><circle cx="-14" cy="14" r="1.8" fill="#ffffff"/></g>';
+  }else{
+    patMotif=sakuraMotif(-9,-8,0.95,"#ffffff",.62,10)+sakuraMotif(13,9,0.72,"#fbdce4",.6,-16)
+      +'<circle cx="15" cy="-13" r="2" fill="#ffffff" opacity=".6"/><circle cx="-15" cy="13" r="1.7" fill="#ffffff" opacity=".55"/>';
+  }
   var s='<defs>'
-    +'<linearGradient id="'+uid+'robe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+p.light+'"/>'
-    +'<stop offset=".45" stop-color="'+p.main+'"/><stop offset="1" stop-color="'+p.deep+'"/></linearGradient>'
-    +'<radialGradient id="'+uid+'iris" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#ffffff"/>'
-    +'<stop offset=".28" stop-color="'+p.glow+'"/><stop offset=".62" stop-color="'+p.iris+'"/>'
-    +'<stop offset="1" stop-color="#26303a"/></radialGradient>'
+    +'<linearGradient id="'+uid+'robe" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+p.light+'"/>'
+    +'<stop offset=".32" stop-color="'+p.main+'"/><stop offset="1" stop-color="'+p.deep+'"/></linearGradient>'
+    +'<linearGradient id="'+uid+'fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+fur.light+'"/>'
+    +'<stop offset=".55" stop-color="'+fur.base+'"/><stop offset="1" stop-color="'+fur.shadow+'"/></linearGradient>'
+    +'<radialGradient id="'+uid+'iris" cx=".5" cy=".32" r=".78"><stop offset="0" stop-color="#ffffff"/>'
+    +'<stop offset=".3" stop-color="'+p.glow+'"/><stop offset=".58" stop-color="'+eyeC+'"/>'
+    +'<stop offset=".88" stop-color="'+eyeC+'"/><stop offset="1" stop-color="#1c242c"/></radialGradient>'
     +'<linearGradient id="'+uid+'gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e2a0"/>'
-    +'<stop offset="1" stop-color="#c9a24a"/></linearGradient></defs>';
-  /* ---- tail (big, fluffy, striped, wagging) ---- */
+    +'<stop offset="1" stop-color="#b8912f"/></linearGradient>'
+    +'<pattern id="'+uid+'pat" width="38" height="38" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">'+patMotif+'</pattern>'
+    +'<pattern id="'+uid+'obi" width="26" height="26" patternUnits="userSpaceOnUse">'
+    +sakuraMotif(7,7,0.62,"#f2d9a0",.85,8)+'<circle cx="20" cy="20" r="3.4" fill="none" stroke="#f2d9a0" stroke-width="1.4" opacity=".8"/>'
+    +'<circle cx="20" cy="20" r="1.2" fill="#f2d9a0" opacity=".9"/></pattern>'
+    +'<clipPath id="'+uid+'robeClip"><path d="'+robePath+'"/></clipPath>'
+    +'<clipPath id="'+uid+'headClip"><path d="'+headPath+'"/></clipPath>'
+    +'</defs>';
+  /* ---- tail: thick, ringed, curled up beside the robe ---- */
   var ts=o.tailSide||(teacher?-1:1);
-  s+='<g class="catTail"><path d="M'+(30*ts)+' -34 Q'+(86*ts)+' -44 '+(90*ts)+' -96 Q'+(92*ts)+' -132 '+(66*ts)+' -140"'
-    +' fill="none" stroke="'+ink+'" stroke-width="31" stroke-linecap="round"/>'
-    +'<path d="M'+(30*ts)+' -34 Q'+(86*ts)+' -44 '+(90*ts)+' -96 Q'+(92*ts)+' -132 '+(66*ts)+' -140"'
-    +' fill="none" stroke="'+fur.base+'" stroke-width="26" stroke-linecap="round"/>'
-    +'<path d="M'+(30*ts)+' -34 Q'+(86*ts)+' -44 '+(90*ts)+' -96 Q'+(92*ts)+' -132 '+(66*ts)+' -140"'
-    +' fill="none" stroke="'+fur.stripe+'" stroke-width="13" stroke-linecap="round" opacity=".38"/>'
-    +'<path d="M'+(78*ts)+' -62 q'+(10*ts)+' 4 '+(12*ts)+' 12 M'+(88*ts)+' -96 q'+(-2*ts)+' 10 '+(-8*ts)+' 14 M'+(80*ts)+' -126 q'+(-8*ts)+' 2 '+(-13*ts)+' -2"'
-    +' fill="none" stroke="'+fur.stripe+'" stroke-width="5" stroke-linecap="round" opacity=".8"/>'
-    +'<circle cx="'+(66*ts)+'" cy="-140" r="13" fill="'+fur.patch+'" stroke="'+ink+'" stroke-width="2.2"/></g>';
+  var tailPath="M"+(28*ts)+" -30 Q"+(86*ts)+" -36 "+(90*ts)+" -94 Q"+(92*ts)+" -138 "+(70*ts)+" -156";
+  s+='<g class="catTail"><path d="'+tailPath+'" fill="none" stroke="'+ink+'" stroke-width="33" stroke-linecap="round"/>'
+    +'<path d="'+tailPath+'" fill="none" stroke="'+fur.base+'" stroke-width="27" stroke-linecap="round"/>'
+    +'<path d="'+tailPath+'" fill="none" stroke="'+fur.shadow+'" stroke-width="27" stroke-linecap="round" stroke-dasharray="0 999" opacity="0"/>'
+    +'<path d="M'+(74*ts)+' -52 q'+(13*ts)+' 3 '+(15*ts)+' 13 M'+(86*ts)+' -88 q'+(-1*ts)+' 12 '+(-7*ts)+' 17'
+    +' M'+(82*ts)+' -122 q'+(-9*ts)+' 1 '+(-15*ts)+' -4" fill="none" stroke="'+fur.patch+'" stroke-width="8" stroke-linecap="round" opacity=".9"/>'
+    +'<path d="M'+(72*ts)+' -148 q'+(-8*ts)+' -8 '+(-2*ts)+' -16 M'+(82*ts)+' -142 q'+(-2*ts)+' -11 '+(6*ts)+' -15"'
+    +' fill="none" stroke="'+fur.base+'" stroke-width="7" stroke-linecap="round"/>'
+    +'<circle cx="'+(70*ts)+'" cy="-156" r="13.5" fill="'+fur.patch+'" stroke="'+ink+'" stroke-width="2.3"/>'
+    +'<path d="M'+(62*ts)+' -164 q'+(8*ts)+' -4 '+(15*ts)+' 1" fill="none" stroke="'+fur.light+'" stroke-width="3.4" stroke-linecap="round" opacity=".8"/></g>';
   /* ---- flowing ribbons behind (tier>=3) ---- */
   if(tier>=3){
     var rc=o.teacher&&TEACHER_STYLE[o.teacher]?TEACHER_STYLE[o.teacher].color:p.accent;
-    s+='<g class="ribbonSway"><path d="M-30 -138 Q-88 -118 -84 -52 Q-66 -66 -52 -58 Q-58 -104 -24 -120Z" fill="'+rc+'" opacity=".6"/></g>'
-      +'<g class="ribbonSway" style="animation-delay:-2.2s"><path d="M30 -138 Q88 -118 84 -52 Q66 -66 52 -58 Q58 -104 24 -120Z" fill="'+rc+'" opacity=".6"/></g>';
+    s+='<g class="ribbonSway"><path d="M-30 -140 Q-90 -122 -86 -48 Q-68 -64 -52 -54 Q-60 -104 -24 -122Z" fill="'+rc+'" opacity=".4"/>'
+      +'<path d="M-84 -58 q10 6 20 2" fill="none" stroke="'+p.trim+'" stroke-width="2.4" opacity=".8"/></g>'
+      +'<g class="ribbonSway" style="animation-delay:-2.2s"><path d="M30 -140 Q90 -122 86 -48 Q68 -64 52 -54 Q60 -104 24 -122Z" fill="'+rc+'" opacity=".4"/>'
+      +'<path d="M84 -58 q-10 6 -20 2" fill="none" stroke="'+p.trim+'" stroke-width="2.4" opacity=".8"/></g>';
   }
-  /* ---- sword on back (jian path / friend) ---- */
-  if(path==="jian"||role==="friend"){
-    s+='<g transform="rotate(24 40 -120)"><path d="M40 -196 L46 -120 L40 -108 L34 -120Z" fill="#e6f2f6" stroke="#5a6a72" stroke-width="2"/>'
-      +'<rect x="28" y="-108" width="24" height="6" rx="3" fill="url(#'+uid+'gold)" stroke="#8a6d3a" stroke-width="1.4"/>'
-      +'<rect x="36.5" y="-102" width="7" height="20" rx="3" fill="#33424f"/></g>'
-      +'<path d="M52 -84 q6 16 -2 28" fill="none" stroke="#c25a68" stroke-width="4" stroke-linecap="round"/>';
-  }
-  /* ---- teacher staff ---- */
+  /* ---- teacher staff with rings + bell ---- */
   if(teacher){
-    s+='<g><path d="M-66 -196 L-60 -6" stroke="#7a5a3a" stroke-width="6" stroke-linecap="round"/>'
-      +'<circle cx="-67" cy="-206" r="11" fill="url(#'+uid+'gold)" stroke="#8a6d3a" stroke-width="2"/>'
-      +'<path d="M-67 -217 q-4 -12 6 -16 M-67 -217 q8 -10 16 -6" fill="none" stroke="#7a5a3a" stroke-width="3.4" stroke-linecap="round"/>'
-      +bellSVG(-52,-188,7)+'</g>';
+    s+='<g><path d="M-68 -198 L-61 -4" stroke="#6d4c2e" stroke-width="6.4" stroke-linecap="round"/>'
+      +'<path d="M-68 -198 L-61 -4" stroke="#8a6540" stroke-width="2.4" stroke-linecap="round"/>'
+      +'<circle cx="-69" cy="-208" r="12" fill="none" stroke="url(#'+uid+'gold)" stroke-width="4.4"/>'
+      +'<circle cx="-82" cy="-196" r="6" fill="none" stroke="url(#'+uid+'gold)" stroke-width="2.8"/>'
+      +'<circle cx="-56" cy="-196" r="6" fill="none" stroke="url(#'+uid+'gold)" stroke-width="2.8"/>'
+      +'<circle cx="-69" cy="-208" r="4" fill="'+p.accent+'"/>'
+      +tasselSVG(-69,-184,26,"#c23a2c")+bellSVG(-52,-186,6.6)+'</g>';
   }
-  /* ---- robe body: tiny hanfu fitted to a round cat ---- */
-  var hem=F?58:52;
-  s+='<ellipse cx="0" cy="2" rx="'+(hem+8)+'" ry="8" fill="#2f3631" opacity=".2"/>'
-    +'<path d="M-33 -140 Q0 -152 33 -140 L'+hem+' -16 Q'+(hem+2)+' 0 '+(hem-16)+' 0 L-'+(hem-16)+' 0 Q-'+(hem+2)+' 0 -'+hem+' -16Z"'
-    +' fill="url(#'+uid+'robe)" '+line+'/>';
-  /* inner light panel + cross collar */
-  s+='<path d="M-20 -142 L0 -104 L20 -142 Q0 -150 -20 -142Z" fill="'+p.light+'" opacity=".95"/>'
-    +'<path d="M-33 -140 L4 -96 M33 -140 L-4 -96" fill="none" stroke="'+p.deep+'" stroke-width="5" stroke-linecap="round"/>'
-    +'<path d="M-33 -140 L4 -96 M33 -140 L-4 -96" fill="none" stroke="'+(tier>=2?"url(#"+uid+"gold)":p.trim)+'" stroke-width="1.8" stroke-linecap="round"/>';
-  /* hem trim + pleats */
-  s+='<path d="M-'+(hem-4)+' -20 Q0 -10 '+(hem-4)+' -20 L'+(hem-7)+' -6 Q0 2 -'+(hem-7)+' -6Z" fill="'+p.deep+'" opacity=".85"/>'
-    +'<path d="M-'+(hem-4)+' -20 Q0 -10 '+(hem-4)+' -20" fill="none" stroke="'+(tier>=2?"url(#"+uid+"gold)":p.trim)+'" stroke-width="2.6"/>';
-  [-30,-15,0,15,30].forEach(function(x){
-    s+='<path d="M'+(x*0.55)+' -78 Q'+x+' -44 '+(x*1.12)+' -16" fill="none" stroke="'+p.deep+'" stroke-width="1.7" opacity=".4"/>';
+  /* ---- robe body: layered kimono fitted to a cat ---- */
+  s+='<ellipse cx="0" cy="3" rx="'+(hem+10)+'" ry="8.5" fill="#2f3631" opacity=".22"/>'
+    +'<path d="'+robePath+'" fill="url(#'+uid+'robe)" '+line+'/>';
+  s+='<g clip-path="url(#'+uid+'robeClip)">';
+  if(tier>=1) s+='<rect x="-70" y="-156" width="140" height="160" fill="url(#'+uid+'pat)" opacity="'+(tier===1?0.5:0.85)+'"/>';
+  s+='<path d="M18 -154 L74 -154 L74 4 L34 4 Q24 -70 18 -154Z" fill="'+p.deep+'" opacity=".34"/>'
+    +'<path d="M-74 -154 L-30 -154 Q-38 -70 -44 4 L-74 4Z" fill="#ffffff" opacity=".16"/>';
+  [-34,-18,0,18,34].forEach(function(x){
+    s+='<path d="M'+(x*0.5)+' -70 Q'+x+' -40 '+(x*1.28)+' -8" fill="none" stroke="'+p.deep+'" stroke-width="2" opacity=".45"/>'
+      +'<path d="M'+(x*0.5+3)+' -70 Q'+(x+3)+' -40 '+(x*1.28+3)+' -8" fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".28"/>';
   });
+  /* layered hem: under-skirt band + embroidered trim */
+  s+='<path d="M-'+hem+' -24 Q0 -13 '+hem+' -24 L'+hem+' 2 L-'+hem+' 2Z" fill="'+p.deep+'" opacity=".92"/>'
+    +'<rect x="-70" y="-24" width="140" height="26" fill="url(#'+uid+'obi)" opacity="'+(tier>=2?0.75:0.3)+'"/>'
+    +'<path d="M-'+hem+' -24 Q0 -13 '+hem+' -24" fill="none" stroke="'+(tier>=2?"url(#"+uid+"gold)":p.trim)+'" stroke-width="3"/>'
+    +'<path d="M-'+(hem-3)+' -15 Q0 -5 '+(hem-3)+' -15" fill="none" stroke="'+p.light+'" stroke-width="1.6" opacity=".75"/>';
+  s+='</g>';
   if(tier===0){
-    s+='<path d="M-40 -52 l16 -4 l3 15 l-16 4Z" fill="#a88a68" stroke="#7a6248" stroke-width="1.6" stroke-dasharray="4 3"/>'
-      +'<path d="M22 -34 l14 -3 l2 13 l-14 3Z" fill="#b89a72" stroke="#7a6248" stroke-width="1.6" stroke-dasharray="4 3"/>';
-  }
-  if(tier>=2){
-    s+=cloudSwirl(-38,-58,0.85,"#ffffff",0.75)+cloudSwirl(14,-44,0.7,"#ffffff",0.65)
-      +cloudSwirl(-16,-30,0.6,p.glow,0.8);
+    s+='<path d="M-42 -52 l17 -4 l3 16 l-17 4Z" fill="#a88a68" stroke="#574a36" stroke-width="1.6" stroke-dasharray="4 3"/>'
+      +'<path d="M24 -36 l15 -3 l2 14 l-15 3Z" fill="#b89a72" stroke="#574a36" stroke-width="1.6" stroke-dasharray="4 3"/>'
+      +'<path d="M-30 -118 l12 8 M-18 -118 l-12 8" stroke="#574a36" stroke-width="1.8" stroke-linecap="round"/>';
   }
   if(tier>=4){
-    [[-34,-96],[34,-96],[-42,-70],[42,-70],[0,-34]].forEach(function(pt){
-      s+='<circle cx="'+pt[0]+'" cy="'+pt[1]+'" r="3" fill="url(#'+uid+'gold)" stroke="#8a6d3a" stroke-width="1"/>';
+    [[-36,-112],[36,-112]].forEach(function(pt){
+      s+=sakuraMotif(pt[0],pt[1],0.9,"#f2d9a0",.9,14);
     });
   }
-  /* belt + knot + bell / gourd / talisman */
-  var beltC=tier===0?"#7a6248":(tier>=2?"url(#"+uid+"gold)":p.deep);
-  s+='<path d="M-40 -86 Q0 -78 40 -86 L42 -70 Q0 -62 -42 -70Z" fill="'+beltC+'" stroke="'+ink+'" stroke-width="2"/>'
-    +'<circle cx="0" cy="-76" r="7" fill="'+p.accent+'" stroke="'+ink+'" stroke-width="2"/>'
-    +'<path d="M-4 -70 q-6 14 -2 26 M4 -70 q6 14 2 26" fill="none" stroke="'+p.accent+'" stroke-width="4.4" stroke-linecap="round"/>';
-  if(path==="dan"||role==="friend"){
-    s+='<g transform="translate(40 -62)"><circle cx="0" cy="8" r="11" fill="#c8a86a" stroke="#7a5a2a" stroke-width="2"/>'
-      +'<circle cx="0" cy="-5" r="7" fill="#dcbc82" stroke="#7a5a2a" stroke-width="2"/>'
-      +'<path d="M-6 -12 q6 -6 12 0" fill="none" stroke="#a83a2c" stroke-width="3.4"/></g>';
+  /* ---- chest fur + layered eri collars ---- */
+  s+='<path d="M-15 -146 Q0 -136 15 -146 L7 -122 Q0 -116 -7 -122Z" fill="'+fur.muzzle+'"/>'
+    +'<path d="M-8 -140 q2 8 0 14 M8 -140 q-2 8 0 14" fill="none" stroke="'+fur.shadow+'" stroke-width="1.8" stroke-linecap="round"/>';
+  /* inner white eri with tiny sakura, then accent layer, then outer collar */
+  s+='<path d="M-27 -148 L0 -108 L27 -148 L17 -152 L0 -124 L-17 -152Z" fill="#fffaf0" '+thin+'/>'
+    +sakuraMotif(-13,-136,0.55,"#e88aa0",.9,10)+sakuraMotif(13,-136,0.55,"#e88aa0",.9,-12)
+    +'<path d="M-34 -144 L2 -96 L10 -100 L-22 -150Z" fill="'+p.accent+'" '+thin+'/>'
+    +'<path d="M34 -144 L-2 -96 L-10 -100 L22 -150Z" fill="'+p.deep+'" '+thin+'/>'
+    +'<path d="M-34 -144 L2 -96 M34 -144 L-2 -96" fill="none" stroke="'+(tier>=2?"url(#"+uid+"gold)":p.trim)+'" stroke-width="2.2" stroke-linecap="round"/>';
+  /* ---- wide brocade obi + obijime cord ---- */
+  var obiC=tier===0?"#6d5a3e":(F?p.accent:p.deep);
+  var obiY=F?-100:-96, obiH=F?32:28;
+  s+='<path d="M-42 '+obiY+' Q0 '+(obiY+7)+' 42 '+obiY+' L44 '+(obiY+obiH)+' Q0 '+(obiY+obiH+7)+' -44 '+(obiY+obiH)+'Z"'
+    +' fill="'+obiC+'" '+line+'/>'
+    +'<path d="M-42 '+obiY+' Q0 '+(obiY+7)+' 42 '+obiY+' L44 '+(obiY+obiH)+' Q0 '+(obiY+obiH+7)+' -44 '+(obiY+obiH)+'Z"'
+    +' fill="url(#'+uid+'obi)" opacity="'+(tier>=1?0.9:0.35)+'"/>'
+    +'<path d="M-42 '+(obiY+3)+' Q0 '+(obiY+10)+' 42 '+(obiY+3)+' M-44 '+(obiY+obiH-3)+' Q0 '+(obiY+obiH+4)+' 44 '+(obiY+obiH-3)+'"'
+    +' fill="none" stroke="url(#'+uid+'gold)" stroke-width="2.2"/>';
+  /* obijime cord, knot and tassels */
+  s+='<path d="M-43 '+(obiY+obiH/2)+' Q0 '+(obiY+obiH/2+6)+' 43 '+(obiY+obiH/2)+'" fill="none" stroke="'+(F?"#f2d9a0":"#c23a2c")+'" stroke-width="4" stroke-linecap="round"/>'
+    +'<circle cx="0" cy="'+(obiY+obiH/2+3)+'" r="6.4" fill="url(#'+uid+'gold)" stroke="#8a6d3a" stroke-width="1.6"/>'
+    +'<circle cx="0" cy="'+(obiY+obiH/2+3)+'" r="2.6" fill="'+p.accent+'"/>'
+    +tasselSVG(-9,obiY+obiH/2+8,20,F?"#e88aa0":"#c23a2c")
+    +tasselSVG(9,obiY+obiH/2+8,20,F?"#e88aa0":"#c23a2c");
+  /* ---- wide furisode sleeves + paws ---- */
+  [-1,1].forEach(function(d){
+    var sleeve="M"+(30*d)+" -138 Q"+(62*d)+" -130 "+(67*d)+" -96 Q"+(70*d)+" -60 "+(54*d)+" -50"
+      +" Q"+(38*d)+" -44 "+(35*d)+" -66 Q"+(32*d)+" -104 "+(22*d)+" -126 Z";
+    s+='<path d="'+sleeve+'" fill="url(#'+uid+'robe)" '+line+'/>';
+    if(tier>=1){
+      s+='<path d="'+sleeve+'" fill="url(#'+uid+'pat)" opacity="'+(tier===1?0.4:0.7)+'"/>';
+    }
+    s+='<path d="M'+(67*d)+' -96 Q'+(70*d)+' -60 '+(54*d)+' -50 Q'+(44*d)+' -46 '+(38*d)+' -54'
+      +' Q'+(58*d)+' -62 '+(59*d)+' -96Z" fill="'+p.accent+'" opacity=".88"/>'
+      +'<path d="M'+(67*d)+' -96 Q'+(70*d)+' -60 '+(54*d)+' -50" fill="none" stroke="'+(tier>=2?"url(#"+uid+"gold)":p.trim)+'" stroke-width="3.4"/>'
+      +'<path d="M'+(36*d)+' -120 Q'+(50*d)+' -96 '+(48*d)+' -66" fill="none" stroke="'+p.deep+'" stroke-width="2" opacity=".5"/>';
+    if(path==="ti"){
+      s+='<path d="M'+(42*d)+' -78 Q'+(56*d)+' -72 '+(64*d)+' -82 L'+(62*d)+' -62 Q'+(50*d)+' -54 '+(40*d)+' -60Z"'
+        +' fill="#6d3a2c" stroke="'+ink+'" stroke-width="2.2"/>'
+        +'<circle cx="'+(52*d)+'" cy="-68" r="3.4" fill="url(#'+uid+'gold)"/>'
+        +'<circle cx="'+(44*d)+'" cy="-64" r="2.4" fill="url(#'+uid+'gold)"/>'
+        +'<circle cx="'+(59*d)+'" cy="-72" r="2.4" fill="url(#'+uid+'gold)"/>';
+    }
+    /* paw emerging from the sleeve cuff */
+    s+='<g transform="rotate('+(-14*d)+' '+(50*d)+' -52)">'
+      +'<ellipse cx="'+(50*d)+'" cy="-52" rx="13" ry="10.5" fill="url(#'+uid+'fur)" '+line+'/>'
+      +'<path d="M'+(43*d)+' -60 q'+(2*d)+' 5 '+(1*d)+' 9 M'+(50*d)+' -61 q0 5 0 10 M'+(57*d)+' -60 q'+(-2*d)+' 5 '+(-1*d)+' 9"'
+      +' fill="none" stroke="'+fur.stripe+'" stroke-width="2" stroke-linecap="round"/>'
+      +'<ellipse cx="'+(50*d)+'" cy="-47" rx="5" ry="3.6" fill="#f2a8b8"/>'
+      +'<circle cx="'+(42*d)+'" cy="-52" r="2.2" fill="#f2a8b8"/><circle cx="'+(58*d)+'" cy="-52" r="2.2" fill="#f2a8b8"/></g>';
+  });
+  /* samurai sode shoulder guards (sword path) */
+  if(path==="jian"&&tier>=1){
+    [-1,1].forEach(function(d){
+      for(var i=0;i<3;i++){
+        var y=-140+i*15, w=34-i*3;
+        s+='<path d="M'+((30)*d)+' '+y+' Q'+((30+w)*d)+' '+(y-3)+' '+((34+w)*d)+' '+(y+9)
+          +' Q'+((32+w/2)*d)+' '+(y+17)+' '+(30*d)+' '+(y+13)+'Z" fill="'+(i%2?p.deep:"#33424f")+'" '+thin+'/>'
+          +'<path d="M'+((38)*d)+' '+(y+2)+' v9 M'+((50)*d)+' '+(y+1)+' v10 M'+((61)*d)+' '+(y+3)+' v8"'
+          +' stroke="#c23a2c" stroke-width="2.4" stroke-linecap="round"/>';
+      }
+      s+='<circle cx="'+(46*d)+'" cy="-142" r="4.6" fill="url(#'+uid+'gold)" stroke="#8a6d3a" stroke-width="1.4"/>';
+    });
+  }
+  /* ---- path gear at the waist ---- */
+  if(path==="jian"||role==="friend"){
+    /* katana tucked through the obi: wrapped tsuka, tsuba, lacquered saya */
+    s+='<g><path d="M-52 -104 L-24 -94" stroke="#26303a" stroke-width="9" stroke-linecap="round"/>'
+      +'<path d="M-48 -106 l5 7 M-41 -103 l5 7 M-34 -101 l5 7" stroke="#e8dcc2" stroke-width="2.2" stroke-linecap="round"/>'
+      +'<circle cx="-55" cy="-105" r="4.6" fill="url(#'+uid+'gold)" stroke="#8a6d3a" stroke-width="1.4"/>'
+      +'<ellipse cx="-20" cy="-93" rx="7" ry="9" fill="url(#'+uid+'gold)" stroke="#8a6d3a" stroke-width="1.8" transform="rotate(68 -20 -93)"/>'
+      +'<path d="M-16 -92 Q28 -84 60 -64" fill="none" stroke="'+ink+'" stroke-width="12" stroke-linecap="round"/>'
+      +'<path d="M-16 -92 Q28 -84 60 -64" fill="none" stroke="#26303a" stroke-width="9" stroke-linecap="round"/>'
+      +'<path d="M-12 -95 Q28 -87 56 -68" fill="none" stroke="#5d7a94" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>'
+      +'<circle cx="60" cy="-64" r="4.6" fill="url(#'+uid+'gold)" stroke="#8a6d3a" stroke-width="1.2"/>'
+      +tasselSVG(-46,-96,18,"#c23a2c")+'</g>';
+  }
+  if(path==="dan"){
+    s+='<g transform="translate(44 -64)"><path d="M-3 -18 q3 -8 9 -6" fill="none" stroke="#a83a2c" stroke-width="3.4" stroke-linecap="round"/>'
+      +'<circle cx="0" cy="9" r="12" fill="#c8a86a" stroke="#7a5a2a" stroke-width="2.2"/>'
+      +'<circle cx="0" cy="-6" r="7.6" fill="#dcbc82" stroke="#7a5a2a" stroke-width="2.2"/>'
+      +'<path d="M-8 4 q8 5 16 0 M-6 13 q6 4 12 0" fill="none" stroke="#a87f3a" stroke-width="1.8"/>'
+      +sakuraMotif(0,8,0.55,"#a83a2c",.85,8)+'</g>'
+      +'<g transform="translate(-44 -60)"><rect x="-10" y="-12" width="20" height="24" rx="5" fill="#3d7a5c" '+thin+'/>'
+      +'<path d="M-10 -4 h20" stroke="#f2d9a0" stroke-width="2.2"/>'
+      +'<circle cx="0" cy="4" r="4.4" fill="#f2d9a0"/><text x="0" y="7.6" text-anchor="middle" font-size="7.5" font-weight="700" fill="#21402f">丹</text></g>';
   }
   if(path==="fu"){
-    s+='<g transform="translate(-42 -58) rotate(-8)"><rect x="-9" y="-16" width="18" height="36" rx="2" fill="#f2d98a" stroke="#b08d4f" stroke-width="1.8"/>'
-      +'<text x="0" y="0" text-anchor="middle" font-size="13" fill="#a83a2c" font-family="var(--calli)">符</text>'
-      +'<path d="M-5 6 Q0 11 5 6 M-5 13 Q0 18 5 13" fill="none" stroke="#a83a2c" stroke-width="1.6"/></g>';
+    s+='<g transform="translate(-46 -62) rotate(-7)"><rect x="-9.5" y="-20" width="19" height="42" rx="2" fill="#f2d98a" stroke="#b08d4f" stroke-width="1.9"/>'
+      +'<rect x="-9.5" y="-20" width="19" height="8" fill="#c23a2c"/>'
+      +'<text x="0" y="2" text-anchor="middle" font-size="14" fill="#a83a2c" font-family="var(--calli)">符</text>'
+      +'<path d="M-5 8 Q0 14 5 8 M-5 16 Q0 22 5 16" fill="none" stroke="#a83a2c" stroke-width="1.7"/></g>'
+      +'<g transform="translate(46 -66) rotate(16)"><rect x="-3.4" y="-22" width="6.8" height="30" rx="3" fill="#6d4c2e"/>'
+      +'<path d="M-4.6 8 L0 24 L4.6 8 Q0 12 -4.6 8Z" fill="#26303a"/>'
+      +'<rect x="-4.4" y="4" width="8.8" height="5" fill="url(#'+uid+'gold)"/></g>';
   }
-  /* teacher emblem medallion on chest */
+  if(path==="ti"){
+    s+='<path d="M-44 -66 Q0 -58 44 -66" fill="none" stroke="#8a6540" stroke-width="6" stroke-linecap="round"/>'
+      +'<path d="M-36 -68 l6 6 M-20 -65 l6 6 M-4 -64 l6 6 M12 -65 l6 6 M28 -68 l6 6" stroke="#6d4c2e" stroke-width="2.4" stroke-linecap="round"/>'
+      +'<circle cx="0" cy="-62" r="7" fill="#8a6540" stroke="#57402a" stroke-width="2"/>'
+      +tasselSVG(-6,-56,18,"#c23a2c")+tasselSVG(6,-56,18,"#c23a2c");
+  }
+  /* teacher emblem medallion */
   if(o.teacher&&TEACHER_STYLE[o.teacher]&&tier>=1){
     var tc=TEACHER_STYLE[o.teacher];
-    s+='<circle cx="24" cy="-112" r="11" fill="#fffaf0" stroke="'+tc.color+'" stroke-width="2.6"/>'
-      +'<text x="24" y="-106" text-anchor="middle" font-size="13" font-weight="700" fill="'+tc.color+'" font-family="var(--serif)">'+tc.emblem+'</text>';
+    s+='<circle cx="25" cy="-116" r="11.5" fill="#fffaf0" stroke="'+tc.color+'" stroke-width="2.8"/>'
+      +'<circle cx="25" cy="-116" r="8.6" fill="none" stroke="'+tc.color+'" stroke-width="1.1" stroke-dasharray="2.6 2.6"/>'
+      +'<text x="25" y="-110" text-anchor="middle" font-size="13" font-weight="700" fill="'+tc.color+'" font-family="var(--serif)">'+tc.emblem+'</text>';
   }
-  /* ---- wide sleeves + paws ---- */
-  [-1,1].forEach(function(d){
-    s+='<path d="M'+(30*d)+' -134 Q'+(62*d)+' -122 '+(64*d)+' -82 Q'+(64*d)+' -64 '+(48*d)+' -62'
-      +' Q'+(36*d)+' -62 '+(34*d)+' -84 Q'+(32*d)+' -112 '+(24*d)+' -124Z" fill="url(#'+uid+'robe)" '+line+'/>'
-      +'<path d="M'+(64*d)+' -82 Q'+(64*d)+' -64 '+(48*d)+' -62" fill="none" stroke="'+(tier>=2?"url(#"+uid+"gold)":p.trim)+'" stroke-width="4"/>';
-    if(path==="ti"){
-      s+='<path d="M'+(46*d)+' -76 Q'+(58*d)+' -72 '+(63*d)+' -80 L'+(61*d)+' -64 Q'+(52*d)+' -58 '+(44*d)+' -62Z" fill="#8a4a3a" stroke="'+ink+'" stroke-width="2"/>'
-        +'<circle cx="'+(54*d)+'" cy="-69" r="3" fill="url(#'+uid+'gold)"/>';
-    }
-    /* paw peeking out */
-    s+='<ellipse cx="'+(52*d)+'" cy="-58" rx="12" ry="10" fill="'+fur.base+'" '+line+'/>'
-      +'<path d="M'+(46*d)+' -64 v6 M'+(53*d)+' -65 v7 M'+(59*d)+' -63 v5" stroke="'+fur.stripe+'" stroke-width="2" stroke-linecap="round"/>'
-      +'<ellipse cx="'+(52*d)+'" cy="-54" rx="4.6" ry="3.4" fill="#f2a8b8"/>';
-  });
-  /* kid herb basket in front */
+  if(F){
+    /* obi side bow + hanging ends, over the sleeve */
+    var bowC=tier===0?"#c26a5a":(path==="fu"?"#e06a8a":p.accent);
+    s+=bowSVG(58,obiY+6,0.88,bowC,"#fff0f4");
+    s+='<path d="M52 '+(obiY+16)+' q9 19 3 36 l-12 -4 q4 -17 -1 -30Z" fill="'+bowC+'" '+thin+'/>';
+  }
+  /* kid herb basket */
   if(kid){
-    s+='<g><path d="M-24 -66 L24 -66 L18 -34 Q0 -28 -18 -34Z" fill="#c8a86a" stroke="#7a5a2a" stroke-width="2.2"/>'
-      +'<path d="M-24 -56 H22 M-21 -46 H20" stroke="#7a5a2a" stroke-width="1.8"/>'
-      +'<circle cx="-12" cy="-70" r="8" fill="#7dba72"/><circle cx="2" cy="-74" r="9" fill="#93c98f"/><circle cx="14" cy="-69" r="7" fill="#6da862"/>'
-      +'<circle cx="-4" cy="-76" r="3.4" fill="#f2a8b8"/><circle cx="10" cy="-72" r="3" fill="#fff"/></g>';
+    s+='<g><path d="M-26 -68 L26 -68 L19 -32 Q0 -25 -19 -32Z" fill="#c8a86a" stroke="#7a5a2a" stroke-width="2.3"/>'
+      +'<path d="M-26 -57 H24 M-23 -46 H22 M-14 -68 L-10 -30 M0 -68 V-27 M14 -68 L10 -30" stroke="#7a5a2a" stroke-width="1.8" fill="none"/>'
+      +'<circle cx="-13" cy="-72" r="8.6" fill="#7dba72"/><circle cx="2" cy="-77" r="9.6" fill="#93c98f"/><circle cx="15" cy="-71" r="7.6" fill="#6da862"/>'
+      +sakuraMotif(-4,-78,0.62,"#f7c8d4",.95,10)+sakuraMotif(11,-74,0.5,"#ffffff",.95,-14)+'</g>';
   }
-  /* ---- feet paws ---- */
-  [-24,24].forEach(function(x){
-    s+='<ellipse cx="'+x+'" cy="-3" rx="17" ry="9" fill="'+fur.base+'" '+line+'/>'
-      +'<path d="M'+(x-6)+' -10 v5 M'+x+' -11 v6 M'+(x+6)+' -10 v5" stroke="'+fur.stripe+'" stroke-width="2" stroke-linecap="round"/>';
+  /* ---- feet paws with toe lines ---- */
+  [-25,25].forEach(function(x){
+    s+='<ellipse cx="'+x+'" cy="-3" rx="18" ry="9.5" fill="url(#'+uid+'fur)" '+line+'/>'
+      +'<path d="M'+(x-7)+' -11 q1 5 0 8 M'+x+' -12 q0 5 0 9 M'+(x+7)+' -11 q-1 5 0 8" fill="none" stroke="'+fur.stripe+'" stroke-width="2.1" stroke-linecap="round"/>'
+      +'<ellipse cx="'+x+'" cy="-4" rx="5" ry="3.2" fill="#f2a8b8" opacity=".85"/>';
   });
-  /* ---- ears ---- */
+  /* ---- ears: tall, pointed, tufted ---- */
   [-1,1].forEach(function(d){
-    s+='<g class="catEar"><path d="M'+(50*d)+' -222 L'+(60*d)+' -264 Q'+(61*d)+' -270 '+(54*d)+' -266 L'+(14*d)+' -240 Q'+(34*d)+' -230 '+(50*d)+' -222Z"'
-      +' fill="'+fur.base+'" '+line+'/>'
-      +'<path d="M'+(46*d)+' -230 L'+(52*d)+' -254 L'+(24*d)+' -238 Q'+(38*d)+' -232 '+(46*d)+' -230Z" fill="#f7b8c4"/>'
-      +'<path d="M'+(40*d)+' -236 l'+(6*d)+' -8 M'+(34*d)+' -234 l'+(4*d)+' -8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g>';
+    var earPatch=(mark==="calico"&&d<0)||mark==="black"||mark==="slate"?fur.patch:fur.base;
+    s+='<g class="catEar"><path d="M'+(44*d)+' -224 L'+(56*d)+' -264 Q'+(58*d)+' -270 '+(50*d)+' -266 L'+(12*d)+' -242'
+      +' Q'+(30*d)+' -230 '+(44*d)+' -224Z" fill="'+earPatch+'" '+line+'/>'
+      +'<path d="M'+(42*d)+' -232 L'+(49*d)+' -254 L'+(22*d)+' -240 Q'+(34*d)+' -233 '+(42*d)+' -232Z" fill="#f2a8b8"/>'
+      +'<path d="M'+(40*d)+' -238 l'+(5*d)+' -9 M'+(33*d)+' -236 l'+(3*d)+' -9 M'+(46*d)+' -240 l'+(6*d)+' -7"'
+      +' stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>'
+      +'<path d="M'+(54*d)+' -262 q'+(3*d)+' 5 '+(1*d)+' 10" fill="none" stroke="'+fur.patch+'" stroke-width="3.4" stroke-linecap="round"/></g>';
   });
-  /* ---- head ---- */
-  s+='<path d="M-63 -188 Q-66 -232 -34 -246 Q0 -256 34 -246 Q66 -232 63 -188 Q64 -150 38 -138 Q0 -128 -38 -138 Q-64 -150 -63 -188Z"'
-    +' fill="'+fur.base+'" '+line+'/>';
-  /* cheek fluff */
-  s+='<path d="M-62 -176 l-9 8 l10 4 l-8 9 l12 2 M62 -176 l9 8 l-10 4 l8 9 l-12 2" fill="none" stroke="'+ink+'" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
-  /* fur cap patch + tabby stripes */
-  s+='<path d="M-44 -240 Q0 -258 44 -240 Q30 -222 0 -224 Q-30 -222 -44 -240Z" fill="'+fur.patch+'" opacity=".9"/>'
-    +'<path d="M-16 -246 v12 M0 -250 v14 M16 -246 v12" stroke="'+fur.stripe+'" stroke-width="4.4" stroke-linecap="round" opacity=".85"/>';
-  if(o.calico){
-    s+='<ellipse cx="-40" cy="-206" rx="17" ry="13" fill="#e89a5a" opacity=".85" transform="rotate(-18 -40 -206)"/>'
-      +'<ellipse cx="44" cy="-168" rx="13" ry="10" fill="#5a4a42" opacity=".8" transform="rotate(14 44 -168)"/>';
+  /* ---- cheek ruff behind the head ---- */
+  s+='<path d="M-54 -196 l-13 7 l11 6 l-12 9 l13 4 l-10 10 l14 2 M54 -196 l13 7 l-11 6 l12 9 l-13 4 l10 10 l-14 2"'
+    +' fill="'+fur.base+'" stroke="'+ink+'" stroke-width="2.2" stroke-linejoin="round"/>';
+  /* ---- head with clipped fur markings ---- */
+  s+='<path d="'+headPath+'" fill="url(#'+uid+'fur)" '+line+'/>';
+  s+='<g clip-path="url(#'+uid+'headClip)">';
+  if(mark==="calico"){
+    s+='<ellipse cx="-34" cy="-232" rx="30" ry="24" fill="'+fur.patch+'" transform="rotate(-16 -34 -232)"/>'
+      +'<ellipse cx="42" cy="-214" rx="20" ry="26" fill="'+fur.patch2+'" transform="rotate(14 42 -214)" opacity=".92"/>'
+      +'<ellipse cx="46" cy="-160" rx="15" ry="11" fill="'+fur.patch+'" transform="rotate(18 46 -160)" opacity=".9"/>';
+  }else if(mark==="black"){
+    s+='<ellipse cx="0" cy="-152" rx="30" ry="20" fill="'+fur.muzzle+'" opacity=".55"/>'
+      +'<path d="M-50 -240 Q0 -262 50 -240 Q34 -224 0 -226 Q-34 -224 -50 -240Z" fill="'+fur.patch+'"/>';
+  }else if(mark==="slate"){
+    s+='<path d="M-56 -210 Q-40 -252 0 -254 Q44 -252 56 -208 Q34 -228 0 -228 Q-36 -228 -56 -210Z" fill="'+fur.patch+'"/>'
+      +'<ellipse cx="-46" cy="-176" rx="13" ry="18" fill="'+fur.patch+'" opacity=".85"/>';
+  }else{
+    s+='<path d="M-48 -238 Q-20 -256 14 -252 Q44 -248 50 -230 Q30 -218 2 -221 Q-32 -219 -48 -238Z" fill="'+fur.patch+'" opacity=".95"/>';
+    if(mark==="silver") s+='<ellipse cx="40" cy="-206" rx="15" ry="20" fill="'+fur.patch+'" opacity=".7"/>';
   }
+  /* tabby forehead stripes (tapered) + cheek stripes */
+  if(mark!=="black"){
+    [[-24,-248,-20,-226],[-9,-252,-7,-228],[6,-252,7,-228],[20,-248,18,-227]].forEach(function(ln){
+      s+='<path d="M'+ln[0]+' '+ln[1]+' Q'+((ln[0]+ln[2])/2+2)+' '+((ln[1]+ln[3])/2)+' '+ln[2]+' '+ln[3]+'"'
+        +' fill="none" stroke="'+fur.stripe+'" stroke-width="4.6" stroke-linecap="round" opacity=".88"/>';
+    });
+    [-1,1].forEach(function(d){
+      s+='<path d="M'+(52*d)+' -192 q'+(-11*d)+' 2 '+(-17*d)+' 8 M'+(54*d)+' -176 q'+(-11*d)+' 1 '+(-16*d)+' 6"'
+        +' fill="none" stroke="'+fur.stripe+'" stroke-width="3.6" stroke-linecap="round" opacity=".75"/>';
+    });
+  }else{
+    s+='<path d="M-14 -248 q2 12 0 20 M8 -250 q1 12 3 20" fill="none" stroke="'+fur.light+'" stroke-width="3.4" stroke-linecap="round" opacity=".5"/>';
+  }
+  /* soft side shading */
+  s+='<path d="M30 -254 L66 -254 L66 -130 L40 -130 Q34 -196 30 -254Z" fill="'+fur.shadow+'" opacity=".38"/>'
+    +'<ellipse cx="-24" cy="-228" rx="26" ry="16" fill="#ffffff" opacity=".35"/>';
+  s+='</g>';
   /* muzzle */
-  s+='<ellipse cx="0" cy="-158" rx="35" ry="23" fill="'+fur.muzzle+'" opacity=".95"/>';
-  /* teacher beard */
+  s+='<ellipse cx="0" cy="-158" rx="33" ry="22" fill="'+fur.muzzle+'" opacity="'+(mark==="black"?0.5:0.96)+'"/>';
+  /* teacher beard, layered */
   if(teacher){
-    s+='<path d="M-38 -156 Q-34 -118 -12 -108 Q0 -124 12 -108 Q34 -118 38 -156 Q24 -140 0 -142 Q-24 -140 -38 -156Z"'
-      +' fill="#f4f1e8" stroke="#b8b0a0" stroke-width="2"/>'
-      +'<path d="M-22 -140 q2 16 8 24 M0 -142 v26 M22 -140 q-2 16 -8 24" fill="none" stroke="#cfc8b8" stroke-width="2.4" stroke-linecap="round"/>';
+    s+='<path d="M-40 -158 Q-38 -116 -14 -104 Q-6 -120 0 -106 Q6 -120 14 -104 Q38 -116 40 -158 Q26 -141 0 -143 Q-26 -141 -40 -158Z"'
+      +' fill="#f4f1e8" stroke="#a89e8c" stroke-width="2.1" stroke-linejoin="round"/>'
+      +'<path d="M-26 -142 q1 18 7 28 M-9 -144 q0 20 3 32 M9 -144 q0 20 -3 32 M26 -142 q-1 18 -7 28"'
+      +' fill="none" stroke="#cfc8b8" stroke-width="2.4" stroke-linecap="round"/>';
   }
-  /* ---- anime eyes ---- */
-  var eyeY=teacher?-196:-192, eyeRx=kid?14.5:13, eyeRy=kid?18:16.5;
+  /* ---- expressive almond eyes ---- */
+  var eyeY=teacher?-197:-194;
   s+='<g class="eyes'+(role==="partner"?" eyes2":role==="friend"||kid?" eyes3":"")+'">';
-  [-26,26].forEach(function(x){
-    var d=x<0?-1:1;
-    s+='<ellipse cx="'+x+'" cy="'+eyeY+'" rx="'+eyeRx+'" ry="'+eyeRy+'" fill="#fff"/>'
-      +'<ellipse cx="'+x+'" cy="'+(eyeY+1)+'" rx="'+(eyeRx-2.6)+'" ry="'+(eyeRy-2.4)+'" fill="url(#'+uid+'iris)"/>'
-      +'<ellipse cx="'+x+'" cy="'+(eyeY+1)+'" rx="4.4" ry="'+(eyeRy-6)+'" fill="#1c242c"/>'
-      +'<circle cx="'+(x-3.6)+'" cy="'+(eyeY-6)+'" r="4.2" fill="#fff"/>'
-      +'<circle cx="'+(x+3.8)+'" cy="'+(eyeY+6)+'" r="2.4" fill="#fff" opacity=".95"/>'
-      +'<path d="M'+(x-eyeRx-1)+' '+(eyeY-4)+' Q'+x+' '+(eyeY-eyeRy-6)+' '+(x+eyeRx+1)+' '+(eyeY-4)+'" fill="none" stroke="'+ink+'" stroke-width="5" stroke-linecap="round"/>';
+  [-25,25].forEach(function(x){
+    var d=x<0?-1:1, ew=kid?15:14, eh=kid?17.5:16;
+    var almond="M"+(x-ew)+" "+eyeY+" Q"+x+" "+(eyeY-eh-4)+" "+(x+ew)+" "+eyeY
+      +" Q"+x+" "+(eyeY+eh-2)+" "+(x-ew)+" "+eyeY+"Z";
     if(F||kid){
-      s+='<path d="M'+(x+(eyeRx)*d)+' '+(eyeY-8)+' l'+(7*d)+' -5 M'+(x+(eyeRx-1)*d)+' '+(eyeY-1)+' l'+(7*d)+' -1" stroke="'+ink+'" stroke-width="3" stroke-linecap="round"/>';
+      s+='<path d="M'+(x-ew-2)+' '+(eyeY-6)+' Q'+x+' '+(eyeY-eh-13)+' '+(x+ew+2)+' '+(eyeY-6)
+        +' Q'+x+' '+(eyeY-eh-2)+' '+(x-ew-2)+' '+(eyeY-6)+'Z" fill="'+(path?p.accent:"#e88aa0")+'" opacity=".38"/>';
     }
-    s+='<path d="M'+(x-8)+' '+(eyeY+eyeRy+1)+' Q'+x+' '+(eyeY+eyeRy+5)+' '+(x+8)+' '+(eyeY+eyeRy+1)+'" fill="none" stroke="'+ink+'" stroke-width="2" opacity=".45" stroke-linecap="round"/>';
+    s+='<clipPath id="'+uid+'eye'+(d<0?"L":"R")+'"><path d="'+almond+'"/></clipPath>'
+      +'<path d="'+almond+'" fill="#ffffff"/>'
+      +'<g clip-path="url(#'+uid+'eye'+(d<0?"L":"R")+')">'
+      +'<circle cx="'+x+'" cy="'+(eyeY+1)+'" r="'+(eh-1.5)+'" fill="url(#'+uid+'iris)"/>'
+      +'<circle cx="'+x+'" cy="'+(eyeY+1)+'" r="'+(eh-1.5)+'" fill="none" stroke="#1c242c" stroke-width="2.6"/>'
+      +'<ellipse cx="'+x+'" cy="'+(eyeY+1)+'" rx="'+(teacher||role==="friend"?5.2:4.2)+'" ry="'+(eh-5.5)+'" fill="#141a20"/>'
+      +'<circle cx="'+(x-4)+'" cy="'+(eyeY-6)+'" r="4.4" fill="#fff"/>'
+      +'<circle cx="'+(x+4.4)+'" cy="'+(eyeY+6.4)+'" r="2.5" fill="#fff" opacity=".95"/>'
+      +'<path d="M'+(x-ew)+' '+(eyeY+eh-4)+' Q'+x+' '+(eyeY+eh+1)+' '+(x+ew)+' '+(eyeY+eh-4)+'" fill="none" stroke="'+eyeC+'" stroke-width="3" opacity=".55"/>'
+      +'</g>'
+      +'<path d="M'+(x-ew-1.5)+' '+(eyeY-2)+' Q'+x+' '+(eyeY-eh-7)+' '+(x+ew+2.5)+' '+(eyeY-4)
+      +' l'+(6*d)+' -4" fill="none" stroke="'+ink+'" stroke-width="5.2" stroke-linecap="round"/>'
+      +'<path d="M'+(x-ew+3)+' '+(eyeY+eh-3)+' Q'+x+' '+(eyeY+eh+2.5)+' '+(x+ew-3)+' '+(eyeY+eh-3)
+      +'" fill="none" stroke="'+ink+'" stroke-width="2" opacity=".5" stroke-linecap="round"/>';
+    if(F||kid){
+      s+='<path d="M'+(x+ew*d)+' '+(eyeY-9)+' l'+(8*d)+' -6 M'+(x+(ew-1)*d)+' '+(eyeY-1)+' l'+(8*d)+' -1.5"'
+        +' stroke="'+ink+'" stroke-width="3.2" stroke-linecap="round"/>';
+    }
   });
   s+='</g>';
-  /* brows */
-  s+='<path d="M-38 '+(eyeY-26)+' Q-26 '+(eyeY-31)+' -14 '+(eyeY-26)+' M14 '+(eyeY-26)+' Q26 '+(eyeY-31)+' 38 '+(eyeY-26)+'"'
-    +' fill="none" stroke="'+fur.stripe+'" stroke-width="3.2" stroke-linecap="round" opacity=".9"/>';
-  /* nose + omega mouth + whiskers + blush */
-  s+='<path d="M-5 -170 Q0 -174 5 -170 Q4 -164 0 -163 Q-4 -164 -5 -170Z" fill="#f28aa0" stroke="#c25a72" stroke-width="1.6"/>'
-    +'<path d="M0 -163 Q-2 -156 -9 -157 Q-15 -158 -16 -163 M0 -163 Q2 -156 9 -157 Q15 -158 16 -163" fill="none" stroke="'+ink+'" stroke-width="2.6" stroke-linecap="round"/>';
+  /* brow markings */
+  s+='<path d="M-39 '+(eyeY-25)+' Q-26 '+(eyeY-31)+' -13 '+(eyeY-26)+' M13 '+(eyeY-26)+' Q26 '+(eyeY-31)+' 39 '+(eyeY-25)+'"'
+    +' fill="none" stroke="'+(teacher?"#e8e2d2":fur.stripe)+'" stroke-width="'+(teacher?5:3.4)+'" stroke-linecap="round" opacity=".95"/>';
+  /* samurai kumadori cheek streak / sakura decal */
+  if(path==="jian"&&tier>=2&&!teacher){
+    if(F) s+=sakuraMotif(44,-172,0.72,"#e88aa0",.95,14);
+    else s+='<path d="M-48 -176 q14 7 26 5 M48 -176 q-14 7 -26 5" fill="none" stroke="#c23a2c" stroke-width="3.4" stroke-linecap="round" opacity=".55"/>';
+  }
+  /* nose, mouth, whisker dots, long whiskers */
+  s+='<path d="M-5.6 -171 Q0 -175.4 5.6 -171 Q4.6 -164.4 0 -163.4 Q-4.6 -164.4 -5.6 -171Z" fill="'+fur.nose+'" stroke="'+ink+'" stroke-width="1.5"/>'
+    +'<ellipse cx="-1.8" cy="-171.6" rx="1.7" ry="1" fill="#fff" opacity=".8"/>'
+    +'<path d="M0 -163.4 v4 M0 -159.4 Q-2.4 -153.6 -9 -154.4 Q-15 -155.2 -16 -160 M0 -159.4 Q2.4 -153.6 9 -154.4 Q15 -155.2 16 -160"'
+    +' fill="none" stroke="'+ink+'" stroke-width="2.5" stroke-linecap="round"/>';
   [-1,1].forEach(function(d){
-    s+='<path d="M'+(30*d)+' -166 L'+(62*d)+' -172 M'+(31*d)+' -159 L'+(63*d)+' -157 M'+(29*d)+' -152 L'+(58*d)+' -143"'
-      +' stroke="#c9b8a8" stroke-width="2" stroke-linecap="round" opacity=".9"/>';
+    [[26,-166],[31,-161],[26,-156],[33,-168]].forEach(function(pt){
+      s+='<circle cx="'+(pt[0]*d)+'" cy="'+pt[1]+'" r="1.25" fill="'+fur.stripe+'" opacity=".65"/>';
+    });
+    var whisk=(mark==="black"||mark==="slate")?"#ffffff":"#b8a48c";
+    s+='<g fill="none" stroke-linecap="round">'
+      +'<path d="M'+(28*d)+' -167 Q'+(58*d)+' -176 '+(86*d)+' -172" stroke="'+whisk+'" stroke-width="2.1" opacity=".95"/>'
+      +'<path d="M'+(30*d)+' -160 Q'+(62*d)+' -162 '+(90*d)+' -154" stroke="'+whisk+'" stroke-width="2.1" opacity=".95"/>'
+      +'<path d="M'+(28*d)+' -153 Q'+(56*d)+' -146 '+(82*d)+' -136" stroke="'+whisk+'" stroke-width="1.9" opacity=".9"/>'
+      +'<path d="M'+(24*d)+' -173 Q'+(48*d)+' -188 '+(72*d)+' -192" stroke="'+whisk+'" stroke-width="1.6" opacity=".75"/></g>';
   });
-  var blushOp=F||kid?0.6:0.34;
-  s+='<ellipse cx="-42" cy="-168" rx="11" ry="6.4" fill="#f7a8b8" opacity="'+blushOp+'"/>'
-    +'<ellipse cx="42" cy="-168" rx="11" ry="6.4" fill="#f7a8b8" opacity="'+blushOp+'"/>'
-    +'<path d="M-47 -170 l6 4 M-42 -171 l6 4 M36 -171 l6 4 M41 -170 l6 4" stroke="#e88aa0" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>';
-  /* teacher glasses */
-  if(teacher){
-    s+='<g fill="none" stroke="#8a6d3a" stroke-width="3"><circle cx="-26" cy="'+eyeY+'" r="19"/><circle cx="26" cy="'+eyeY+'" r="19"/>'
-      +'<path d="M-7 '+eyeY+' Q0 '+(eyeY-5)+' 7 '+eyeY+' M-45 '+(eyeY-4)+' L-60 '+(eyeY-10)+' M45 '+(eyeY-4)+' L60 '+(eyeY-10)+'"/></g>';
+  if(F||kid){
+    s+='<ellipse cx="-41" cy="-166" rx="11" ry="6" fill="#f7a8b8" opacity=".5"/>'
+      +'<ellipse cx="41" cy="-166" rx="11" ry="6" fill="#f7a8b8" opacity=".5"/>';
   }
-  /* forehead emblem (tier>=2) */
+  /* teacher round glasses */
+  if(teacher){
+    s+='<g fill="none" stroke="#8a6d3a" stroke-width="3"><circle cx="-25" cy="'+eyeY+'" r="19.5"/><circle cx="25" cy="'+eyeY+'" r="19.5"/>'
+      +'<path d="M-5.5 '+eyeY+' Q0 '+(eyeY-5.5)+' 5.5 '+eyeY+' M-44.5 '+(eyeY-4)+' L-58 '+(eyeY-10)+' M44.5 '+(eyeY-4)+' L58 '+(eyeY-10)+'"/></g>'
+      +'<circle cx="-38" cy="'+(eyeY-12)+'" r="2" fill="#fff" opacity=".85"/>';
+  }
+  /* forehead gem (tier>=2) */
   if(tier>=2&&!teacher){
-    s+='<path d="M0 -232 l6 8 l-6 8 l-6 -8Z" fill="url(#'+uid+'gold)" stroke="#8a6d3a" stroke-width="1.4"/>'
-      +'<circle cx="0" cy="-224" r="2" fill="#fff"/>';
+    s+='<path d="M0 -234 l6.4 8.4 L0 -217 l-6.4 -8.6Z" fill="url(#'+uid+'gold)" stroke="#8a6d3a" stroke-width="1.5"/>'
+      +'<circle cx="0" cy="-225.6" r="2.2" fill="'+p.accent+'"/>';
   }
-  /* ---- head accessories: gender / role / tier ---- */
+  /* ---- head ornaments ---- */
   if(teacher){
-    s+='<path d="M-30 -244 Q0 -262 30 -244 L24 -232 Q0 -244 -24 -232Z" fill="'+p.deep+'" '+line+'/>'
-      +'<circle cx="0" cy="-252" r="6" fill="url(#'+uid+'gold)" stroke="#8a6d3a" stroke-width="1.6"/>';
+    s+='<path d="M-31 -243 Q0 -263 31 -243 L25 -230 Q0 -243 -25 -230Z" fill="'+p.deep+'" '+line+'/>'
+      +'<path d="M-31 -243 Q0 -263 31 -243" fill="none" stroke="url(#'+uid+'gold)" stroke-width="3"/>'
+      +'<circle cx="0" cy="-253" r="6.4" fill="url(#'+uid+'gold)" stroke="#8a6d3a" stroke-width="1.6"/>'
+      +tasselSVG(30,-238,22,"#c23a2c");
   }else if(F){
-    s+=bowSVG(44,-246,kid?0.85:1.05,tier===0?"#c26a5a":p.accent,"#fff0f4");
+    /* kanzashi: comb, twin pins, dangling bead chains, sakura */
+    s+='<path d="M-46 -232 Q-34 -252 -14 -254 L-16 -240 Q-32 -240 -40 -226Z" fill="url(#'+uid+'gold)" stroke="#8a6d3a" stroke-width="1.8"/>'
+      +'<path d="M-42 -234 l4 10 M-34 -240 l3 11 M-26 -243 l2 11" stroke="#8a6d3a" stroke-width="1.8" stroke-linecap="round"/>'
+      +sakuraMotif(-34,-246,0.85,"#f2a8b8",.98,12);
+    s+='<path d="M34 -252 L58 -266" stroke="url(#'+uid+'gold)" stroke-width="3.4" stroke-linecap="round"/>'
+      +'<circle cx="59" cy="-266" r="4.6" fill="'+p.accent+'" stroke="#fff" stroke-width="1.5"/>'
+      +'<path d="M40 -244 L62 -252" stroke="url(#'+uid+'gold)" stroke-width="3" stroke-linecap="round"/>'
+      +'<circle cx="63" cy="-252" r="3.8" fill="#f2c94c" stroke="#fff" stroke-width="1.3"/>';
+    [0,1,2].forEach(function(i){
+      var x=52+i*5;
+      s+='<path d="M'+x+' -258 q2 '+(12+i*5)+' -1 '+(22+i*6)+'" fill="none" stroke="url(#'+uid+'gold)" stroke-width="1.9"/>'
+        +'<circle cx="'+(x-1)+'" cy="'+(-234+i*6)+'" r="3.2" fill="'+(i%2?"#f2a8b8":p.accent)+'"/>';
+    });
+    s+=bowSVG(40,-240,kid?0.8:0.95,tier===0?"#c26a5a":p.accent,"#fff0f4");
     if(tier>=3){
-      s+='<g><circle cx="-42" cy="-238" r="7" fill="#f7c8d4" stroke="#c25a72" stroke-width="1.8"/>'
-        +'<circle cx="-42" cy="-238" r="2.6" fill="#f2c94c"/>'
-        +'<path d="M-42 -231 q-3 16 3 28" fill="none" stroke="url(#'+uid+'gold)" stroke-width="2.4"/>'
-        +bellSVG(-38,-198,5)+'</g>';
+      s+='<g>'+sakuraMotif(-46,-224,0.8,"#f7c8d4",.98,-10)
+        +'<path d="M-46 -216 q-3 15 3 27" fill="none" stroke="url(#'+uid+'gold)" stroke-width="2.3"/>'
+        +bellSVG(-42,-184,5.2)+'</g>';
     }
     if(tier>=4){
-      s+='<path d="M-24 -250 Q0 -264 24 -250" fill="none" stroke="url(#'+uid+'gold)" stroke-width="4.4" stroke-linecap="round"/>'
-        +'<circle cx="0" cy="-259" r="5" fill="'+p.accent+'" stroke="#fff" stroke-width="1.6"/>';
+      s+='<path d="M-25 -248 Q0 -263 25 -248" fill="none" stroke="url(#'+uid+'gold)" stroke-width="4.6" stroke-linecap="round"/>'
+        +'<circle cx="0" cy="-258" r="5.4" fill="'+p.accent+'" stroke="#fff" stroke-width="1.6"/>'
+        +sakuraMotif(-18,-254,0.55,"#ffffff",.95,8)+sakuraMotif(18,-254,0.55,"#ffffff",.95,-8);
     }
   }else{
-    /* male topknot + gold ring / crown */
-    s+='<circle cx="0" cy="-252" r="11" fill="'+fur.patch+'" '+line+'/>'
-      +'<path d="M-8 -256 q8 -7 16 0" fill="none" stroke="'+fur.stripe+'" stroke-width="3" stroke-linecap="round"/>';
-    if(tier>=1) s+='<path d="M-11 -244 Q0 -238 11 -244" fill="none" stroke="url(#'+uid+'gold)" stroke-width="4" stroke-linecap="round"/>';
+    /* male topknot with kanzashi pin; crown at high tiers */
+    s+='<circle cx="0" cy="-252" r="11.5" fill="'+fur.patch+'" '+line+'/>'
+      +'<path d="M-9 -257 q9 -7 18 0 M-10 -250 q10 5 20 0" fill="none" stroke="'+fur.stripe+'" stroke-width="2.8" stroke-linecap="round"/>'
+      +'<path d="M-20 -258 L20 -246" stroke="url(#'+uid+'gold)" stroke-width="3.2" stroke-linecap="round"/>'
+      +'<circle cx="-21" cy="-258" r="4" fill="'+p.accent+'" stroke="#fff" stroke-width="1.3"/>'
+      +tasselSVG(21,-245,18,"#c23a2c");
+    if(tier>=1) s+='<path d="M-12 -243 Q0 -237 12 -243" fill="none" stroke="url(#'+uid+'gold)" stroke-width="4.2" stroke-linecap="round"/>';
     if(tier>=4){
-      s+='<path d="M-20 -246 L-14 -264 L-5 -250 L0 -268 L5 -250 L14 -264 L20 -246 Q0 -238 -20 -246Z"'
-        +' fill="url(#'+uid+'gold)" stroke="#8a6d3a" stroke-width="1.8" stroke-linejoin="round"/>'
-        +'<circle cx="0" cy="-252" r="3.4" fill="'+p.accent+'"/>';
+      s+='<path d="M-21 -245 L-15 -265 L-5 -250 L0 -269 L5 -250 L15 -265 L21 -245 Q0 -237 -21 -245Z"'
+        +' fill="url(#'+uid+'gold)" stroke="#8a6d3a" stroke-width="1.9" stroke-linejoin="round"/>'
+        +'<circle cx="0" cy="-251" r="3.6" fill="'+p.accent+'"/>'
+        +'<circle cx="-13" cy="-252" r="2.4" fill="#fff"/><circle cx="13" cy="-252" r="2.4" fill="#fff"/>';
     }
     if(path==="ti"){
-      s+='<path d="M-52 -222 Q0 -240 52 -222 L50 -210 Q0 -226 -50 -210Z" fill="#c23a2c" '+line+'/>'
-        +'<path d="M50 -216 q16 4 20 20 M50 -210 q14 10 14 24" fill="none" stroke="#c23a2c" stroke-width="5" stroke-linecap="round"/>'
-        +'<circle cx="0" cy="-226" r="6" fill="#fffaf0" stroke="#8a2a1e" stroke-width="2"/>'
-        +'<text x="0" y="-222" text-anchor="middle" font-size="8.5" font-weight="700" fill="#a83a2c">體</text>';
+      s+='<path d="M-53 -221 Q0 -240 53 -221 L51 -208 Q0 -225 -51 -208Z" fill="#c23a2c" '+line+'/>'
+        +'<path d="M51 -215 q17 4 21 21 M51 -209 q15 10 15 25" fill="none" stroke="#c23a2c" stroke-width="5.4" stroke-linecap="round"/>'
+        +'<circle cx="0" cy="-225" r="6.6" fill="#fffaf0" stroke="#8a2a1e" stroke-width="2"/>'
+        +'<text x="0" y="-220.6" text-anchor="middle" font-size="9" font-weight="700" fill="#a83a2c">體</text>';
+    }
+    if(path==="jian"&&tier>=4){
+      /* kabuto-inspired crescent maedate */
+      s+='<path d="M-16 -262 Q0 -282 16 -262 Q6 -268 0 -258 Q-6 -268 -16 -262Z" fill="url(#'+uid+'gold)" stroke="#8a6d3a" stroke-width="1.7"/>';
     }
   }
+  /* scarves for partner (male) / friend */
   if(role==="partner"&&!F){
-    s+='<path d="M-34 -140 Q0 -126 34 -140 L30 -126 Q0 -114 -30 -126Z" fill="#7ab8d8" '+line+'/>'+bellSVG(0,-120,7);
+    s+='<path d="M-35 -141 Q0 -128 35 -141 L31 -125 Q0 -113 -31 -125Z" fill="#7a1f1a" '+line+'/>'
+      +'<path d="M-35 -141 Q0 -128 35 -141" fill="none" stroke="#c23a2c" stroke-width="3"/>'
+      +bellSVG(0,-118,7.4);
   }
   if(role==="friend"){
-    s+='<path d="M-36 -142 Q0 -128 36 -142 L32 -124 Q0 -112 -32 -124Z" fill="#5d84a8" '+line+'/>'
-      +'<path d="M28 -126 q10 18 4 34 l-12 -4 q4 -16 0 -28Z" fill="#4a6f92" '+line+'/>';
+    s+='<path d="M-37 -143 Q0 -129 37 -143 L33 -124 Q0 -112 -33 -124Z" fill="#33424f" '+line+'/>'
+      +'<path d="M-37 -143 Q0 -129 37 -143" fill="none" stroke="#c23a2c" stroke-width="3.2"/>'
+      +'<path d="M29 -126 q11 19 4 36 l-13 -4 q4 -17 0 -30Z" fill="#26303a" '+line+'/>'
+      +'<path d="M22 -96 l11 3 M23 -104 l11 3" stroke="#c23a2c" stroke-width="2.4"/>';
   }
-  /* collar + bell (all cats) */
+  /* bell collar with magatama (all other cats) */
   if(!teacher&&role!=="friend"&&!(role==="partner"&&!F)){
-    s+='<path d="M-30 -140 Q0 -130 30 -140 L28 -130 Q0 -121 -28 -130Z" fill="'+(tier===0?"#a83a2c":p.accent)+'" '+line+'/>'
-      +bellSVG(0,-122,tier===0?7:8.5);
+    s+='<path d="M-31 -141 Q0 -131 31 -141 L29 -130 Q0 -121 -29 -130Z" fill="'+(tier===0?"#a83a2c":p.accent)+'" '+line+'/>'
+      +'<path d="M-31 -141 Q0 -131 31 -141" fill="none" stroke="url(#'+uid+'gold)" stroke-width="2.2"/>'
+      +bellSVG(0,-121,tier===0?7.2:8.8);
   }
   return s;
 }
@@ -1310,10 +1595,13 @@ function lotusSVG(cx,cy,color,glow){
   return s;
 }
 function orbitItemSVG(path,color,glow){
-  if(path==="jian") return '<g><path d="M0 -30 L4 12 L0 19 L-4 12Z" fill="#e6f0f2" stroke="#46524b" stroke-width="1.6"/>'
-    +'<rect x="-10" y="19" width="20" height="4.6" rx="2" fill="#c9a86a"/><rect x="-2.4" y="23" width="4.8" height="13" rx="2" fill="#33424f"/></g>';
-  if(path==="dan") return '<g><circle cx="0" cy="4" r="11" fill="#f3dfae" stroke="#c9a86a" stroke-width="2"/>'
-    +'<circle cx="0" cy="-9" r="7" fill="#f7e8c2" stroke="#c9a86a" stroke-width="2"/><circle cx="0" cy="2" r="3" fill="'+glow+'"/></g>';
+  if(path==="jian") return '<g><path d="M0 -32 L4.4 12 L0 20 L-4.4 12Z" fill="#e6f0f2" stroke="#46524b" stroke-width="1.6"/>'
+    +'<path d="M0 -32 L0 16" stroke="#9ab4c2" stroke-width="1.6"/>'
+    +'<rect x="-10" y="20" width="20" height="4.6" rx="2" fill="#c9a86a"/><rect x="-2.6" y="24" width="5.2" height="14" rx="2" fill="#26303a"/>'
+    +'<path d="M-2 27 l4 4 M-2 32 l4 4" stroke="#e8dcc2" stroke-width="1.4"/></g>';
+  if(path==="dan") return '<g><circle cx="0" cy="5" r="11.5" fill="#f3dfae" stroke="#c9a86a" stroke-width="2"/>'
+    +'<circle cx="0" cy="-9" r="7.4" fill="#f7e8c2" stroke="#c9a86a" stroke-width="2"/><circle cx="0" cy="3" r="3.2" fill="'+glow+'"/>'
+    +'<path d="M-7 10 q7 4 14 0" fill="none" stroke="#c9a86a" stroke-width="1.6"/></g>';
   if(path==="ti") return '<g><circle cx="0" cy="0" r="16" fill="'+glow+'" opacity=".4"/>'
     +'<ellipse cx="0" cy="6" rx="9" ry="7.4" fill="#f2a8b8" stroke="#c25a72" stroke-width="1.8"/>'
     +'<circle cx="-11" cy="-4" r="4.6" fill="#f2a8b8" stroke="#c25a72" stroke-width="1.6"/>'
@@ -1321,30 +1609,36 @@ function orbitItemSVG(path,color,glow){
     +'<circle cx="4" cy="-9" r="4.8" fill="#f2a8b8" stroke="#c25a72" stroke-width="1.6"/>'
     +'<circle cx="11" cy="-4" r="4.6" fill="#f2a8b8" stroke="#c25a72" stroke-width="1.6"/></g>';
   if(path==="fu") return '<g transform="rotate(8)"><rect x="-9" y="-24" width="18" height="48" rx="2" fill="#e8c96a" stroke="#b08d4f" stroke-width="1.6"/>'
-    +'<text x="0" y="-6" text-anchor="middle" font-size="13" fill="#a83a2c" font-family="var(--calli)">符</text>'
-    +'<path d="M-5 2 Q0 8 5 2 M-5 13 Q0 19 5 13" fill="none" stroke="#a83a2c" stroke-width="1.6"/></g>';
+    +'<rect x="-9" y="-24" width="18" height="8" fill="#c23a2c"/>'
+    +'<text x="0" y="0" text-anchor="middle" font-size="13" fill="#a83a2c" font-family="var(--calli)">符</text>'
+    +'<path d="M-5 7 Q0 13 5 7 M-5 16 Q0 22 5 16" fill="none" stroke="#a83a2c" stroke-width="1.6"/></g>';
   return '<g><circle cx="0" cy="0" r="12" fill="'+glow+'" opacity=".45"/><circle cx="0" cy="0" r="5.4" fill="#fff3cf"/></g>';
 }
 function petSVG(color,glow){
-  /* tiny spirit kitten */
-  return '<g class="petBob"><ellipse cx="0" cy="6" rx="30" ry="6" fill="#2f3631" opacity=".2"/>'
-    +'<g class="ribbonSway"><path d="M-16 -26 Q-44 -44 -48 -22 Q-34 -28 -20 -16Z" fill="#fff" opacity=".85" stroke="'+color+'" stroke-width="1.8"/></g>'
-    +'<g class="catTail"><path d="M-20 -8 Q-44 -12 -46 -32" fill="none" stroke="#fff6ee" stroke-width="11" stroke-linecap="round"/>'
-    +'<circle cx="-46" cy="-32" r="6" fill="'+glow+'"/></g>'
-    +'<ellipse cx="0" cy="-14" rx="24" ry="17" fill="#fffaf2" stroke="'+color+'" stroke-width="2"/>'
-    +'<path d="M-12 -2 v7 M12 -2 v7" stroke="'+color+'" stroke-width="4.4" stroke-linecap="round"/>'
-    +'<path d="M6 -38 L8 -54 L18 -42 M24 -42 L34 -54 L34 -36" fill="#fffaf2" stroke="'+color+'" stroke-width="2" stroke-linejoin="round"/>'
-    +'<path d="M10 -42 L11 -50 L15 -43 M28 -43 L32 -50 L32 -41" fill="#f7b8c4"/>'
-    +'<circle cx="20" cy="-30" r="16" fill="#fffaf2" stroke="'+color+'" stroke-width="2"/>'
-    +'<circle cx="15" cy="-31" r="3" fill="#26303a"/><circle cx="26" cy="-31" r="3" fill="#26303a"/>'
-    +'<circle cx="14" cy="-32.4" r="1.2" fill="#fff"/><circle cx="25" cy="-32.4" r="1.2" fill="#fff"/>'
-    +'<path d="M19 -25 q1.6 2 3.4 0" fill="none" stroke="#c25a72" stroke-width="1.8" stroke-linecap="round"/>'
-    +'<ellipse cx="8" cy="-25" rx="4.4" ry="2.8" fill="#f7a8b8" opacity=".7"/>'
-    +'<ellipse cx="33" cy="-25" rx="4.4" ry="2.8" fill="#f7a8b8" opacity=".7"/>'
-    +bellSVG(14,-13,5.4)+'</g>';
+  /* tiny spirit kitten: white fur, sakura crest, bell, long whiskers */
+  return '<g class="petBob"><ellipse cx="0" cy="7" rx="31" ry="6" fill="#2f3631" opacity=".2"/>'
+    +'<g class="ribbonSway"><path d="M-16 -28 Q-46 -48 -50 -22 Q-35 -30 -20 -17Z" fill="#fff" opacity=".9" stroke="'+color+'" stroke-width="1.8"/></g>'
+    +'<g class="catTail"><path d="M-20 -8 Q-46 -12 -48 -34" fill="none" stroke="#38281f" stroke-width="13" stroke-linecap="round"/>'
+    +'<path d="M-20 -8 Q-46 -12 -48 -34" fill="none" stroke="#fff6ee" stroke-width="10" stroke-linecap="round"/>'
+    +'<path d="M-38 -16 q-6 -2 -9 -7" fill="none" stroke="#f0b878" stroke-width="5" stroke-linecap="round"/>'
+    +'<circle cx="-48" cy="-34" r="6.4" fill="'+glow+'" stroke="#38281f" stroke-width="1.6"/></g>'
+    +'<ellipse cx="0" cy="-14" rx="25" ry="17.5" fill="#fffaf2" stroke="'+color+'" stroke-width="2.1"/>'
+    +'<path d="M-18 -24 q10 -7 22 -5" fill="none" stroke="#f0b878" stroke-width="5" stroke-linecap="round" opacity=".8"/>'
+    +'<path d="M-12 -1 v8 M12 -1 v8" stroke="'+color+'" stroke-width="4.6" stroke-linecap="round"/>'
+    +'<path d="M5 -39 L7 -56 L18 -43 M24 -43 L35 -56 L35 -37" fill="#fffaf2" stroke="'+color+'" stroke-width="2" stroke-linejoin="round"/>'
+    +'<path d="M9.4 -43 L10.4 -51 L15 -44 M28 -44 L32 -51 L32 -42" fill="#f7b8c4"/>'
+    +'<circle cx="20" cy="-30" r="16.5" fill="#fffaf2" stroke="'+color+'" stroke-width="2.1"/>'
+    +'<path d="M8 -42 q10 -6 20 -2" fill="none" stroke="#f0b878" stroke-width="4.6" stroke-linecap="round"/>'
+    +'<ellipse cx="14.6" cy="-30" rx="3.4" ry="4.4" fill="#26303a"/><ellipse cx="26.4" cy="-30" rx="3.4" ry="4.4" fill="#26303a"/>'
+    +'<circle cx="13.4" cy="-32" r="1.4" fill="#fff"/><circle cx="25.2" cy="-32" r="1.4" fill="#fff"/>'
+    +'<path d="M19.4 -24.4 q1.4 1.8 3 0" fill="none" stroke="#c25a72" stroke-width="1.8" stroke-linecap="round"/>'
+    +'<path d="M30 -26 q10 -2 16 1 M30 -22 q9 1 14 5" fill="none" stroke="#b8a48c" stroke-width="1.5" stroke-linecap="round"/>'
+    +'<ellipse cx="7" cy="-24" rx="4.6" ry="2.9" fill="#f7a8b8" opacity=".65"/>'
+    +sakuraMotif(20,-43,0.5,"#f2a8b8",.95,10)
+    +bellSVG(13,-12,5.6)+'</g>';
 }
 function effectsSVG(tier,path){
-  var ps=path?PATH_STYLE[path]:{accent:"#e08aa0",glow:"#f2c8d4",deep:"#54655e"};
+  var ps=path?PATH_STYLE[path]:{accent:"#c23a2c",glow:"#f2d9a0",deep:"#54655e"};
   var s="";
   if(tier===0){
     [[-78,-50],[-56,-120],[64,-86],[84,-160],[-90,-180],[48,-210]].forEach(function(pt,i){
@@ -1374,22 +1668,19 @@ function effectsSVG(tier,path){
 }
 function companionFigure(key){
   var tier=realmTier(), path=S.branch;
-  if(key==="teacher") return figureSVG({gender:"male",tier:Math.max(2,tier),path:path,role:"teacher",
-    fur:{base:"#eef0ea",patch:"#b9c2bc",stripe:"#8a968e",muzzle:"#ffffff"},
-    palette:{light:"#f4f6ee",main:path?PATH_STYLE[path].main:"#aebbb2",deep:path?PATH_STYLE[path].deep:"#54655e"}});
+  if(key==="teacher") return figureSVG({gender:"male",tier:Math.max(2,tier),path:path,role:"teacher",mark:"silver",
+    palette:{main:path?PATH_STYLE[path].deep:"#54655e",accent:"#c23a2c"}});
   if(key==="partner"){
     var pg=S.gender==="female"?"male":"female";
-    return figureSVG({gender:pg,tier:Math.max(2,tier),path:path,role:"partner",calico:pg==="female",
-      fur:pg==="female"?{base:"#fff8f0",patch:"#f2c4a0",stripe:"#d99a6a",muzzle:"#fffdf8"}
-                       :{base:"#f2f6fa",patch:"#a8c4de",stripe:"#7a9aba",muzzle:"#ffffff"},
-      palette:pg==="female"?{accent:"#e06a8a"}:{main:"#a8cce8",accent:"#5d84a8"}});
+    return figureSVG({gender:pg,tier:Math.max(2,tier),path:path,role:"partner",
+      mark:pg==="female"?"calico":"black",eye:pg==="female"?"#8a5a22":"#e0aa3e",
+      palette:pg==="female"?{main:"#8a3a4a",deep:"#4a2432",accent:"#e0a83c"}
+                           :{main:"#26303a",deep:"#141a20",accent:"#c23a2c",light:"#e8dcc2"}});
   }
-  if(key==="kid") return figureSVG({gender:"female",tier:1,path:null,role:"kid",
-    fur:{base:"#fdf0dc",patch:"#f0b878",stripe:"#d98a4a",muzzle:"#fffaf0"},
-    palette:{light:"#f2f7e6",main:"#a9c89a",deep:"#4c6b4f",accent:"#e06a8a"}});
-  return figureSVG({gender:"male",tier:Math.max(2,tier),path:path,role:"friend",
-    fur:{base:"#eef3f8",patch:"#93aec4",stripe:"#6a8aa8",muzzle:"#ffffff"},
-    palette:{light:"#eef3f8",main:"#93aec4",deep:"#3d5468",accent:"#c9a86a"}});
+  if(key==="kid") return figureSVG({gender:"female",tier:1,path:null,role:"kid",mark:"cream",
+    palette:{main:"#5f8a5a",deep:"#33502f",accent:"#e06a8a",light:"#f2efdc"}});
+  return figureSVG({gender:"male",tier:Math.max(2,tier),path:path,role:"friend",mark:"slate",
+    palette:{main:"#33424f",deep:"#1c2833",accent:"#c23a2c",light:"#e8dcc2"}});
 }
 /*ART_END*/
 
@@ -1434,7 +1725,7 @@ function companionName(key){
 }
 
 function freshState(){
-  return {v:6,gender:null,qi:0,stone:60,herb:0,pill:1,stage:0,
+  return {v:7,gender:null,qi:0,stone:60,herb:0,pill:1,stage:0,
     pillStock:{break:0,humai:0,heal:0},hardTrain:0,injuryUntil:0,injuryLevel:0,
     helpBuff:0,helpSource:"",helpReady:{},frenzyUntil:0,
     raidTokens:1,raidTokenAt:Date.now(),raidWins:0,raidRuns:0,artifacts:[],breakFails:0,
@@ -1477,12 +1768,13 @@ function sanitize(d){
   if(!f.questProg||typeof f.questProg!=="object") f.questProg={};
   if(!f.seenComp||typeof f.seenComp!=="object") f.seenComp={};
   if(f.seenTeacher) f.seenComp.teacher=true;
-  /* v5->v6 migration: companions already beside you are not re-announced */
+  /* v5->v6 migration: companions already beside you are not re-announced;
+     v6->v7 is an art-only upgrade, all progress carries over untouched */
   if((+d.v||0)<6){ Object.keys(COMPANIONS).forEach(function(k){ if(f.stage>=COMPANIONS[k].stage) f.seenComp[k]=true; }); }
   if(f.branch&&!BRANCHES[f.branch]) f.branch=null;
   if(f.gender!=="male"&&f.gender!=="female") f.gender=null; /* v4 saves: prompt once, progress kept */
   f.prestige=Math.max(0,Math.floor(+f.prestige||0));
-  f.v=6;
+  f.v=7;
   return f;
 }
 function save(forceBackup){
@@ -1769,6 +2061,7 @@ function applyCharacterVisuals(){
     var rect=$("mainPlateRect"); rect.setAttribute("x",800-w/2); rect.setAttribute("width",w);
     /* portrait icon follows gender + outfit + path */
     $("portSvg").innerHTML='<circle cx="50" cy="50" r="50" fill="'+(ps?ps.light:"#f4f0e3")+'"/>'
+      +'<circle cx="50" cy="40" r="33" fill="#c23a2c" opacity=".88"/>'
       +'<g transform="translate(50 182) scale(.72)">'
       +figureSVG({gender:S.gender||"male",tier:tier,path:S.branch,
         teacher:S.branch&&hasCompanion("teacher")?S.branch:null,role:"main"})+"</g>";
@@ -1794,16 +2087,18 @@ function applyCharacterVisuals(){
 }
 function maybeShowCreation(){
   if(S.gender) return;
-  $("createMale").innerHTML=figureSVG({gender:"male",tier:3,path:"jian",teacher:"jian",role:"main"});
-  $("createFemale").innerHTML=figureSVG({gender:"female",tier:3,path:"fu",teacher:"fu",role:"main"});
+  $("createMale").innerHTML=figureBackdropSVG("#2e5a7a")
+    +figureSVG({gender:"male",tier:3,path:"jian",teacher:"jian",role:"main"});
+  $("createFemale").innerHTML=figureBackdropSVG("#5d4a8a")
+    +figureSVG({gender:"female",tier:3,path:"fu",teacher:"fu",role:"main"});
   $("createModal").classList.add("show");
 }
 function chooseGender(g,quiet){
   if(g!=="male"&&g!=="female") return;
   S.gender=g; save(); applyCharacterVisuals();
   $("createModal").classList.remove("show");
-  if(!quiet) toast(g==="female"?"<b>女貓</b> 踏入仙途，喵 · 細件漢服隨境界與路線改變"
-                        :"<b>男貓</b> 踏入仙途，喵 · 細件漢服隨境界與路線改變",4600);
+  if(!quiet) toast(g==="female"?"<b>女貓</b> 踏入仙途，喵 · 櫻紋和服隨境界與路線改變"
+                        :"<b>男貓</b> 踏入仙途，喵 · 和風衣裝隨境界與路線改變",4600);
   render._panelSig=null; render();
 }
 document.querySelectorAll("[data-create-gender]").forEach(function(b){
@@ -2134,10 +2429,11 @@ function renderPanel(name,keepScroll){
       +[0,1,2,3,4,5,6].map(function(t){
           return '<div class="outfitCard'+(t>ctier?" locked":"")+(t===ctier?" current":"")+'">'
             +'<svg viewBox="-95 -268 190 278" aria-hidden="true">'
+            +figureBackdropSVG(S.branch?PATH_STYLE[S.branch].main:"#6d7f6a")
             +figureSVG({gender:S.gender||"male",tier:t,path:S.branch,teacher:S.branch,role:"main"})+'</svg>'
             +'<b>'+outfitName(t,S.branch,S.gender)+'</b><span>'+REALMS[t]+' · '+EFFECT_NAMES[t]+(t>ctier?"（未解鎖）":t===ctier?"（現著）":"")+'</span></div>';
         }).join("")+'</div>'
-      +'<p class="hint">全部角色都係日本 anime 風修仙貓：大眼、貓耳、尾巴、肉球、腮紅同鈴鐺，細件漢服跟境界與路線度身訂造。</p>'
+      +'<p class="hint">全部角色都係和風修仙貓：虎斑／三花／黑貓毛紋、長鬍鬚、金鈴鐺，層疊領口、櫻紋波紋布料同寬腰帶跟境界與路線度身訂造；劍修配武士肩甲同腰間刀。</p>'
       +'<div class="panelSec">收藏<span class="sealSm">'+S.collection.length+'</span></div>'
       +'<p class="hint" style="margin:0 0 12px">奇遇之中偶得靈獸法寶，收錄於此（已得 '+S.collection.length+" / "+Object.keys(COLLECTION).length+'），飛升轉世亦保留。靈貓入圖鑑後會喺雲海邊徘徊。</p>'
       +'<div class="collGrid">'
@@ -2159,7 +2455,7 @@ function renderPanel(name,keepScroll){
   }
   else if(name==="shezhi"){
     var audioLabel=audioState==="on"?"開啟中":audioState==="pending"?"待互動開啟":"已關閉";
-    html='<div class="panelHead"><h2>設定</h2><span class="sealSm">v6</span>'
+    html='<div class="panelHead"><h2>設定</h2><span class="sealSm">v7</span>'
       +'<button class="closeBtn" data-close>收起</button></div>'
       +'<div class="setRow"><span class="lbl">貓貓造型</span>'
       +'<span class="desc">現為 <b>'+(S.gender==="female"?"女貓":"男貓")+'</b>，著「'+outfitName(realmTier(),S.branch,S.gender)+'」'
@@ -2184,16 +2480,16 @@ function renderPanel(name,keepScroll){
       +'<textarea id="saveCode" aria-label="存檔碼" placeholder="匯出後存檔碼會顯示喺度；匯入時將存檔碼貼入再按「匯入」"></textarea></div>'
       +'<div class="setRow"><span class="lbl">桌面版</span>'
       +'<span class="desc">桌面 EXE 版係螢幕底邊透明橫帶：置頂、滑鼠穿透、系統匣控制。下載同安裝步驟見專案 README；網頁版玩法完全相同。</span></div>'
-      +'<div class="panelSec">玩法說明<span class="sealSm">v6</span></div>'
-      +'<p class="hint" style="margin:0">開局揀男貓／女貓，修仙貓正面企喺崖頂，細件漢服隨境界同路線改變'
-      +'（粗布貓袍→宗門道袍→錦繡法衣→雲霞仙裳→帝金天衣→玄天法袍→飛升仙衣）；'
+      +'<div class="panelSec">玩法說明<span class="sealSm">v7</span></div>'
+      +'<p class="hint" style="margin:0">開局揀男貓／女貓，修仙貓正面企喺崖頂，層疊和風衣裝隨境界同路線改變'
+      +'（粗布貓袍→宗門道袍→櫻紋法衣→雲霞仙裳→帝金天衣→玄天法袍→飛升仙衣）；'
       +'金丹背後旋轉法陣、元嬰腳下蓮台加浮空法器、化神靈寵陪伴、大乘光輪雲海。圖鑑有全套衣著預覽；'
       +"山門有緣分任務：邊個會嚟你身邊、幾時嚟，全部保密，緣分到先揭曉，唔好問，問就係喵。<br>"
       +"突破冇 100%：成功率隨修為進度上升，未積滿都可搏；食境界丹／聚氣丹、額外苦修都加成功率（上限 95%）。"
       +"失敗損失部分修為兼經脈受損，但唔跌境界、唔清存檔。<br>"
       +"奇遇約八成吉、兩成凶（符修凶率 12%），唔想冒險可婉拒。緣分到後可入秘境歷練，通關得永久法寶。"
       +"劍／丹／體／符四條路線嘅加成、貓袍配飾同秘境獎勵全部唔同，詳見「圖鑑」路線表。</p>"
-      +'<p class="hint">修仙掛機 v6 · 貓 — 日夜跟真實時鐘，四季天氣流轉。慢慢修，唔催促，喵。</p>';
+      +'<p class="hint">修仙掛機 v7 · 和風貓 — 日夜跟真實時鐘，四季天氣流轉。慢慢修，唔催促，喵。</p>';
   }
   panel.innerHTML=html;
   if(keepScroll) panel.scrollTop=scroll;
@@ -2810,14 +3106,24 @@ function raidFinish(won,retreated){
 function renderRaid(shakeFoe){
   if(!raid) return;
   var tier=RAID_TIERS[raid.tier];
-  var foeSvg='<svg viewBox="0 0 120 90" width="104" height="78" aria-hidden="true">'
-    +'<ellipse cx="60" cy="80" rx="34" ry="6" fill="#2f3631" opacity=".2"/>'
-    +'<path d="M28 72 Q24 38 48 30 Q60 18 76 28 Q98 36 94 72 Q78 80 60 80 Q42 80 28 72Z" fill="#46524b"/>'
-    +'<path d="M40 32 L32 12 L50 24 M82 32 L90 12 L72 24" fill="#333b36"/>'
-    +'<circle cx="48" cy="48" r="4.6" fill="#e8c96a"/><circle cx="74" cy="48" r="4.6" fill="#e8c96a"/>'
-    +'<circle cx="48" cy="48" r="2" fill="#2c302d"/><circle cx="74" cy="48" r="2" fill="#2c302d"/>'
-    +'<path d="M46 64 Q61 72 76 64 L71 72 L66 65 L61 73 L56 65 L51 72Z" fill="#fbf8ef"/>'
-    +'<path d="M28 56 Q10 50 8 34 Q22 42 30 48Z" fill="#54655e"/></svg>';
+  var foeSvg='<svg viewBox="0 0 120 90" width="112" height="84" aria-hidden="true">'
+    +'<circle cx="60" cy="42" r="36" fill="#c23a2c" opacity=".88"/>'
+    +'<circle cx="60" cy="42" r="36" fill="none" stroke="#8c2f23" stroke-width="2"/>'
+    +'<ellipse cx="60" cy="81" rx="36" ry="6" fill="#2f3631" opacity=".25"/>'
+    +'<path d="M26 74 Q20 40 44 29 Q60 17 78 28 Q100 37 96 74 Q80 82 60 82 Q40 82 26 74Z" fill="#2c313a" stroke="#14161c" stroke-width="2.4"/>'
+    +'<path d="M38 31 L29 9 L50 22 M84 31 L93 9 L72 22" fill="#1c1f26" stroke="#14161c" stroke-width="2.2" stroke-linejoin="round"/>'
+    +'<path d="M37 26 L33 15 L45 22 M85 26 L89 15 L77 22" fill="#7a2c34"/>'
+    +'<path d="M44 26 q4 7 3 13 M60 21 v14 M77 26 q-4 7 -3 13" fill="none" stroke="#4a5160" stroke-width="3.4" stroke-linecap="round"/>'
+    +'<path d="M34 44 q-9 2 -15 8 M88 44 q9 2 15 8" fill="none" stroke="#4a5160" stroke-width="3" stroke-linecap="round"/>'
+    +'<ellipse cx="47" cy="47" rx="6.4" ry="7.4" fill="#e0aa3e"/><ellipse cx="75" cy="47" rx="6.4" ry="7.4" fill="#e0aa3e"/>'
+    +'<ellipse cx="47" cy="47" rx="2.2" ry="5.6" fill="#14161c"/><ellipse cx="75" cy="47" rx="2.2" ry="5.6" fill="#14161c"/>'
+    +'<circle cx="44.6" cy="43.6" r="1.7" fill="#fff"/><circle cx="72.6" cy="43.6" r="1.7" fill="#fff"/>'
+    +'<path d="M38 39 Q47 34 56 39 M66 39 Q75 34 84 39" fill="none" stroke="#14161c" stroke-width="4" stroke-linecap="round"/>'
+    +'<path d="M57 57 Q61 54.4 65 57 Q64 61 61 61.4 Q58 61 57 57Z" fill="#7a2c34"/>'
+    +'<path d="M44 65 Q61 74 78 65 L72 75 L66.4 67 L61 76 L55.6 67 L50 75Z" fill="#fbf8ef" stroke="#c9bda6" stroke-width="1.2"/>'
+    +'<path d="M36 58 Q22 55 12 60 M37 63 Q24 64 15 69 M86 58 Q100 55 110 60 M85 63 Q98 64 107 69" fill="none" stroke="#e8e2d2" stroke-width="1.9" stroke-linecap="round"/>'
+    +'<path d="M40 78 q-3 -9 2 -16 M82 78 q3 -9 -2 -16" fill="none" stroke="#c23a2c" stroke-width="3.4" stroke-linecap="round"/>'
+    +'<circle cx="61" cy="80" r="3.4" fill="#f2c94c" stroke="#a87f2a" stroke-width="1.2"/></svg>';
   var html="<h2>"+tier.name+'<span class="sealSm">歷練</span></h2>'
     +"<p>第 "+Math.min(raid.step+1,raid.depth)+" / "+raid.depth+" 關"
     +(S.branch?" · "+BRANCHES[S.branch].name+"獎勵："+BRANCHES[S.branch].raidLoot:"")
@@ -3212,7 +3518,7 @@ window.__xiuxian={state:function(){return S;},qiRate:qiRate,clickGain:clickGain,
   grantOffline:grantOffline,reqFor:reqFor,breakChance:breakChance,
   attemptBreakthrough:attemptBreakthrough,startRaid:startRaid,
   companionHelp:companionHelp,eventHarmChance:eventHarmChance,
-  figureSVG:figureSVG,effectsSVG:effectsSVG,outfitName:outfitName,
+  figureSVG:figureSVG,figureBackdropSVG:figureBackdropSVG,companionFigure:companionFigure,effectsSVG:effectsSVG,outfitName:outfitName,
   applyCharacterVisuals:applyCharacterVisuals,chooseGender:chooseGender};
 })();
 </script>

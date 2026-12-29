@@ -1,109 +1,62 @@
-# 修仙掛機 (Xiuxian Idle)
+# 修仙掛機
 
-A pale-ink 水墨國風 cultivation idle game designed by Gary Hung, built with AI
-assistance (Muse). Inspired by screen-edge idle games like Rusty's
-Retirement: shrink the window to a strip at the bottom of your screen and
-cultivate while you work or play other games.
+一隻住喺螢幕底邊嘅水墨修仙 idle game：返工／打其他 game 嗰陣，修士喺雲海仙山自己打坐、種靈草、煉丹、渡劫升境界。偶爾望一眼、撳兩下做決定就夠——冇失敗、唔催促。
 
-## Concept / creation
+## v7（2026-12-29）和風貓大重畫
 
-- Art direction: pale ink, lots of whitespace, blue-grey peaks, red seals,
-  calligraphy UI （吐納 / 功法 / 丹藥 / 渡劫） — and, since v6, Japanese
-  anime-style cultivation **cats** in tiny fitted hanfu at the centre.
-- Day/night follows your real clock; four-season weather; 靈氣 spirals into
-  the body; flying sword after 築基， golden light after 金丹， 渡劫 lightning
-  with calligraphy realm seals; disciple kittens, a spirit kitten, optional
-  guqin-style ambient audio (off by default).
-- v3 (2026-12-29) went through 10 documented dev/artist/QA polish cycles —
-  see `CYCLES-10.md`.
+全員角色照和服貓肖像、武士貓插畫、黑貓櫻花參考重新設計（原創程序 SVG，冇抄襲／嵌入參考圖）：
 
-## How to play
+- **毛紋同臉**：男貓薑黃虎斑、女貓三花、師父銀虎斑、道侶三花／黑貓、徒弟奶油小貓、好友青灰貓；額頭虎斑紋、面頰斑紋、長鬍鬚連鬚點、杏眼虹膜＋眼線、耳內絨毛，唔再係圓碌碌 Q 版。
+- **層疊和服**：三層領口（白櫻紋內領＋撞色中領＋外領金邊）、櫻紋／青海波／菱紋／雲紋布料跟路線分、寬錦腰帶＋腰繩流蘇、女貓腰側大蝴蝶結、振袖袖口撞色、裙腳雙層繡邊。
+- **飾物**：女貓簪花流蘇＋雙髮簪垂珠、男貓髮髻簪＋流蘇、高境界金冠、劍修武士肩甲（袖甲）＋腰間刀（纏柄、刀鐔、黑鞘）、丹修藥葫蘆＋丹袋、符修符籙＋毛筆、體修護腕＋繩帶。
+- **創角／圖鑑**：紅日櫻花背景襯托，頭像同樣有紅日；衣著名「櫻紋法衣」。
+- **保密同伴不變**：邊個會嚟、幾時嚟仍然完全保密，緣分任務到先揭曉；突破 %、奇遇 80/20、秘境 raid、四路線加成全部保留。
+- **存檔遷移**：v6（及更早）存檔自動升級 v7，進度、境界、路線、同伴全部保留，唔使重新創角。
 
-Open `index.html` in a browser (or the GitHub Pages link once enabled).
-No install, no account; progress saves locally in your browser.
+## 一鍵出 EXE（唔使喺自己部機裝 Rust）
 
-- 吐納： click for 靈氣， build combos, trigger 頓悟 crits.
-- 突破 / 渡劫： raise your realm 練氣 → 大乘 (7 realms × 4 stages), ETA shown.
-- 洞府： upgrade facilities with synergy and milestone perks (buy ×1/×10/max).
-- 功法 / 本命之道： techniques, and at 築基 choose 劍 / 丹 / 體 / 符.
-- 丹藥： pill boosts （靈氣潮汐 ×2) and selling.
-- 奇遇： two-choice events with real trade-offs — safe to ignore, AFK-friendly.
-- 修行日課： 3 daily tasks; 成就印章 achievements; 圖鑑 collectibles.
-- 閉關歸來： offline gains summary on return, one free ×2 claim per day.
-- 飛升轉世： prestige at 大乘圓滿， keeping 圖鑑 / 本命之道 / achievements,
-  permanent ×1.35 per life.
-- Save export/import code in settings; autosave with backup slot.
+桌面版用 Tauri 包裝，GitHub 嘅 Windows 伺服器會幫你編譯，你只需要：
 
-## Honest limits
+1. 喺 GitHub 開一個新 repo（例如 `xiuxian-idle`）。
+2. 將呢個資料夾**入面所有檔案**上載去 repo（包括隱藏嘅 `.github` 資料夾，嗰度係自動編譯設定）。網頁上載嘅話，拖晒所有檔案入去；用 Git 嘅話 `git push` 就得。
+3. 去 repo 嘅 **Actions** 分頁。如果見到「Workflows aren't being run」之類提示，撳掣啟用。之後撳 **Build Windows EXE → Run workflow**（或者 push 一次去 main 會自動行）。
+4. 等約 5–10 分鐘，入去嗰次 run 嘅頁面底，**Artifacts** 有兩個下載：
+   - `xiuxian-idle-portable-exe`：解壓後雙擊 `xiuxian-idle.exe` 即玩，唔使安裝。
+   - `xiuxian-idle-installer`：安裝版，裝完有捷徑。
+5. 第一次開 Windows 可能彈 SmartScreen 警告（因為未買 code signing 證書）：撳「更多資訊 → 仍要執行」就得。
 
-- This repo is the web version (single HTML file). The desktop exe is NOT
-  compiled yet: a Tauri v2 project + GitHub Actions workflow exists locally
-  (transparent bottom strip, always-on-top, click-through, tray, autostart)
-  and still needs its first Actions run to produce an exe.
-- Code-drawn ink art is simpler than the reference painting.
-- Balance simulated (optimal play ~9.5h to 大乘； casual AFK a few days) but
-  not yet long-term playtested by Gary.
+之後想出新版本：改完 code push 上去，Actions 自動再編譯；想出正式 Release，就打一個版本 tag（例如 `v0.2.0`）push，installer 會自動掛上 GitHub Releases 俾人下載。
 
-## v4 (2026-12-29) — Gary's playtest redesign
+> 誠實講明：呢個桌面殼喺 Linux 環境寫成，未喺真 Windows 機編譯／試行過。第一次 Actions run 如果紅咗，將錯誤 log 俾 Muse，照 log 修。
 
-- Front-facing character with designed face + portrait icon; outfit changes
-  per realm; secret 緣分任務 companions join beside you as you progress
-  (who arrives, and when, is never previewed), each clickable for help.
-- Breakthrough is no longer 100%: attempt anytime, success % shown with full
-  breakdown (base + cultivation progress + pills + companion guard + extra
-  training, capped 95%). Different pills: 聚氣丹 / 境界丹 （築基丹・結金丹…) /
-  護脈丹 (softens failure) / 療傷丹 (cures injury). Failure loses part of
-  current-stage cultivation + temporary 經脈受損 debuff; never loses a realm.
-  Simulated: ~86% at full cultivation early → ~35% late realms before bonuses.
-- 奇遇 sudden quests: ~80% good / 20% harmful outcomes, risk hints shown,
-  can decline safely.
-- 秘境歷練 raid: entry tokens; auto-battle ink beasts stage by
-  stage, advance/retreat choices; permanent artifacts boost training speed
-  and breakthrough chance forever; loot scales with realm tier.
-- Path-dependent everything （劍/丹/體/符）: 體修 = click speed + click bonus
-  focus; 劍修 = crit/頓悟 + raid damage; 丹修 =
-  pill potency + breakthrough; 符修 = offline gains + event luck. Outfit
-  accent, raid loot and companion help all follow path.
-- v3 saves migrate automatically (same save key); offline, backup slot and
-  export/import preserved. QA: audit pass, no console errors, mobile 390px
-  no overflow; breakthrough/raid balance simulated, Gary playtest pending.
+## 桌面版點玩
 
-## v5 (2026-12-29) — character creation & outfit overhaul
+- 開咗之後自動貼喺螢幕**底部一條橫帶**（全闊 × 約 300px），透明、無邊框、永遠置頂，唔入工作列。
+- **系統匣圖示**（右下角，修仙圖示）撳開選單：顯示／隱藏、永遠置頂開關、滑鼠穿透、底部橫帶／普通視窗切換、開機自動啟動、退出。
+- **滑鼠穿透**：開咗之後點擊會穿過遊戲落到下面嘅工作視窗，完全唔擋嘢；熱鍵 `Ctrl+Alt+X` 開關。
+- **顯示／隱藏**熱鍵：`Ctrl+Alt+H`。閂視窗只係收埋去系統匣，掛機照行；真退出用系統匣選單。
+- 存檔自動存喺本機，閂咗再開有離線收益結算。
 
-Gary supplied reference images (purple veil gown, blue-white hanfu, teal
-saintess, dark queen, white/teal swordsman, rough starter outfit, ornate
-ice-blue figures) and asked for proper character creation. Original
-illustrated SVG art inspired by that level of layering — not photoreal CG,
-and no reference art copied.
+## 玩法（v7，含 v2 基礎系統）
 
-- Choose your character at start (existing saves prompted once, progress
-  kept); switch free anytime in settings.
-- Outfit = realm tier × path theme （劍 white/teal+sword,
-  丹 teal/green+pill gourd, 體 crimson/bronze+bracers, 符 purple/gold+talismans).
-- Effects unlock by realm: aura → rotating 法陣 magic circle （金丹） →
-  蓮台 lotus seat + floating path items （元嬰） → 靈寵 pet + double circle
-  （化神） → halo + cloud sea （大乘）.
-- 圖鑑 shows full outfit progression preview. All v4 systems preserved;
-  save migrates.
+- 打坐自動產靈氣，撳「吐納」爆發（8% 機會「頓悟」×5）。
+- 境界：練氣 → 築基 → 金丹 → 元嬰 → 化神 → 合體 → 大乘，每境初期／中期／後期／圓滿；圓滿之後**渡劫**（天雷特效）入下一大境界，書法大字慶賀。
+- 洞府：靈田種靈草、煉丹爐煉聚靈丹（服丹開靈氣潮汐 ×2）、聚靈陣加打坐收益；升級後弟子會喺場景行嚟行去搬嘢。
+- 功法：三門以靈石參悟；**築基後擇本命之道**——劍修（吐納 ×1.5，御劍繞身）、丹修（煉丹 ×1.5）、體修（離線效率 +15%）、符修（打坐 ×1.15），只揀一次。
+- **奇遇**：每隔幾分鐘彈出（仙人指路、靈狐夜訪、心魔低語…），二選一，唔理 75 秒自動消失，冇懲罰。奇遇可得靈獸法寶入**圖鑑**（8 件）；靈狐入圖鑑後會喺雲海邊徘徊。
+- 場景活嘅：日夜跟**真實時鐘**（晨光金、暮色橙、夜晚靛藍＋月亮星星＋閣樓燈籠）、四季天氣（春落花、夏山雨、秋落葉、冬飛雪）、雲海流動、瀑布、松樹搖曳、靈氣螺旋入體、金丹後胸口金光。
+- 環境音（設定開）：古琴散音＋山風流水，程式即時生成，預設關。
 
-## v6 (2026-12-29) — Japanese anime cats + secret companions
+## 專案結構
 
-Gary called the v5 characters ugly and ordered a complete art pivot: every
-character is now a Japanese anime-style cat. 喵.
+- `src/index.html` — 遊戲本體（單檔，網頁版同桌面版共用；改遊戲改呢個檔，再同步去網頁版）。
+- `src-tauri/` — Tauri 桌面殼（Rust）：橫帶定位、置頂、穿透、系統匣、熱鍵、自啟、單例。
+- `.github/workflows/build-windows.yml` — GitHub Actions 自動編譯 Windows EXE。
 
-- Main character: choose 男貓 / 女貓 (switch free in settings, saves keep
-  progress). Big sparkling eyes, ears, fluffy striped tail, paws with pink
-  pads, whiskers, blush, bells and bows, chibi proportions.
-- Every NPC is a cat too, each with its own fur, outfit and accessories
-  fitted to a round cat body: tiny hanfu robes, hats, glasses, scarves,
-  baskets, staffs. Disciple kittens and the wandering spirit kitten included.
-- Outfits still follow realm tier （粗布貓袍 → 飛升仙衣） × path
-  （劍 sword / 丹 gourd / 體 headband + wrist guards / 符 talisman), with
-  magic circle, lotus seat, floating items, spirit-kitten pet and halo
-  effects sized for the cat.
-- **Companions are secret.** The game never shows who will arrive, their
-  role, or the condition — no silhouettes, names or previews anywhere.
-  Instead there is a mystery 緣分任務 (？？？ · 緣分未到）; arrivals are a
-  surprise reveal.
-- All v4/v5 systems preserved: breakthrough %, 80/20 events, raid, path
-  buffs, offline gains, backup/export. Save migrates to v6 automatically.
+## 本機開發（可選）
+
+裝咗 Rust + Node 之後：`npm install`，然後 `npm run dev` 即時試、`npm run build` 出安裝包。唔裝都冇問題，用上面 GitHub 路線就得。
+
+## Steam 路線
+
+上 Steam 就係用同一個 EXE（Steam Direct 費 US$100）。之後可加 Steam 成就、雲存檔；買斷平價約 US$4.99–6.99 係之前 brief 嘅建議，未定。

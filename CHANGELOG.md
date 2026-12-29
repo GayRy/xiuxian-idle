@@ -1,31 +1,28 @@
-# Changelog
+# 修仙掛機 — Changelog
 
-## v6 — 2026-12-29
-Complete art pivot to Japanese anime cats: main character （男貓/女貓， switch
-free in settings), every NPC a cat with fitted tiny hanfu, hats and
-accessories per path/realm; disciple kittens and spirit kitten included.
-Big sparkling eyes, ears, tail, paws, whiskers, blush, bells/bows.
-Companions are now completely secret — no silhouettes, names, roles or
-conditions previewed anywhere; mystery 緣分任務 (？？？ · 緣分未到） with
-surprise reveals on arrival. Magic circle, lotus, floating items and pet
-resized for the cat. All v4/v5 systems preserved (breakthrough %, 80/20
-events, raid, path buffs, offline, backup); save migrates to v6.
+## v7（2026-12-29）和風貓大重畫
+- 角色美術推倒重來（原創程序 SVG，參考和服貓／武士貓／黑貓櫻花嘅比例同層次，冇抄襲／嵌入參考圖）：虎斑／三花／黑貓／銀虎斑／青灰貓毛紋、額紋面紋、長鬍鬚、杏眼眼線、耳絨。
+- 衣裝升級層疊和服：三層領口、櫻紋／青海波／菱紋／雲紋布料（跟劍／丹／體／符路線）、寬錦腰帶＋腰繩流蘇、女貓腰側蝴蝶結、振袖撞色袖口、雙層裙腳。
+- 飾物：簪花流蘇、雙髮簪垂珠、髮髻簪、金冠；劍修武士肩甲＋腰間刀、丹修藥葫蘆、符修符籙毛筆、體修護腕繩帶。弟子小貓、靈寵、秘境守關獸同步重畫。
+- 創角同圖鑑衣著預覽加紅日櫻花背景；「錦繡法衣」改名「櫻紋法衣」；版本標示 v7 · 和風貓。
+- 系統不變：保密同伴（緣分任務揭曉）、突破成功率 %、奇遇約 80 吉 20 凶、秘境 raid 永久法寶、四路線加成、離線收益全部保留。
+- 存檔：v6 及更早自動遷移 v7，進度全保留。
 
-## v5 — 2026-12-29
-Character creation (switch free in settings, v4 saves prompted once,
-progress kept). Outfits by realm tier × path theme （劍/丹/體/符 colors +
-props). Effects by realm: aura, rotating 法陣， 蓮台 + floating items, pet +
-double circle, halo/cloud sea. 圖鑑 outfit progression preview. Original
-illustrated SVG inspired by Gary's references, not photoreal CG. All v4
-systems preserved.
+## v3–v6（2026-12-29）系統與貓化（staging 補記）
+- 突破改成功率 %（未積滿可搏、丹藥／苦修／師父護法加成、上限 95%）、奇遇 80/20 吉凶、秘境 raid 同永久法寶、劍／丹／體／符路線加成同獎勵分流。
+- 角色先後改為正面修士（男女選擇、衣著隨境界×路線×師承、法陣蓮台靈寵特效），其後全員改日本風修仙貓，同伴改完全保密緣分任務。
 
-## v4 — 2026-12-29
-Front-facing character + per-realm outfits + secret companions;
-breakthrough success-% system with pills/guard/training and failure risk;
-奇遇 80/20 good/harm; 秘境 raid with permanent artifacts;
-劍/丹/體/符 path-dependent buffs, loot and appearance.
+## v2（2026-12-24）特效大升級 + 桌面 EXE 路線
+- 活場景：多層雲海視差、瀑布流光、松樹搖曳、梅花瓣、仙鶴；日夜跟真實時鐘（晨光／日朗／暮色／入夜／月明，夜有月亮星星同閣樓燈籠）；四季天氣（春落花、夏山雨、秋落葉、冬飛雪）自動流轉，頂部顯示季節時辰。
+- 修士：靈氣螺旋入體粒子、光圈呼吸；築基後御劍繞身，金丹後胸口金光；吐納 8%「頓悟」×5 爆發粒子。
+- 渡劫：大境界突破時烏雲壓頂、四道天雷閃電＋畫面閃光（開環境音有雷聲）、光柱、落花、書法大字＋紅印蓋章。
+- 洞府活化：丹爐煙火、聚靈陣紋流動；設施總等級 ≥6 弟子出場搬籃行走；靈狐入圖鑑（或金丹後）喺雲海邊徘徊。
+- 新玩法：奇遇事件（9 種，二選一，75 秒過期無懲罰）、築基擇本命之道（劍／丹／體／符）、圖鑑收藏（8 件靈獸法寶）。v1 存檔自動遷移。
+- 環境音：古琴散音＋山風流水（WebAudio 即時生成，預設關，設定開關）。
+- UI：進度條流光、面板水墨滑入、奇遇卡、季節時辰牌。
+- 桌面版：Tauri v2 專案（透明無邊框底部橫帶、置頂／滑鼠穿透開關、系統匣選單、Ctrl+Alt+X 穿透、Ctrl+Alt+H 顯示隱藏、開機自啟、單例）＋ GitHub Actions 自動編譯 Windows portable EXE 同 installer。未喺真 Windows 驗證，見 README。
 
-## v3 — 2026-12-29
-10 dev/artist/QA polish cycles (see CYCLES-10.md): goals, combo/頓悟，
-ETA, offline return scroll, event variety, facility synergy, narrow-screen
-fix, save safety, prestige/achievements/dailies.
+## v1（2026-12-24）原型
+- 淡墨留白場景：宣紙底、青灰峰、左鶴鳴閣、修士崖頂打坐、右靈田＋煉丹爐、雲流、仙鶴、梅花。
+- 打坐產靈氣、吐納、練氣→大乘七大境界、突破／渡劫、洞府三設施升級、功法三門、服丹靈氣潮汐 ×2、離線收益、本地存檔。
+- 視窗拉矮到螢幕底約 220–300px 係橫帶形態；手機窄屏自動裁切構圖。
