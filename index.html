@@ -351,6 +351,71 @@
   .robeSway{transform-box:fill-box; transform-origin:50% 0%; animation:robeSway 5.6s ease-in-out infinite}
   @keyframes robeSway{0%,100%{transform:rotate(-.5deg)}50%{transform:rotate(.5deg)}}
   .bannerSway{transform-box:fill-box; transform-origin:50% 0%; animation:robeSway 6.4s ease-in-out infinite}
+  /* v4: front-facing characters, companions, modals, raid */
+  .companion{cursor:pointer; outline:none}
+  .companion:focus .compHalo,.companion:hover .compHalo{opacity:.85}
+  .compHalo{opacity:0; transition:opacity .25s}
+  .charBob{animation:charBob 3.8s ease-in-out infinite}
+  .charBob2{animation:charBob 4.4s ease-in-out -1.4s infinite}
+  .charBob3{animation:charBob 3.3s ease-in-out -2.1s infinite}
+  @keyframes charBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .eyes{transform-box:fill-box; transform-origin:center; animation:blink 4.6s ease-in-out infinite}
+  .eyes2{animation-delay:-1.8s}.eyes3{animation-delay:-3.1s}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+  .haloSpin{transform-box:fill-box; transform-origin:center; animation:haloSpin 22s linear infinite}
+  @keyframes haloSpin{to{transform:rotate(360deg)}}
+  .orbPulse{animation:corePulse 2.6s ease-in-out infinite}
+  #portrait{flex:0 0 auto; width:52px; height:52px; border-radius:50%; overflow:hidden;
+    border:2px solid var(--ink-soft); background:radial-gradient(circle at 50% 30%,#fbf8ef,#e6ddc6);
+    box-shadow:0 2px 8px rgba(44,48,45,.18)}
+  #portrait svg{width:100%; height:100%; display:block}
+  #injuryTag{font-size:13px; color:var(--red-deep); font-weight:700}
+  .modalWrap{position:absolute; inset:0; z-index:40; display:none; place-items:center;
+    background:rgba(44,48,45,.38); padding:12px}
+  .modalWrap.show{display:grid}
+  .modal{background:linear-gradient(180deg,rgba(250,247,236,.99),rgba(241,234,216,.99));
+    border:1.5px solid var(--gold); border-radius:8px; box-shadow:0 14px 40px rgba(44,48,45,.35);
+    width:min(540px,96vw); max-height:94%; overflow-y:auto; padding:18px 20px 16px}
+  .modal h2{font-family:var(--calli); font-weight:400; font-size:32px; margin:0 0 2px}
+  .modal h2 .sealSm{background:var(--red); color:#f7ead9; font-size:13px; padding:2px 7px; border-radius:3px; margin-left:8px; vertical-align:middle}
+  .modal p{margin:5px 0; font-size:14.5px; color:var(--ink-soft); line-height:1.7}
+  .chanceBig{font-family:var(--calli); font-size:56px; line-height:1; color:var(--red-deep); text-align:center; margin:6px 0 2px}
+  .chanceBig small{font-size:22px; color:var(--ink-soft)}
+  .chanceTrack{height:10px; background:rgba(44,48,45,.14); border-radius:5px; overflow:hidden; margin:8px 0 12px}
+  .chanceFill{height:100%; background:linear-gradient(90deg,var(--gold),var(--red)); border-radius:5px; transition:width .35s ease}
+  .bdRow{display:flex; justify-content:space-between; gap:12px; font-size:14.5px; padding:4px 0; border-bottom:1px dashed var(--line)}
+  .bdRow b{font-variant-numeric:tabular-nums}
+  .bdRow .pos{color:#4c6b4f}.bdRow .neg{color:var(--red-deep)}
+  .optRow{display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px dashed var(--line); flex-wrap:wrap}
+  .optRow .grow{flex:1 1 200px; font-size:14.5px; line-height:1.55}
+  .optRow .grow small{display:block; color:var(--ink-soft); font-size:12.5px}
+  .togBtn{background:rgba(250,247,236,.9); border:1.5px solid var(--ink-soft); border-radius:4px;
+    padding:6px 16px; font-size:14.5px; min-width:86px}
+  .togBtn.on{background:var(--ink); color:var(--paper); font-weight:700}
+  .modalBtns{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap}
+  .modalBtns button{flex:1 1 140px; border-radius:4px; font-family:var(--calli); font-size:21px; padding:7px 10px}
+  .modalBtns .go{background:var(--red); color:#f7ead9; border:none}
+  .modalBtns .ghost{background:rgba(250,247,236,.9); color:var(--ink); border:1.5px solid var(--ink-soft)}
+  .riskNote{background:rgba(168,58,44,.07); border:1px solid rgba(168,58,44,.3); border-radius:5px;
+    padding:8px 12px; font-size:13.5px; color:var(--ink); line-height:1.65; margin-top:10px}
+  .hpTrack{height:12px; background:rgba(44,48,45,.15); border-radius:6px; overflow:hidden; margin:4px 0 8px}
+  .hpFill{height:100%; border-radius:6px; transition:width .45s ease}
+  .hpFill.me{background:linear-gradient(90deg,#5d7a5a,#7d9a72)}
+  .hpFill.foe{background:linear-gradient(90deg,#8c2f23,#c0563f)}
+  .raidLog{background:rgba(255,253,246,.7); border:1px solid var(--line); border-radius:5px;
+    padding:9px 13px; font-size:14px; line-height:1.75; height:118px; overflow-y:auto; margin-top:10px}
+  .raidStage{display:flex; justify-content:space-between; align-items:center; gap:10px}
+  .raidStage .who{text-align:center; flex:1}
+  .raidStage .who b{font-family:var(--calli); font-weight:400; font-size:22px; display:block}
+  .raidStage .vs{font-family:var(--calli); font-size:26px; color:var(--red-deep)}
+  .hitShake{animation:hitShake .4s ease}
+  @keyframes hitShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}55%{transform:translateX(4px)}80%{transform:translateX(-2px)}}
+  .pathTable{width:100%; border-collapse:collapse; font-size:13.5px; margin:8px 0}
+  .pathTable th,.pathTable td{border:1px solid var(--line); padding:7px 9px; text-align:left; line-height:1.55; vertical-align:top}
+  .pathTable th{font-family:var(--calli); font-weight:400; font-size:18px; background:rgba(232,217,168,.35)}
+  .miniFace{width:46px; height:46px; border-radius:50%; overflow:hidden; border:1.5px solid var(--line); flex:0 0 auto;
+    background:radial-gradient(circle at 50% 30%,#fbf8ef,#e6ddc6)}
+  .miniFace svg{width:100%; height:100%; display:block}
   body.wallpaper{background:transparent}
   body.wallpaper #sceneWrap{background:linear-gradient(180deg,rgba(244,240,227,.55),rgba(244,240,227,.88) 78%,rgba(236,229,210,.95))}
   body.wallpaper #bar{background:linear-gradient(180deg,rgba(248,244,232,.92),rgba(236,229,210,.96))}
@@ -384,7 +449,8 @@
     #realmBox{min-width:0; flex-basis:100%}
     #realmName{font-size:33px}
     #barBtns{flex:1 1 100%}
-    .barBtn{flex:1 1 30%; padding:8px 4px; font-size:19px}
+    .barBtn{flex:1 1 22%; padding:8px 2px; font-size:18px}
+    #portrait{width:42px; height:42px}
     #boostCard{flex:1 1 100%}
     #barMeta{margin-left:0; flex-direction:row; gap:10px; align-items:center}
     #tunaBtn{width:78px; height:78px; font-size:25px; left:16px; bottom:16px}
@@ -422,8 +488,8 @@
         <stop offset="1" stop-color="#aeb4a4" stop-opacity=".5"/>
       </linearGradient>
       <linearGradient id="robeGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#fbf8ef"/>
-        <stop offset="1" stop-color="#ddd6c2"/>
+        <stop offset="0" id="robeStop1" stop-color="#fbf8ef"/>
+        <stop offset="1" id="robeStop2" stop-color="#ddd6c2"/>
       </linearGradient>
       <radialGradient id="auraGrad" cx=".5" cy=".5" r=".5">
         <stop offset="0" stop-color="#e8d9a8" stop-opacity=".5"/>
@@ -614,7 +680,7 @@
       <use href="#cun" transform="translate(706 348) scale(.9)"/>
       <use href="#cun" transform="translate(892 352) scale(-.9 .9)"/>
       <use href="#cun" transform="translate(764 452) scale(.8)"/>
-      <ellipse cx="800" cy="300" rx="118" ry="13" fill="#79836f" opacity=".8"/>
+      <ellipse cx="800" cy="306" rx="252" ry="16" fill="#79836f" opacity=".55"/>
       <g id="arrayRing" opacity="0" fill="none" stroke="#b08d4f">
         <ellipse cx="800" cy="302" rx="104" ry="12" stroke-width="2"/>
         <ellipse cx="800" cy="302" rx="80" ry="9" stroke-width="1.4" stroke-dasharray="7 6"/>
@@ -660,13 +726,13 @@
       <g fill="#c96a5c" class="petalDrift" style="animation-delay:-4.5s"><ellipse cx="1096" cy="316" rx="5.5" ry="3.6"/></g>
     </g>
 
-    <!-- aura + cultivator (back view) -->
-    <circle cx="800" cy="222" r="118" fill="url(#auraGrad)"/>
-    <ellipse class="auraRing" cx="800" cy="226" rx="86" ry="80" fill="none" stroke="#b08d4f" stroke-width="2.4"/>
-    <ellipse class="auraRing2" cx="800" cy="226" rx="64" ry="59" fill="none" stroke="#c9a86a" stroke-width="1.6"/>
-    <circle id="coreGlow" cx="800" cy="228" r="26" fill="url(#auraGrad)" opacity="0"/>
+    <!-- aura + front-facing cultivator & companions (v4) -->
+    <circle cx="800" cy="222" r="128" fill="url(#auraGrad)"/>
+    <ellipse class="auraRing" cx="800" cy="226" rx="96" ry="88" fill="none" stroke="#b08d4f" stroke-width="2.4"/>
+    <ellipse class="auraRing2" cx="800" cy="226" rx="72" ry="66" fill="none" stroke="#c9a86a" stroke-width="1.6"/>
+    <circle id="coreGlow" cx="800" cy="240" r="30" fill="url(#auraGrad)" opacity="0"/>
     <g id="swordOrbit" opacity="0">
-      <g transform="translate(902 222) rotate(38)">
+      <g transform="translate(912 222) rotate(38)">
         <path d="M0 -34 L5 8 L0 16 L-5 8 Z" fill="#dfe6e2" stroke="#46524b" stroke-width="1.8"/>
         <rect x="-11" y="16" width="22" height="4.6" rx="2" fill="#b08d4f"/>
         <rect x="-2.6" y="20" width="5.2" height="15" rx="2.4" fill="#5c4632"/>
@@ -674,47 +740,238 @@
         <path d="M0 42 Q6 56 0 68" fill="none" stroke="#a83a2c" stroke-width="2.4" stroke-linecap="round"/>
       </g>
     </g>
-    <g id="cultivator" class="breath">
-      <ellipse cx="800" cy="302" rx="70" ry="10" fill="#2f3631" opacity=".28"/>
-      <!-- crossed-leg robe base with hem folds -->
-      <path d="M726 300 Q738 260 800 256 Q862 260 874 300 Q838 312 800 312 Q762 312 726 300 Z"
-        fill="url(#robeGrad)" stroke="#3a423c" stroke-width="2.6"/>
-      <path d="M744 298 Q772 282 800 282 Q828 282 856 298" fill="none" stroke="#b6ab8e" stroke-width="1.8"/>
-      <path d="M762 304 Q786 292 800 292 Q814 292 838 304" fill="none" stroke="#c4b998" stroke-width="1.5"/>
-      <!-- torso / back -->
-      <path d="M756 268 Q752 206 776 182 Q800 168 824 182 Q848 206 844 268 Q822 278 800 278 Q778 278 756 268 Z"
-        fill="url(#robeGrad)" stroke="#3a423c" stroke-width="2.6"/>
-      <!-- robe folds down the back -->
-      <path d="M778 196 Q774 228 778 258 M822 196 Q826 228 822 258 M800 204 L800 250" fill="none" stroke="#c9bfa4" stroke-width="1.7"/>
-      <path d="M766 214 Q762 240 766 262 M834 214 Q838 240 834 262" fill="none" stroke="#d5cbb2" stroke-width="1.5"/>
-      <!-- wide sleeves resting on knees -->
-      <path d="M762 212 Q730 238 734 274 Q752 286 768 274 Q760 242 762 212 Z" fill="#e9e2cf" stroke="#3a423c" stroke-width="2.2"/>
-      <path d="M838 212 Q870 238 866 274 Q848 286 832 274 Q840 242 838 212 Z" fill="#e9e2cf" stroke="#3a423c" stroke-width="2.2"/>
-      <path d="M748 240 Q744 258 748 272 M852 240 Q856 258 852 272" fill="none" stroke="#c4b998" stroke-width="1.5"/>
-      <!-- sash with knot and flowing ribbons -->
-      <path d="M758 252 Q800 264 842 252 L842 262 Q800 274 758 262 Z" fill="#8a7a52" opacity=".85"/>
-      <circle cx="800" cy="262" r="5.5" fill="#6d5c3a"/>
-      <g class="robeSway">
-        <path d="M796 266 Q788 288 792 306 Q798 292 800 268 Z" fill="#a83a2c" opacity=".88"/>
-        <path d="M804 266 Q812 288 808 306 Q802 292 800 268 Z" fill="#8c2f23" opacity=".88"/>
+
+    <!-- 師父 teacher (left, unlocks 築基) -->
+    <g id="compTeacher" class="companion" data-comp="teacher" tabindex="0" role="button" aria-label="師父">
+      <ellipse class="compHalo" cx="648" cy="222" rx="62" ry="104" fill="url(#auraGrad)"/>
+      <ellipse cx="648" cy="314" rx="46" ry="8" fill="#2f3631" opacity=".25"/>
+      <g class="charBob2">
+        <path d="M688 196 L700 312" stroke="#6d5836" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="687" cy="190" r="7" fill="none" stroke="#b08d4f" stroke-width="3"/>
+        <path d="M612 312 Q616 232 632 200 Q648 188 664 200 Q680 232 684 312 Q648 322 612 312Z" fill="#8b948c" stroke="#3a423c" stroke-width="2.4"/>
+        <path d="M648 196 L648 312 Q630 316 612 312 Q616 240 632 202Z" fill="#767f78" opacity=".65"/>
+        <path d="M634 198 L648 224 L662 198 L654 192 L648 204 L642 192Z" fill="#efe9d8" stroke="#3a423c" stroke-width="1.6"/>
+        <path d="M620 252 Q648 262 676 252 L676 264 Q648 274 620 264Z" fill="#5c4632"/>
+        <path d="M624 214 Q606 248 612 282 Q626 288 634 276 Q630 242 632 216Z" fill="#7d877f" stroke="#3a423c" stroke-width="2"/>
+        <circle cx="620" cy="282" r="7" fill="#e8cdb2" stroke="#3a423c" stroke-width="1.6"/>
+        <circle cx="686" cy="238" r="7.5" fill="#e8cdb2" stroke="#3a423c" stroke-width="1.6"/>
+        <circle cx="630" cy="168" r="4.4" fill="#e8cdb2" stroke="#3a423c" stroke-width="1.6"/>
+        <circle cx="666" cy="168" r="4.4" fill="#e8cdb2" stroke="#3a423c" stroke-width="1.6"/>
+        <ellipse cx="648" cy="166" rx="18" ry="20" fill="#eccfae" stroke="#3a423c" stroke-width="2.2"/>
+        <path d="M630 160 Q632 140 648 138 Q664 140 666 160 Q660 148 648 147 Q636 148 630 160Z" fill="#d8d5cc"/>
+        <circle cx="648" cy="136" r="7.5" fill="#d8d5cc" stroke="#3a423c" stroke-width="1.6"/>
+        <path d="M632 176 Q634 214 648 226 Q662 214 664 176 Q656 190 648 190 Q640 190 632 176Z" fill="#e3e0d6" stroke="#b9b4a4" stroke-width="1.4"/>
+        <path d="M634 158 Q640 154 645 157 M651 157 Q656 154 662 158" fill="none" stroke="#f2efe6" stroke-width="3.4" stroke-linecap="round"/>
+        <g class="eyes eyes2" fill="#2c302d"><ellipse cx="640" cy="164" rx="2.6" ry="3.2"/><ellipse cx="656" cy="164" rx="2.6" ry="3.2"/></g>
+        <path d="M648 166 L646 173 Q648 175 651 173" fill="none" stroke="#b98d64" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M642 181 Q648 184 654 181" fill="none" stroke="#8c5a4a" stroke-width="1.8" stroke-linecap="round"/>
       </g>
-      <!-- back collar -->
-      <path d="M780 176 Q800 192 820 176 L814 186 Q800 196 786 186 Z" fill="#e3dbc6" stroke="#3a423c" stroke-width="1.8"/>
-      <!-- head from behind: ears, hair mass, topknot, hairpin -->
-      <circle cx="781" cy="160" r="4.6" fill="#e8cdb2" stroke="#3a423c" stroke-width="1.8"/>
-      <circle cx="819" cy="160" r="4.6" fill="#e8cdb2" stroke="#3a423c" stroke-width="1.8"/>
-      <circle cx="800" cy="158" r="19" fill="#e8cdb2" stroke="#3a423c" stroke-width="2.4"/>
-      <path d="M781 158 Q780 132 800 130 Q820 132 819 158 Q818 172 810 178 Q800 172 790 178 Q782 172 781 158 Z" fill="#33302c"/>
-      <path d="M788 140 Q800 134 812 140 M786 152 Q800 146 814 152" fill="none" stroke="#4c4842" stroke-width="1.6"/>
-      <circle cx="800" cy="126" r="8.5" fill="#33302c"/>
-      <path d="M794 121 Q800 117 806 121" fill="none" stroke="#4c4842" stroke-width="1.6"/>
-      <line x1="784" y1="122" x2="818" y2="131" stroke="#a83a2c" stroke-width="2.6" stroke-linecap="round"/>
-      <circle cx="820" cy="131.5" r="3" fill="#b08d4f"/>
+      <g id="teacherTag"><rect x="596" y="102" width="104" height="25" rx="12" fill="rgba(250,247,236,.92)" stroke="#b08d4f" stroke-width="1.4"/>
+      <text id="teacherLabel" x="648" y="119" text-anchor="middle" font-size="14.5" fill="#2c302d" font-family="var(--serif)" font-weight="700">師父 · 玄機子</text></g>
     </g>
-    <rect id="cultHit" x="700" y="100" width="200" height="215" fill="transparent" style="cursor:pointer"
+
+    <!-- 好友 friend (far right, unlocks 化神) -->
+    <g id="compFriend" class="companion" data-comp="friend" tabindex="0" role="button" aria-label="好友師兄">
+      <ellipse class="compHalo" cx="1014" cy="232" rx="56" ry="96" fill="url(#auraGrad)"/>
+      <ellipse cx="1014" cy="314" rx="42" ry="8" fill="#2f3631" opacity=".25"/>
+      <g class="charBob3">
+        <path d="M1032 158 Q1050 196 1042 238 Q1034 200 1026 172Z" fill="#33302c"/>
+        <path d="M980 312 Q984 240 998 208 Q1014 196 1030 208 Q1044 240 1048 312 Q1014 321 980 312Z" fill="#5d7285" stroke="#3a423c" stroke-width="2.4"/>
+        <path d="M1014 204 L1014 312 Q996 316 980 312 Q984 248 998 210Z" fill="#4c6073" opacity=".7"/>
+        <path d="M1000 206 L1014 232 L1028 206 L1020 200 L1014 212 L1008 200Z" fill="#eef2f0" stroke="#3a423c" stroke-width="1.6"/>
+        <path d="M988 258 Q1014 267 1040 258 L1040 269 Q1014 278 988 269Z" fill="#33424f"/>
+        <path d="M992 222 Q976 254 982 286 Q995 291 1002 279 Q998 248 1000 224Z" fill="#546a7d" stroke="#3a423c" stroke-width="2"/>
+        <circle cx="990" cy="286" r="6.6" fill="#e8cdb2" stroke="#3a423c" stroke-width="1.6"/>
+        <path d="M1036 224 Q1054 244 1052 268 L1034 262 Q1032 242 1036 224Z" fill="#546a7d" stroke="#3a423c" stroke-width="2"/>
+        <g transform="translate(1052 258) rotate(18)"><path d="M0 0 L-20 -30 Q0 -40 20 -30Z" fill="#efe3c2" stroke="#b08d4f" stroke-width="1.6"/><path d="M0 0 L-12 -33 M0 0 L0 -37 M0 0 L12 -33" stroke="#b08d4f" stroke-width="1.2"/></g>
+        <circle cx="1046" cy="266" r="6.6" fill="#e8cdb2" stroke="#3a423c" stroke-width="1.6"/>
+        <circle cx="997" cy="176" r="4.2" fill="#e8cdb2" stroke="#3a423c" stroke-width="1.6"/>
+        <circle cx="1031" cy="176" r="4.2" fill="#e8cdb2" stroke="#3a423c" stroke-width="1.6"/>
+        <ellipse cx="1014" cy="174" rx="17" ry="19" fill="#f0d3ae" stroke="#3a423c" stroke-width="2.2"/>
+        <path d="M997 168 Q998 146 1014 144 Q1030 146 1031 168 Q1026 154 1014 153 Q1002 154 997 168Z" fill="#33302c"/>
+        <circle cx="1028" cy="148" r="6" fill="#33302c"/>
+        <path d="M1001 166 Q1006 163 1010 165 M1018 165 Q1023 163 1027 166" fill="none" stroke="#33302c" stroke-width="2.4" stroke-linecap="round"/>
+        <g class="eyes eyes3" fill="#2c302d"><ellipse cx="1007" cy="172" rx="2.5" ry="3.1"/><ellipse cx="1021" cy="172" rx="2.5" ry="3.1"/></g>
+        <path d="M1014 174 L1012 180 Q1014 182 1017 180" fill="none" stroke="#b98d64" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M1007 186 Q1014 191 1021 185" fill="none" stroke="#8c5a4a" stroke-width="1.9" stroke-linecap="round"/>
+        <ellipse cx="1001" cy="182" rx="4" ry="2.4" fill="#e0a184" opacity=".45"/>
+      </g>
+      <g id="friendTag"><rect x="962" y="82" width="104" height="25" rx="12" fill="rgba(250,247,236,.92)" stroke="#5d7285" stroke-width="1.4"/>
+      <text id="friendLabel" x="1014" y="99" text-anchor="middle" font-size="14.5" fill="#2c302d" font-family="var(--serif)" font-weight="700">好友 · 陸青雲</text></g>
+    </g>
+
+    <!-- MAIN cultivator, front-facing -->
+    <g id="cultivator" class="breath">
+      <ellipse cx="800" cy="314" rx="88" ry="11" fill="#2f3631" opacity=".3"/>
+      <g id="accHalo" opacity="0">
+        <circle class="haloSpin" cx="800" cy="160" r="42" fill="none" stroke="#c9a86a" stroke-width="3" stroke-dasharray="10 7"/>
+        <circle cx="800" cy="160" r="50" fill="none" stroke="#e8d9a8" stroke-width="1.6" opacity=".7"/>
+      </g>
+      <path id="mainCape" d="M748 196 Q716 260 726 316 Q800 330 874 316 Q884 260 852 196 Q800 214 748 196Z" fill="#7a4a56" opacity="0"/>
+      <g id="pathAccJian" opacity="0">
+        <path d="M838 150 L884 236 L872 242 L830 162Z" fill="#dfe6e2" stroke="#46524b" stroke-width="2"/>
+        <rect x="826" y="138" width="26" height="6" rx="3" fill="#b08d4f" transform="rotate(58 839 141)"/>
+        <circle cx="826" cy="132" r="5" fill="#a83a2c"/>
+      </g>
+      <!-- crossed-leg robe base -->
+      <path d="M716 310 Q730 264 800 258 Q870 264 884 310 Q842 324 800 324 Q758 324 716 310Z"
+        fill="url(#robeGrad)" stroke="#3a423c" stroke-width="2.6"/>
+      <path d="M740 306 Q770 286 800 286 Q830 286 860 306" fill="none" stroke="#b6ab8e" stroke-width="1.9"/>
+      <path d="M756 314 Q782 300 800 300 Q818 300 844 314" fill="none" stroke="#c4b998" stroke-width="1.6"/>
+      <ellipse cx="752" cy="308" rx="17" ry="8" fill="#e9e2cf" stroke="#3a423c" stroke-width="1.8"/>
+      <ellipse cx="848" cy="308" rx="17" ry="8" fill="#e9e2cf" stroke="#3a423c" stroke-width="1.8"/>
+      <!-- torso -->
+      <path id="mainTorso" d="M750 272 Q744 208 770 184 Q800 170 830 184 Q856 208 850 272 Q826 284 800 284 Q774 284 750 272Z"
+        fill="url(#robeGrad)" stroke="#3a423c" stroke-width="2.6"/>
+      <path d="M800 184 L800 284 Q774 284 750 272 Q744 212 768 186Z" fill="#3a423c" opacity=".07"/>
+      <!-- wide sleeves, hands at dantian -->
+      <path d="M758 206 Q722 236 728 282 Q748 294 766 280 Q758 240 760 208Z" fill="#e9e2cf" stroke="#3a423c" stroke-width="2.3"/>
+      <path d="M842 206 Q878 236 872 282 Q852 294 834 280 Q842 240 840 208Z" fill="#e9e2cf" stroke="#3a423c" stroke-width="2.3"/>
+      <path class="outfitTrim" d="M732 274 Q748 284 764 274 L766 284 Q748 294 730 284Z" fill="#7d918c"/>
+      <path class="outfitTrim" d="M868 274 Q852 284 836 274 L834 284 Q852 294 870 284Z" fill="#7d918c"/>
+      <!-- collar V + trim -->
+      <path d="M774 182 L800 222 L826 182 L812 174 L800 194 L788 174Z" fill="#fbf8ef" stroke="#3a423c" stroke-width="1.9"/>
+      <path class="outfitTrim" d="M774 182 L800 222 L794 228 L766 188Z" fill="#7d918c"/>
+      <path class="outfitTrim" d="M826 182 L800 222 L806 228 L834 188Z" fill="#7d918c"/>
+      <path d="M800 222 L800 258" stroke="#c9bfa4" stroke-width="1.8"/>
+      <!-- belt / sash by tier -->
+      <g id="accBelt" opacity="0">
+        <path id="mainBelt" d="M752 254 Q800 266 848 254 L848 268 Q800 280 752 268Z" fill="#4c6073"/>
+        <rect x="788" y="258" width="24" height="13" rx="3" fill="#b08d4f" stroke="#6d5836" stroke-width="1.5"/>
+        <circle cx="800" cy="264.5" r="4" fill="#a83a2c"/>
+      </g>
+      <g id="accGold" opacity="0">
+        <path d="M756 238 Q800 250 844 238 L844 248 Q800 260 756 248Z" fill="#c9a86a" opacity=".9"/>
+        <path d="M770 246 Q762 276 768 300 Q778 276 780 250Z" fill="#a83a2c"/>
+        <path d="M830 246 Q838 276 832 300 Q822 276 820 250Z" fill="#8c2f23"/>
+      </g>
+      <g id="accOrnate" opacity="0">
+        <path d="M744 200 Q762 182 782 188 Q766 206 748 212Z" fill="#b08d4f" stroke="#6d5836" stroke-width="1.8"/>
+        <path d="M856 200 Q838 182 818 188 Q834 206 852 212Z" fill="#b08d4f" stroke="#6d5836" stroke-width="1.8"/>
+        <circle cx="800" cy="232" r="9" fill="#a83a2c" stroke="#b08d4f" stroke-width="2.4"/>
+      </g>
+      <!-- path accessories -->
+      <g id="pathAccDan" opacity="0">
+        <ellipse cx="852" cy="272" rx="11" ry="14" fill="#7d9a72" stroke="#42534c" stroke-width="1.8"/>
+        <ellipse cx="852" cy="258" rx="7" ry="8" fill="#93b088" stroke="#42534c" stroke-width="1.6"/>
+        <rect x="848" y="246" width="8" height="7" fill="#8c2f23"/>
+      </g>
+      <g id="pathAccTi" opacity="0">
+        <path d="M776 146 Q800 136 824 146 L824 154 Q800 145 776 154Z" fill="#a83a2c"/>
+        <path d="M824 148 Q840 156 838 174 Q830 160 822 156Z" fill="#8c2f23"/>
+        <path d="M730 252 Q744 258 758 252 L760 264 Q744 270 728 264Z" fill="#a83a2c"/>
+        <path d="M870 252 Q856 258 842 252 L840 264 Q856 270 872 264Z" fill="#a83a2c"/>
+      </g>
+      <g id="pathAccFu" opacity="0">
+        <g transform="translate(822 216) rotate(7)">
+          <rect x="-10" y="-24" width="20" height="48" rx="2" fill="#e8c96a" stroke="#b08d4f" stroke-width="1.6"/>
+          <text x="0" y="-6" text-anchor="middle" font-size="14" fill="#a83a2c" font-family="var(--calli)">符</text>
+          <path d="M-6 2 Q0 8 6 2 M-6 12 Q0 18 6 12" fill="none" stroke="#a83a2c" stroke-width="1.6"/>
+        </g>
+      </g>
+      <!-- qi orb + hands -->
+      <circle id="mainOrb" class="orbPulse" cx="800" cy="246" r="13" fill="url(#auraGrad)" opacity="0"/>
+      <circle id="mainOrbCore" cx="800" cy="246" r="5.5" fill="#e8d9a8" opacity="0"/>
+      <ellipse cx="782" cy="254" rx="8.5" ry="5.6" fill="#eec9a0" stroke="#3a423c" stroke-width="1.6" transform="rotate(-18 782 254)"/>
+      <ellipse cx="818" cy="254" rx="8.5" ry="5.6" fill="#eec9a0" stroke="#3a423c" stroke-width="1.6" transform="rotate(18 818 254)"/>
+      <!-- head: designed face, front-facing -->
+      <path d="M776 150 Q770 196 778 214 Q786 196 784 164Z" fill="#33302c"/>
+      <path d="M824 150 Q830 196 822 214 Q814 196 816 164Z" fill="#33302c"/>
+      <circle cx="778" cy="160" r="5" fill="#f0d3ae" stroke="#3a423c" stroke-width="1.8"/>
+      <circle cx="822" cy="160" r="5" fill="#f0d3ae" stroke="#3a423c" stroke-width="1.8"/>
+      <ellipse cx="800" cy="159" rx="21" ry="23" fill="#f2d5b0" stroke="#3a423c" stroke-width="2.4"/>
+      <path d="M779 154 Q778 130 800 128 Q822 130 821 154 Q816 139 800 138 Q784 139 779 154Z" fill="#33302c"/>
+      <path d="M786 136 Q800 131 814 136" fill="none" stroke="#4c4842" stroke-width="1.7"/>
+      <circle cx="800" cy="124" r="9" fill="#33302c"/>
+      <path d="M794 119 Q800 115 806 119" fill="none" stroke="#4c4842" stroke-width="1.6"/>
+      <line x1="783" y1="120" x2="819" y2="129" stroke="#a83a2c" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="821" cy="129.5" r="3.4" fill="#b08d4f"/>
+      <g id="accImperial" opacity="0">
+        <path d="M782 132 L788 112 L796 126 L800 106 L804 126 L812 112 L818 132 Q800 124 782 132Z" fill="#c9a86a" stroke="#8a6d3a" stroke-width="1.8"/>
+        <circle cx="800" cy="120" r="4" fill="#a83a2c"/>
+      </g>
+      <path d="M784 152 Q790 148 796 151 M804 151 Q810 148 816 152" fill="none" stroke="#33302c" stroke-width="2.8" stroke-linecap="round"/>
+      <g class="eyes" fill="#2c302d">
+        <ellipse cx="791" cy="159" rx="3" ry="3.8"/><ellipse cx="809" cy="159" rx="3" ry="3.8"/>
+        <circle cx="792" cy="157.6" r="1" fill="#fbf8ef"/><circle cx="810" cy="157.6" r="1" fill="#fbf8ef"/>
+      </g>
+      <path d="M800 161 L797.5 169 Q800 171.5 803 169.5" fill="none" stroke="#b98d64" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M792 176 Q800 181 808 176" fill="none" stroke="#9a5a4a" stroke-width="2.1" stroke-linecap="round"/>
+      <ellipse cx="785" cy="170" rx="4.6" ry="2.7" fill="#e0a184" opacity=".4"/>
+      <ellipse cx="815" cy="170" rx="4.6" ry="2.7" fill="#e0a184" opacity=".4"/>
+    </g>
+    <rect id="cultHit" x="726" y="104" width="148" height="216" fill="transparent" style="cursor:pointer"
       tabindex="0" role="button" aria-label="吐納，點擊或按 Enter 獲得靈氣">
       <title>吐納</title>
     </rect>
+
+    <!-- 道侶 partner (right, unlocks 金丹) -->
+    <g id="compPartner" class="companion" data-comp="partner" tabindex="0" role="button" aria-label="道侶">
+      <ellipse class="compHalo" cx="934" cy="232" rx="56" ry="98" fill="url(#auraGrad)"/>
+      <ellipse cx="934" cy="314" rx="42" ry="8" fill="#2f3631" opacity=".25"/>
+      <g class="charBob">
+        <path d="M912 162 Q902 226 910 282 Q922 240 920 188Z" fill="#2e2a28"/>
+        <path d="M956 162 Q966 226 958 282 Q946 240 948 188Z" fill="#2e2a28"/>
+        <path d="M900 312 Q904 240 918 208 Q934 196 950 208 Q964 240 968 312 Q934 321 900 312Z" fill="#7d9a96" stroke="#3a423c" stroke-width="2.4"/>
+        <path d="M934 204 L934 312 Q916 316 900 312 Q904 248 918 210Z" fill="#68857f" opacity=".7"/>
+        <path d="M920 206 L934 234 L948 206 L940 199 L934 212 L928 199Z" fill="#f7ead9" stroke="#3a423c" stroke-width="1.6"/>
+        <path d="M908 256 Q934 266 960 256 L960 268 Q934 278 908 268Z" fill="#b85c68"/>
+        <path d="M934 268 Q928 292 932 310 Q938 292 940 270Z" fill="#a83a2c" opacity=".85"/>
+        <path d="M912 222 Q896 254 902 286 Q915 291 922 279 Q918 248 920 224Z" fill="#72908a" stroke="#3a423c" stroke-width="2"/>
+        <path d="M956 222 Q972 254 966 286 Q953 291 946 279 Q950 248 948 224Z" fill="#72908a" stroke="#3a423c" stroke-width="2"/>
+        <circle cx="910" cy="286" r="6.4" fill="#f2d5b0" stroke="#3a423c" stroke-width="1.6"/>
+        <circle cx="958" cy="286" r="6.4" fill="#f2d5b0" stroke="#3a423c" stroke-width="1.6"/>
+        <circle cx="917" cy="176" r="4.2" fill="#f2d5b0" stroke="#3a423c" stroke-width="1.6"/>
+        <circle cx="951" cy="176" r="4.2" fill="#f2d5b0" stroke="#3a423c" stroke-width="1.6"/>
+        <ellipse cx="934" cy="174" rx="17" ry="19" fill="#f6dcba" stroke="#3a423c" stroke-width="2.2"/>
+        <path d="M917 168 Q918 145 934 143 Q950 145 951 168 Q946 153 934 152 Q922 153 917 168Z" fill="#2e2a28"/>
+        <circle cx="934" cy="140" r="8" fill="#2e2a28"/>
+        <line x1="922" y1="134" x2="950" y2="142" stroke="#c9a86a" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="952" cy="142.5" r="3.2" fill="#b85c68"/>
+        <path d="M952 145 Q956 156 952 164" fill="none" stroke="#b85c68" stroke-width="1.8"/>
+        <path d="M922 165 Q927 162 931 164 M937 164 Q942 162 946 165" fill="none" stroke="#2e2a28" stroke-width="2.2" stroke-linecap="round"/>
+        <g class="eyes eyes2" fill="#2c302d"><ellipse cx="927" cy="171" rx="2.6" ry="3.4"/><ellipse cx="941" cy="171" rx="2.6" ry="3.4"/>
+        <circle cx="928" cy="169.8" r=".9" fill="#fbf8ef"/><circle cx="942" cy="169.8" r=".9" fill="#fbf8ef"/></g>
+        <path d="M934 173 L932.4 179 Q934 180.6 936 179.4" fill="none" stroke="#b98d64" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M928 185 Q934 189 940 185" fill="none" stroke="#b85c68" stroke-width="2" stroke-linecap="round"/>
+        <ellipse cx="922" cy="181" rx="4.4" ry="2.6" fill="#e09a8e" opacity=".55"/>
+        <ellipse cx="946" cy="181" rx="4.4" ry="2.6" fill="#e09a8e" opacity=".55"/>
+        <circle cx="934" cy="222" r="4.6" fill="#b85c68" stroke="#c9a86a" stroke-width="1.6"/>
+      </g>
+      <g id="partnerTag"><rect x="882" y="108" width="104" height="25" rx="12" fill="rgba(250,247,236,.92)" stroke="#b85c68" stroke-width="1.4"/>
+      <text id="partnerLabel" x="934" y="125" text-anchor="middle" font-size="14.5" fill="#2c302d" font-family="var(--serif)" font-weight="700">道侶 · 蘇晚晴</text></g>
+    </g>
+
+    <!-- 徒弟 kid disciple (front-left, unlocks 元嬰) -->
+    <g id="compKid" class="companion" data-comp="kid" tabindex="0" role="button" aria-label="徒弟">
+      <ellipse class="compHalo" cx="700" cy="276" rx="44" ry="58" fill="url(#auraGrad)"/>
+      <ellipse cx="700" cy="320" rx="34" ry="7" fill="#2f3631" opacity=".25"/>
+      <g class="charBob3">
+        <path d="M672 318 Q676 272 688 254 Q700 246 712 254 Q724 272 728 318 Q700 325 672 318Z" fill="#7d9a72" stroke="#3a423c" stroke-width="2.2"/>
+        <path d="M700 252 L700 318 Q686 321 672 318 Q676 278 688 256Z" fill="#68855e" opacity=".7"/>
+        <path d="M689 254 L700 272 L711 254 L705 249 L700 258 L695 249Z" fill="#fbf8ef" stroke="#3a423c" stroke-width="1.4"/>
+        <path d="M680 288 Q700 295 720 288 L720 297 Q700 304 680 297Z" fill="#8a6d45"/>
+        <path d="M684 266 Q672 288 676 306 Q686 309 691 300 Q688 282 689 268Z" fill="#729068" stroke="#3a423c" stroke-width="1.8"/>
+        <path d="M716 266 Q728 288 724 306 Q714 309 709 300 Q712 282 711 268Z" fill="#729068" stroke="#3a423c" stroke-width="1.8"/>
+        <circle cx="682" cy="306" r="5.4" fill="#f2d5b0" stroke="#3a423c" stroke-width="1.4"/>
+        <circle cx="718" cy="306" r="5.4" fill="#f2d5b0" stroke="#3a423c" stroke-width="1.4"/>
+        <circle cx="686" cy="232" r="3.8" fill="#f2d5b0" stroke="#3a423c" stroke-width="1.4"/>
+        <circle cx="714" cy="232" r="3.8" fill="#f2d5b0" stroke="#3a423c" stroke-width="1.4"/>
+        <ellipse cx="700" cy="231" rx="14.5" ry="15.5" fill="#f6dcba" stroke="#3a423c" stroke-width="2"/>
+        <path d="M686 226 Q687 209 700 208 Q713 209 714 226 Q710 214 700 213 Q690 214 686 226Z" fill="#33302c"/>
+        <circle cx="687" cy="208" r="6" fill="#33302c"/><circle cx="713" cy="208" r="6" fill="#33302c"/>
+        <circle cx="687" cy="208" r="2.2" fill="#a83a2c"/><circle cx="713" cy="208" r="2.2" fill="#a83a2c"/>
+        <path d="M691 224 Q695 221.6 698 223.4 M702 223.4 Q705 221.6 709 224" fill="none" stroke="#33302c" stroke-width="2" stroke-linecap="round"/>
+        <g class="eyes" fill="#2c302d"><ellipse cx="694.5" cy="229.5" rx="2.3" ry="3"/><ellipse cx="705.5" cy="229.5" rx="2.3" ry="3"/>
+        <circle cx="695.4" cy="228.4" r=".8" fill="#fbf8ef"/><circle cx="706.4" cy="228.4" r=".8" fill="#fbf8ef"/></g>
+        <path d="M700 231 L698.8 235.6 Q700 236.8 701.6 235.8" fill="none" stroke="#b98d64" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M694 240 Q700 244.4 706 240" fill="none" stroke="#9a5a4a" stroke-width="1.9" stroke-linecap="round"/>
+        <ellipse cx="690" cy="237" rx="4" ry="2.4" fill="#e09a8e" opacity=".6"/>
+        <ellipse cx="710" cy="237" rx="4" ry="2.4" fill="#e09a8e" opacity=".6"/>
+      </g>
+      <g id="kidTag"><rect x="652" y="176" width="96" height="24" rx="12" fill="rgba(250,247,236,.92)" stroke="#7d9a72" stroke-width="1.4"/>
+      <text id="kidLabel" x="700" y="192" text-anchor="middle" font-size="14" fill="#2c302d" font-family="var(--serif)" font-weight="700">徒弟 · 阿豆</text></g>
+    </g>
 
     <!-- disciples carrying baskets -->
     <g id="disciples" opacity="0">
@@ -792,6 +1049,8 @@
   <button id="tunaBtn" aria-label="吐納，點擊獲得靈氣">吐納<small id="tunaGain">+5 靈氣</small></button>
   <div id="toast" role="status"></div>
   <div id="inkWash" aria-hidden="true"></div>
+  <div id="breakModal" class="modalWrap" role="dialog" aria-modal="true" aria-label="突破確認"><div class="modal" id="breakModalBody"></div></div>
+  <div id="raidModal" class="modalWrap" role="dialog" aria-modal="true" aria-label="秘境歷練"><div class="modal" id="raidModalBody"></div></div>
   <div id="welcome" role="dialog" aria-label="閉關歸來">
     <h2>閉關歸來</h2>
     <p id="welcomeText"></p>
@@ -806,8 +1065,24 @@
   <div id="panel" aria-hidden="true"></div>
   <div id="realmBox">
     <div id="realmLine">
+      <span id="portrait" title="主角頭像（衣著隨境界改變）" aria-hidden="true"><svg viewBox="0 0 100 100">
+        <path id="portRobe" d="M14 100 Q20 66 50 62 Q80 66 86 100Z" fill="#fbf8ef" stroke="#3a423c" stroke-width="2.4"/>
+        <path d="M38 64 L50 84 L62 64 L55 60 L50 70 L45 60Z" fill="#fbf8ef" stroke="#3a423c" stroke-width="1.8"/>
+        <path id="portTrim" d="M38 64 L50 84 L46 88 L33 68Z" fill="#7d918c"/>
+        <path id="portTrim2" d="M62 64 L50 84 L54 88 L67 68Z" fill="#7d918c"/>
+        <ellipse cx="50" cy="42" rx="17" ry="18.5" fill="#f2d5b0" stroke="#3a423c" stroke-width="2.4"/>
+        <path d="M33 38 Q32 18 50 16 Q68 18 67 38 Q63 26 50 25 Q37 26 33 38Z" fill="#33302c"/>
+        <circle cx="50" cy="13" r="7.5" fill="#33302c"/>
+        <line x1="36" y1="10" x2="65" y2="17" stroke="#a83a2c" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="67" cy="17.5" r="3" fill="#b08d4f"/>
+        <path d="M38 37 Q43 34.4 47 36.4 M53 36.4 Q57 34.4 62 37" fill="none" stroke="#33302c" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="43" cy="42" rx="2.5" ry="3.2" fill="#2c302d"/><ellipse cx="57" cy="42" rx="2.5" ry="3.2" fill="#2c302d"/>
+        <path d="M50 44 L48.4 50 Q50 52 52.4 50.4" fill="none" stroke="#b98d64" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M43.5 55 Q50 59.4 56.5 55" fill="none" stroke="#9a5a4a" stroke-width="2" stroke-linecap="round"/>
+        <circle id="portAccent" cx="78" cy="80" r="7" fill="#7d918c" stroke="#fbf8ef" stroke-width="2"/>
+      </svg></span>
       <span id="realmName">練氣</span><span id="realmStage">初期</span>
-      <span id="prestigeTag"></span>
+      <span id="prestigeTag"></span><span id="injuryTag"></span>
       <button id="breakBtn" disabled>突破</button>
     </div>
     <div id="progressWrap">
@@ -824,13 +1099,14 @@
     <button class="barBtn" data-panel="dongfu">洞府</button>
     <button class="barBtn" data-panel="gongfa">功法</button>
     <button class="barBtn" data-panel="danyao">丹藥</button>
+    <button class="barBtn" data-panel="lilian">歷練<span class="dotBadge"></span></button>
     <button class="barBtn" data-panel="xiuxing">修行<span class="dotBadge"></span></button>
     <button class="barBtn" data-panel="tujian">圖鑑</button>
     <button class="barBtn" data-panel="shezhi">設定</button>
   </nav>
   <div id="barMeta">
     <span id="saveTag" title="進度自動儲存於此裝置">未存檔</span>
-    <span id="verStamp">修仙掛機 v3</span>
+    <span id="verStamp">修仙掛機 v4</span>
   </div>
 </footer>
 
@@ -853,20 +1129,81 @@ var TECHS={
   guixi:{name:"龜息訣",desc:"離線收益效率 +5%、封頂 +2 小時／重。",base:45,growth:2.4,max:10}
 };
 var BRANCHES={
-  jian:{name:"劍修",desc:"御劍繞身，吐納收益 ×1.5。"},
-  dan:{name:"丹修",desc:"丹爐火旺，煉丹速度 ×1.5。"},
-  ti:{name:"體修",desc:"龜息深沉，離線效率 +15%。"},
-  fu:{name:"符修",desc:"符陣相生，打坐收益 ×1.15。"}
+  jian:{name:"劍修",accent:"#5d7285",desc:"吐納 ×1.5、頓悟率翻倍（16%）、秘境傷害 +35%。師父係劍尊，秘境掉劍道法寶。",
+    teacher:"劍尊 · 凌霄子",teacherLine:"劍心通明，突破時為師以劍氣護法。",raidLoot:"劍道法寶（傷害／頓悟／突破）"},
+  dan:{name:"丹修",accent:"#5d7a5a",desc:"煉丹速度 ×1.5、丹藥藥力 ×1.5、突破成功率 +5%。師父係丹老，秘境掉丹方神爐。",
+    teacher:"丹老 · 藥塵翁",teacherLine:"丹道即天道，食啱丹，突破事半功倍。",raidLoot:"丹道法寶（煉丹／藥力／突破）"},
+  ti:{name:"體修",accent:"#a83a2c",desc:"吐納點擊 ×2.2、連擊窗口更長兼加成翻倍、同伴護法變吐納狂潮。師父係體修宗師，秘境掉煉體法寶。",
+    teacher:"體修宗師 · 鐵骨真人",teacherLine:"肉身成聖！撳得快、撳得勁，先係體修。",raidLoot:"煉體法寶（點擊／氣血／突破）"},
+  fu:{name:"符修",accent:"#b08d4f",desc:"打坐 ×1.15、離線效率 +20% 兼封頂 +4 小時、奇遇凶險率 20%→12%。師父係符師，秘境掉靈符。",
+    teacher:"符師 · 玄符道人",teacherLine:"一符鎮山河，凶險亦可化吉。",raidLoot:"符道法寶（離線／運氣／突破）"}
 };
+var COMPANIONS={
+  teacher:{stage:4,rel:"師父",name:"玄機子",unlock:"築基後拜師",line:"修行路上，有為師喺度。築基之後，為師俾秘境令牌你外出歷練。"},
+  partner:{stage:8,rel:"道侶",name:"蘇晚晴",unlock:"金丹後結緣",line:"金丹既成，我哋一齊行落去。突破時我會為你護法。"},
+  kid:{stage:12,rel:"徒弟",name:"阿豆",unlock:"元嬰後收徒",line:"師父師父！我今日又採咗好多靈草俾你！"},
+  friend:{stage:16,rel:"好友",name:"陸青雲",unlock:"化神後重逢",line:"多年不見，你都化神啦。得閒一齊去秘境闖下？"}
+};
+/* outfit per realm tier: 練氣 plain -> 築基 blue trim -> 金丹 gold -> 元嬰 purple+halo -> 化神/合體 ornate -> 大乘 imperial */
+var OUTFITS=[
+ {robe1:"#fbf8ef",robe2:"#ddd6c2",trim:"#7d918c",belt:"#8a7a52",cape:"#7a4a56",label:"素白道袍"},
+ {robe1:"#eef3f6",robe2:"#c3d2de",trim:"#4c6b8a",belt:"#33424f",cape:"#4c6073",label:"青藍鑲邊袍"},
+ {robe1:"#faf3df",robe2:"#e3d3a8",trim:"#b08d4f",belt:"#8c2f23",cape:"#8c5a3a",label:"金縷丹袍"},
+ {robe1:"#f1ecf7",robe2:"#c9bce0",trim:"#6d5a9e",belt:"#4a3a6e",cape:"#5a4a7d",label:"紫氣元嬰袍"},
+ {robe1:"#eef4ee",robe2:"#b9cdb9",trim:"#4c6b4f",belt:"#33473a",cape:"#42534c",label:"化神雲紋袍"},
+ {robe1:"#f7efe2",robe2:"#dec39a",trim:"#9e6a3a",belt:"#6d4632",cape:"#7a4a3a",label:"合體玄紋袍"},
+ {robe1:"#fbf0d8",robe2:"#e8c96a",trim:"#a83a2c",belt:"#8c2f23",cape:"#8c2f23",label:"大乘帝金袍"}
+];
+function realmTier(){ return Math.floor(S.stage/4); }
+function breakPillName(){ var n=["築基丹","結金丹","凝嬰丹","化神丹","合體丹","大乘丹","飛升丹"]; return n[Math.min(6,realmTier())]; }
+var PILLS={
+  break:{name:function(){return breakPillName();},desc:"境界丹：突破成功率 +12%（丹修藥力 ×1.5 即 +18%），突破時消耗。"},
+  humai:{name:function(){return "護脈丹";},desc:"護住經脈：突破失敗時修為損失減半、受傷減輕，突破時消耗。"},
+  heal:{name:function(){return "療傷丹";},desc:"即時治癒經脈受損，回復正常修煉速度。"}
+};
+function pillCost(key){
+  var base=key==="break"?60:key==="humai"?40:25;
+  return {stone:Math.round(base*Math.pow(1.75,S.stage)*(S.branch==="dan"?0.7:1)),
+          herb:Math.round((key==="break"?14:key==="humai"?9:6)*Math.pow(1.35,S.stage))};
+}
+/* permanent raid artifacts, path-dependent pools */
+var ARTIFACTS={
+  jian:[{id:"jian1",glyph:"劍",name:"青冥劍鞘",desc:"打坐 +15%，突破 +2%",speed:.15,chance:2,click:.1},
+        {id:"jian2",glyph:"鋒",name:"劍意玉簡",desc:"打坐 +25%，突破 +3%，點擊 +20%",speed:.25,chance:3,click:.2},
+        {id:"jian3",glyph:"霄",name:"凌霄劍心",desc:"打坐 +40%，突破 +4%",speed:.4,chance:4,click:.2}],
+  dan:[{id:"dan1",glyph:"爐",name:"紫金丹爐",desc:"煉丹 +40%，打坐 +12%，突破 +2%",speed:.12,chance:2,pill:.4},
+       {id:"dan2",glyph:"方",name:"上古丹方",desc:"煉丹 +60%，打坐 +20%，突破 +3%",speed:.2,chance:3,pill:.6},
+       {id:"dan3",glyph:"鼎",name:"九轉藥鼎",desc:"煉丹 +90%，打坐 +32%，突破 +4%",speed:.32,chance:4,pill:.9}],
+  ti:[{id:"ti1",glyph:"骨",name:"鐵骨護腕",desc:"點擊 +35%，打坐 +12%，突破 +2%",speed:.12,chance:2,click:.35},
+      {id:"ti2",glyph:"血",name:"龍血鍛體訣",desc:"點擊 +55%，打坐 +20%，突破 +3%",speed:.2,chance:3,click:.55},
+      {id:"ti3",glyph:"聖",name:"肉身成聖印",desc:"點擊 +85%，打坐 +32%，突破 +4%",speed:.32,chance:4,click:.85}],
+  fu:[{id:"fu1",glyph:"符",name:"聚靈符陣",desc:"打坐 +18%，離線 +10%，突破 +2%",speed:.18,chance:2,offline:.1},
+      {id:"fu2",glyph:"籙",name:"天機符籙",desc:"打坐 +28%，離線 +15%，突破 +3%",speed:.28,chance:3,offline:.15},
+      {id:"fu3",glyph:"鎮",name:"鎮山神符",desc:"打坐 +42%，離線 +20%，突破 +4%",speed:.42,chance:4,offline:.2}],
+  common:[{id:"com1",glyph:"脈",name:"小靈脈",desc:"打坐 +15%，突破 +2%",speed:.15,chance:2},
+          {id:"com2",glyph:"泉",name:"靈泉之眼",desc:"打坐 +25%，突破 +3%",speed:.25,chance:3},
+          {id:"com3",glyph:"心",name:"洞天之心",desc:"打坐 +40%，突破 +4%",speed:.4,chance:4}]
+};
+function allArtifacts(){ var out=[]; Object.keys(ARTIFACTS).forEach(function(k){ARTIFACTS[k].forEach(function(a){out.push(a);});}); return out; }
+function artifactById(id){ var f=null; allArtifacts().forEach(function(a){if(a.id===id)f=a;}); return f; }
+function artifactSum(field){ var t=0; (S.artifacts||[]).forEach(function(id){var a=artifactById(id); if(a&&a[field])t+=a[field];}); return t; }
+function hasCompanion(key){ return S.stage>=COMPANIONS[key].stage; }
+function companionName(key){
+  if(key==="teacher"&&S.branch) return BRANCHES[S.branch].teacher;
+  return COMPANIONS[key].rel+" · "+COMPANIONS[key].name;
+}
 
 function freshState(){
-  return {v:3,qi:0,stone:60,herb:0,pill:1,stage:0,
+  return {v:4,qi:0,stone:60,herb:0,pill:1,stage:0,
+    pillStock:{break:0,humai:0,heal:0},hardTrain:0,injuryUntil:0,injuryLevel:0,
+    helpBuff:0,helpSource:"",helpReady:{},frenzyUntil:0,
+    raidTokens:1,raidTokenAt:Date.now(),raidWins:0,raidRuns:0,artifacts:[],breakFails:0,
     fac:{field:1,furnace:0,array:0},tech:{tuna:0,ningshen:0,guixi:0},
     boostUntil:0,muted:false,lastSeen:Date.now(),
     branch:null,collection:[],audioOn:false,events:0,breaks:0,
     prestige:0,achievements:[],clicks:0,buys:0,bestCombo:0,
     questDay:"",questIds:[],questProg:{},questClaimed:[],
-    doubleDay:"",buyMode:1,seenEvent:false,seenBreakReady:false};
+    doubleDay:"",buyMode:1,seenEvent:false,seenBreakReady:false,seenTeacher:false};
 }
 var S=freshState();
 var saveOK=true,lastBackupAt=0,lastSaveAt=0;
@@ -879,6 +1216,16 @@ function sanitize(d){
   for(var k in f){ if(d[k]!==undefined) f[k]=d[k]; }
   f.fac=Object.assign(freshState().fac,d.fac||{});
   f.tech=Object.assign(freshState().tech,d.tech||{});
+  f.pillStock=Object.assign(freshState().pillStock,d.pillStock||{});
+  ["break","humai","heal"].forEach(function(k){ f.pillStock[k]=Math.max(0,Math.floor(+f.pillStock[k]||0)); });
+  if(!Array.isArray(f.artifacts)) f.artifacts=[];
+  f.artifacts=f.artifacts.filter(function(id){ return !!artifactById(id); });
+  if(!f.helpReady||typeof f.helpReady!=="object") f.helpReady={};
+  ["hardTrain","injuryUntil","injuryLevel","helpBuff","frenzyUntil","raidTokenAt"].forEach(function(k){ f[k]=Math.max(0,+f[k]||0); });
+  f.raidTokens=Math.max(0,Math.min(3,Math.floor(+f.raidTokens||0)));
+  f.raidWins=Math.max(0,Math.floor(+f.raidWins||0));
+  f.raidRuns=Math.max(0,Math.floor(+f.raidRuns||0));
+  f.breakFails=Math.max(0,Math.floor(+f.breakFails||0));
   ["qi","stone","herb","pill"].forEach(function(k){ f[k]=Math.max(0,+f[k]||0); });
   f.stage=Math.max(0,Math.min(MAX_STAGE,Math.floor(+f.stage||0)));
   ["field","furnace","array"].forEach(function(k){ f.fac[k]=Math.max(0,Math.floor(+f.fac[k]||0)); });
@@ -890,7 +1237,7 @@ function sanitize(d){
   if(!f.questProg||typeof f.questProg!=="object") f.questProg={};
   if(f.branch&&!BRANCHES[f.branch]) f.branch=null;
   f.prestige=Math.max(0,Math.floor(+f.prestige||0));
-  f.v=3;
+  f.v=4;
   return f;
 }
 function save(forceBackup){
@@ -926,11 +1273,11 @@ function exportCode(){
   var json=JSON.stringify(S), bin="";
   var bytes=new TextEncoder().encode(json);
   bytes.forEach(function(b){ bin+=String.fromCharCode(b); });
-  return "XIUXIAN3."+btoa(bin);
+  return "XIUXIAN4."+btoa(bin);
 }
 function importCode(code){
   code=String(code||"").trim();
-  if(code.indexOf("XIUXIAN3.")!==0) return null;
+  if(code.indexOf("XIUXIAN4.")!==0&&code.indexOf("XIUXIAN3.")!==0) return null;
   try{
     var bin=atob(code.slice(9)), bytes=new Uint8Array(bin.length);
     for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
@@ -946,16 +1293,28 @@ function mileMult(key,lv){
 function prestigeMult(){ return Math.pow(1.35,S.prestige); }
 function achieveMult(){ return 1+0.02*S.achievements.length; }
 function boostMult(){ return Date.now()<S.boostUntil?2:1; }
+function injuryMult(){ return Date.now()<S.injuryUntil?(S.injuryLevel>=2?0.85:0.7):1; }
+function frenzyMult(){ return Date.now()<S.frenzyUntil?3:1; }
+function raidTokenCount(){
+  var now=Date.now();
+  if(S.raidTokens<3){
+    var add=Math.floor((now-(S.raidTokenAt||now))/(15*60000));
+    if(add>0){ S.raidTokens=Math.min(3,S.raidTokens+add); S.raidTokenAt=now; }
+  } else S.raidTokenAt=now;
+  return S.raidTokens;
+}
 function qiRateF(arrayLv,furnaceLv,tunaLv){
   return 1.2*Math.pow(1.48,S.stage)*(1+0.18*tunaLv)*(1+0.18*arrayLv)
     *mileMult("array",arrayLv)*(1+Math.min(0.5,0.01*furnaceLv))
-    *(S.branch==="fu"?1.15:1)*prestigeMult()*achieveMult();
+    *(S.branch==="fu"?1.15:1)*(1+artifactSum("speed"))*prestigeMult()*achieveMult();
 }
-function qiRate(){ return qiRateF(S.fac.array,S.fac.furnace,S.tech.tuna)*boostMult(); }
+function qiRate(){ return qiRateF(S.fac.array,S.fac.furnace,S.tech.tuna)*boostMult()*injuryMult(); }
 function clickGain(){
   return 5*Math.pow(1.35,S.stage)*(1+0.5*S.tech.ningshen)
-    *(S.branch==="jian"?1.5:1)*prestigeMult()*boostMult();
+    *(S.branch==="jian"?1.5:S.branch==="ti"?2.2:1)
+    *(1+artifactSum("click"))*prestigeMult()*boostMult()*injuryMult()*frenzyMult();
 }
+function critChance(){ return S.branch==="jian"?0.16:0.08; }
 function herbRateF(fieldLv,arrayLv){
   return fieldLv>0?0.13*Math.pow(fieldLv,1.12)*mileMult("field",fieldLv)
     *(1+Math.min(0.6,0.015*arrayLv)):0;
@@ -963,7 +1322,7 @@ function herbRateF(fieldLv,arrayLv){
 function herbRate(){ return herbRateF(S.fac.field,S.fac.array); }
 function pillRateF(furnaceLv,fieldLv){
   return furnaceLv>0?0.008*Math.pow(furnaceLv,1.05)*mileMult("furnace",furnaceLv)
-    *(1+Math.min(1,0.02*fieldLv))*(S.branch==="dan"?1.5:1):0;
+    *(1+Math.min(1,0.02*fieldLv))*(S.branch==="dan"?1.5:1)*(1+artifactSum("pill")):0;
 }
 function pillRate(){ return pillRateF(S.fac.furnace,S.fac.field); }
 function reqFor(stage){ return Math.round(60*Math.pow(2.08,stage)); }
@@ -997,8 +1356,8 @@ function buyCost(kind,key){
   var lv=kind==="fac"?S.fac[key]:S.tech[key];
   return {n:n,cost:bulkCost(d.base,d.growth,lv,n)};
 }
-function offlineEff(){ return Math.min(1,0.5+0.05*S.tech.guixi+(S.branch==="ti"?0.15:0)); }
-function offlineCapH(){ return 4+2*S.tech.guixi; }
+function offlineEff(){ return Math.min(1,0.5+0.05*S.tech.guixi+(S.branch==="fu"?0.2:0)+artifactSum("offline")); }
+function offlineCapH(){ return 4+2*S.tech.guixi+(S.branch==="fu"?4:0); }
 function isMajorBreak(){ return S.stage%4===3 && S.stage<MAX_STAGE; }
 function realmLabel(stage){ return REALMS[Math.floor(stage/4)]+STAGES[stage%4]; }
 
@@ -1034,13 +1393,14 @@ var QUESTS={
   event:{name:"隨緣奇遇",desc:"處理奇遇 2 次",target:2},
   buy:{name:"經營洞府",desc:"升級設施或參悟功法 5 次",target:5},
   pill:{name:"丹道日常",desc:"服丹或售丹 3 枚",target:3},
+  raid:{name:"外出歷練",desc:"完成秘境歷練 1 次",target:1},
   online:{name:"靜坐守心",desc:"在線修煉 15 分鐘",target:15}
 };
 function ensureQuests(){
   var today=todayStr();
   if(S.questDay===today&&S.questIds.length===3) return;
   var seed=0; for(var i=0;i<today.length;i++) seed=seed*31+today.charCodeAt(i);
-  var pool=Object.keys(QUESTS), picks=[];
+  var pool=Object.keys(QUESTS).filter(function(k){ return k!=="raid"||S.stage>=4; }), picks=[];
   while(picks.length<3){
     seed=(seed*1103515245+12345)%2147483648;
     var k=pool[Math.abs(seed)%pool.length];
@@ -1075,7 +1435,11 @@ var ACHIEVEMENTS=[
   {id:"fac25",seal:"洞府",name:"洞府初具",desc:"設施總等級達 25",test:function(){return S.fac.field+S.fac.furnace+S.fac.array>=25;}},
   {id:"fac75",seal:"仙府",name:"仙府巍然",desc:"設施總等級達 75",test:function(){return S.fac.field+S.fac.furnace+S.fac.array>=75;}},
   {id:"collectAll",seal:"圖鑑",name:"圖鑑大成",desc:"集齊全部圖鑑收藏",test:function(){return S.collection.length>=8;}},
-  {id:"prestige1",seal:"飛升",name:"飛升轉世",desc:"完成一次飛升轉世",test:function(){return S.prestige>=1;}}
+  {id:"prestige1",seal:"飛升",name:"飛升轉世",desc:"完成一次飛升轉世",test:function(){return S.prestige>=1;}},
+  {id:"raid1",seal:"歷練",name:"初入秘境",desc:"完成一次秘境歷練",test:function(){return S.raidRuns>=1;}},
+  {id:"artifact1",seal:"法寶",name:"法寶在身",desc:"獲得第一件永久法寶",test:function(){return S.artifacts.length>=1;}},
+  {id:"family",seal:"人脈",name:"桃李滿門",desc:"師父、道侶、徒弟、好友齊聚身邊",test:function(){return S.stage>=16;}},
+  {id:"unyielding",seal:"不屈",name:"百折不撓",desc:"突破失敗後再成功突破",test:function(){return S.breakFails>=1&&S.breaks>=1;}}
 ];
 function checkAchievements(){
   var fresh=[];
@@ -1139,6 +1503,41 @@ function applyFacilityVisuals(){
   $("pavBanners").setAttribute("opacity",total>=10?0.95:0);
   $("pavLanterns2").setAttribute("opacity",total>=25?0.95:0);
   $("terraceLanterns").setAttribute("opacity",S.fac.field>=10?0.95:0);
+  applyCharacterVisuals();
+}
+function applyCharacterVisuals(){
+  var tier=realmTier(), o=OUTFITS[tier];
+  var r1=$("robeStop1"),r2=$("robeStop2");
+  if(r1){ r1.setAttribute("stop-color",o.robe1); r2.setAttribute("stop-color",o.robe2); }
+  document.querySelectorAll(".outfitTrim").forEach(function(el){ el.setAttribute("fill",o.trim); });
+  var belt=$("mainBelt"); if(belt) belt.setAttribute("fill",o.belt);
+  var cape=$("mainCape"); if(cape){ cape.setAttribute("fill",o.cape); cape.setAttribute("opacity",tier>=4?0.92:0); }
+  var show=function(id,on){ var el=$(id); if(el) el.setAttribute("opacity",on?1:0); };
+  show("accBelt",tier>=1); show("accGold",tier>=2); show("accHalo",tier>=3);
+  show("accOrnate",tier>=4); show("accImperial",tier>=6);
+  show("mainOrb",tier>=2); show("mainOrbCore",tier>=2);
+  show("pathAccJian",S.branch==="jian"); show("pathAccDan",S.branch==="dan");
+  show("pathAccTi",S.branch==="ti"); show("pathAccFu",S.branch==="fu");
+  /* portrait icon follows outfit + path accent */
+  var pr=$("portRobe"); if(pr) pr.setAttribute("fill",o.robe2);
+  var pt=$("portTrim"),pt2=$("portTrim2");
+  if(pt){ pt.setAttribute("fill",o.trim); pt2.setAttribute("fill",o.trim); }
+  var pa=$("portAccent"); if(pa) pa.setAttribute("fill",S.branch?BRANCHES[S.branch].accent:o.trim);
+  /* companions appear progressively; locked ones are faint silhouettes */
+  var map={teacher:"compTeacher",partner:"compPartner",kid:"compKid",friend:"compFriend"};
+  Object.keys(map).forEach(function(key){
+    var el=$(map[key]); if(!el) return;
+    var got=hasCompanion(key);
+    el.style.opacity=got?"1":"0.34";
+    el.style.filter=got?"":"grayscale(1)";
+    var label=$(key+"Label");
+    if(label) label.textContent=got?companionName(key):COMPANIONS[key].rel+" · "+REALMS[Math.floor(COMPANIONS[key].stage/4)]+"後";
+    el.setAttribute("aria-label",got?companionName(key):COMPANIONS[key].unlock);
+  });
+  if(hasCompanion("teacher")&&!S.seenTeacher){
+    S.seenTeacher=true; save();
+    setTimeout(function(){ toast("<b>拜師成功</b> · "+companionName("teacher")+" 企喺你身邊，撳佢可以護法同攞秘境令牌",5600); },600);
+  }
 }
 function fitScene(){
   var r=sceneWrap.getBoundingClientRect();
@@ -1169,19 +1568,23 @@ function goalHTML(){
   if(S.stage>=MAX_STAGE)
     return "<b>目標</b> 大乘圓滿 — 按「飛升轉世」開啟下一世，永久收益提升";
   var req=reqFor(S.stage);
+  if(Date.now()<S.injuryUntil)
+    return "<b>經脈受損</b> 修煉速度下降，餘 "+fmtDur((S.injuryUntil-Date.now())/1000)+" — 到「丹藥」服療傷丹可即時治癒";
   if(S.qi>=req)
-    return "<b>目標</b> 靈氣已滿，按「"+(isMajorBreak()?"渡劫":"突破")+"」晉升 "+realmLabel(S.stage+1);
+    return "<b>目標</b> 修為已滿，「"+(isMajorBreak()?"渡劫":"突破")+"」成功率約 "+breakChance({}).total+"% — 食丹、搵人護法可再提升";
   if(S.stage>=4&&!S.branch)
     return "<b>目標</b> 到「功法」擇一門本命之道（劍／丹／體／符，只揀一次）";
   if(S.fac.furnace<=0&&S.stone>=FACILITIES.furnace.base)
     return "<b>目標</b> 到「洞府」築煉丹爐，靈草即可煉丹";
   if(questClaimable())
     return "<b>目標</b> 「修行」有日課完成，可領靈石獎勵";
+  if(S.stage>=4&&raidTokenCount()>0&&S.raidRuns===0)
+    return "<b>目標</b> 師父已俾秘境令牌 — 到「歷練」入秘境拎永久法寶";
   if(S.breaks===0)
-    return "<b>目標</b> 點「吐納」或修士積靈氣，滿 "+fmt(req)+" 即可突破 "
-      +"<span class='eta'>· 約 "+fmtDur((req-S.qi)/qiRate())+"</span>";
-  return "<b>目標</b> 積靈氣突破至 "+realmLabel(S.stage+1)
-    +" <span class='eta'>· 約 "+fmtDur((req-S.qi)/qiRate())+"（掛機亦可）</span>";
+    return "<b>目標</b> 點「吐納」或修士積修為，唔使積滿都可搏突破（成功率隨修為上升）"
+      +"<span class='eta'> · 積滿約 "+fmtDur((req-S.qi)/qiRate())+"</span>";
+  return "<b>目標</b> 積修為突破至 "+realmLabel(S.stage+1)+"（現成功率約 "+breakChance({}).total+"%）"
+    +" <span class='eta'>· 積滿約 "+fmtDur((req-S.qi)/qiRate())+"（掛機亦可）</span>";
 }
 
 /* ----- render ----- */
@@ -1197,6 +1600,8 @@ function render(){
   $("tunaGain").textContent="+"+fmt(clickGain())+" 靈氣";
   $("prestigeTag").textContent=S.prestige>0?"第 "+(S.prestige+1)+" 世 · 收益 ×"+prestigeMult().toFixed(2):"";
 
+  var inj=Date.now()<S.injuryUntil;
+  $("injuryTag").textContent=inj?"經脈受損 "+fmtDur((S.injuryUntil-Date.now())/1000):"";
   $("realmName").textContent=REALMS[Math.floor(S.stage/4)];
   $("realmStage").textContent=STAGES[S.stage%4];
   var btn=$("breakBtn");
@@ -1207,13 +1612,15 @@ function render(){
     $("progEta").textContent="下一世永久收益 ×"+(prestigeMult()*1.35).toFixed(2);
   }else{
     var req=reqFor(S.stage), pct=Math.min(100,S.qi/req*100);
-    btn.textContent=isMajorBreak()?"渡劫":"突破";
-    btn.disabled=S.qi<req;
-    btn.classList.toggle("ready",S.qi>=req);
+    var chance=breakChance({}).total;
+    btn.textContent=(isMajorBreak()?"渡劫":"突破")+" · "+chance+"%";
+    btn.disabled=S.qi<req*0.1;
+    btn.classList.toggle("ready",chance>=70);
     $("progressFill").style.width=pct+"%";
-    $("progNums").textContent=fmt(Math.min(S.qi,req))+" / "+fmt(req)+"（"+pct.toFixed(1)+"%）";
-    $("progEta").textContent=S.qi>=req?"靈氣已滿，可"+(isMajorBreak()?"渡劫":"突破")
-      :"距"+(isMajorBreak()?"渡劫":"突破")+"約 "+fmtDur((req-S.qi)/qiRate());
+    $("progNums").textContent="修為 "+fmt(Math.min(S.qi,req))+" / "+fmt(req)+"（"+pct.toFixed(1)+"%）· "+OUTFITS[realmTier()].label;
+    $("progEta").textContent=S.qi>=req?"修為已滿，成功率 "+chance+"%（唔係 100%，食丹護法可提升）"
+      :S.qi>=req*0.1?"而家可搏一搏（"+chance+"%），積滿成功率更高"
+      :"修為達 10% 即可嘗試突破，積滿約 "+fmtDur((req-S.qi)/qiRate());
   }
   $("progRate").textContent="每息 +"+fmtRate(qiRate())+" 靈氣"+(boostMult()>1?"（潮汐 ×2）":"");
 
@@ -1226,7 +1633,9 @@ function render(){
 
   var badge=questClaimable()||S.stage>=MAX_STAGE;
   document.querySelectorAll(".barBtn").forEach(function(b){
-    if(b.getAttribute("data-panel")==="xiuxing") b.classList.toggle("hasBadge",badge);
+    var pn=b.getAttribute("data-panel");
+    if(pn==="xiuxing") b.classList.toggle("hasBadge",badge);
+    if(pn==="lilian") b.classList.toggle("hasBadge",S.stage>=4&&raidTokenCount()>0);
   });
 
   if(openPanel){
@@ -1238,7 +1647,11 @@ function render(){
       +"|"+S.questIds.join(",")+"|"+S.questClaimed.join(",")
       +"|"+S.questIds.map(function(id){return Math.floor(S.questProg[id]||0);}).join(",")
       +"|"+Math.floor(Math.max(0,(S.boostUntil-Date.now())/1000)/5)
-      +"|"+S.stage;
+      +"|"+S.stage+"|"+S.pillStock.break+","+S.pillStock.humai+","+S.pillStock.heal
+      +"|"+S.artifacts.length+"|"+raidTokenCount()+"|"+S.raidWins
+      +"|"+Math.floor(S.qi/Math.max(1,reqFor(S.stage))*20)
+      +"|"+(Date.now()<S.injuryUntil?1:0)+"|"+S.helpBuff+"|"+S.hardTrain
+      +"|"+Math.floor(S.herb);
     if(sig!==render._panelSig){ render._panelSig=sig; renderPanel(openPanel,true); }
   }
 }
@@ -1305,8 +1718,8 @@ function renderPanel(name,keepScroll){
     var unlocked=S.stage>=4;
     html+='<p class="hint" style="margin:0 0 10px">'
       +(S.branch?"已擇 <b>"+BRANCHES[S.branch].name+"</b> 為本命之道，飛升轉世亦不更改。"
-        :unlocked?"築基已成，可擇一門本命之道（永久，只揀一次）："
-        :"築基之後，可擇劍／丹／體／符一門為本命之道。")+"</p>"
+        :unlocked?"築基已成，可擇一門本命之道（永久，只揀一次；師父專長、秘境獎勵、衣著配飾都會跟路線變）："
+        :"築基之後，可擇劍／丹／體／符一門為本命之道，師父同秘境獎勵都會跟住變。")+"</p>"
       +'<div class="branchRow">'
       +Object.keys(BRANCHES).map(function(k){
           var b=BRANCHES[k], chosen=S.branch===k;
@@ -1331,19 +1744,73 @@ function renderPanel(name,keepScroll){
   }
   else if(name==="danyao"){
     var remain=Math.max(0,(S.boostUntil-Date.now())/1000);
+    var injRemain=Math.max(0,(S.injuryUntil-Date.now())/1000);
     html='<div class="panelHead"><h2>丹藥</h2><span class="sealSm">服丹</span>'
-      +'<button class="closeBtn" data-close>收起</button></div><div class="cardRow">';
-    html+=cardHTML("聚靈丹",null,
-      ["服下引動靈氣潮汐：打坐與吐納收益 ×2，持續 2 分鐘（可疊加時間）。",
+      +'<button class="closeBtn" data-close>收起</button></div>'
+      +'<p class="hint" style="margin:0 0 12px">唔同丹唔同用：聚氣丹催潮汐兼加突破率，境界丹大幅加突破率，護脈丹保命，療傷丹治經脈受損。'
+      +(S.branch==="dan"?"丹修藥力 ×1.5，煉丹成本亦平啲。":"")+'</p><div class="cardRow">';
+    html+=cardHTML("聚氣丹",null,
+      ["服下引動靈氣潮汐：打坐與吐納收益 ×2，持續 2 分鐘（可疊加）。突破時服亦可 +" +(S.branch==="dan"?6:4)+"% 成功率。",
        '<span class="now">持有 '+fmt(S.pill)+' 枚'+(remain>0?" · 潮汐餘 "+fmtDur(remain):"")+"</span>"],
       "服丹 · 靈氣潮汐 ×2",'data-use-pill',S.pill<1);
-    html+='<div class="card"><h3>出售丹藥</h3>'
-      +"<p>將丹藥售予山下坊市，換取靈石升級洞府與功法。</p>"
+    ["break","humai","heal"].forEach(function(key){
+      var c=pillCost(key);
+      html+=cardHTML(PILLS[key].name(),null,
+        [PILLS[key].desc,
+         '<span class="now">持有 '+S.pillStock[key]+' 枚</span>'],
+        "煉製 · "+fmt(c.stone)+" 靈石 + "+fmt(c.herb)+" 靈草",
+        'data-craft-pill="'+key+'"',S.stone<c.stone||S.herb<c.herb);
+    });
+    if(injRemain>0){
+      html+=cardHTML("經脈受損",null,
+        ["修煉速度下降，餘 "+fmtDur(injRemain)+"。服療傷丹即時治癒（持有 "+S.pillStock.heal+" 枚）。"],
+        "服療傷丹治癒",'data-use-heal',S.pillStock.heal<1);
+    }
+    html+='<div class="card"><h3>出售聚氣丹</h3>'
+      +"<p>將聚氣丹售予山下坊市，換取靈石。</p>"
       +'<p><span class="now">現價 '+fmt(pillPrice())+" 靈石／枚</span></p>"
       +'<button class="buyBtn" data-sell-pill="1"'+(S.pill<1?" disabled":"")+">出售一枚 · +"+fmt(pillPrice())+" 靈石</button>"
       +'<button class="buyBtn" data-sell-pill="10"'+(S.pill<1?" disabled":"")+">出售十枚 · +"+fmt(pillPrice()*Math.min(10,Math.floor(S.pill)))+" 靈石</button>"
       +"</div>";
-    html+='</div><p class="hint">丹藥由煉丹爐以靈草煉製；靈草來自靈田。離線期間丹爐亦會照常煉丹。</p>';
+    html+='</div><p class="hint">聚氣丹由煉丹爐以靈草自動煉製；境界丹／護脈丹／療傷丹喺度以靈石＋靈草煉製，成本隨境界上升。離線期間丹爐照常煉丹。</p>';
+  }
+  else if(name==="lilian"){
+    var tokens=raidTokenCount();
+    html='<div class="panelHead"><h2>歷練</h2><span class="sealSm">秘境</span>'
+      +'<button class="closeBtn" data-close>收起</button></div>';
+    if(S.stage<4){
+      html+='<p class="hint" style="margin:0">築基拜師之後，師父會俾秘境令牌你外出歷練：入秘境打墨獸，拎永久法寶（打坐速度同突破成功率永久提升）、丹藥同靈石。現為 '+realmLabel(S.stage)+'，先突破到築基。</p>';
+    }else{
+      html+='<p class="hint" style="margin:0 0 12px">'+companionName("teacher")
+        +' 俾咗秘境令牌你：持有 <b>'+tokens+' / 3</b> 塊（每 15 分鐘回復一塊，好友陸青雲亦會送）。'
+        +(S.branch?"你係"+BRANCHES[S.branch].name+"，秘境獎勵以"+BRANCHES[S.branch].raidLoot+"為主。":"未擇本命之道，秘境掉通用靈脈法寶；到「功法」擇道後獎勵跟路線變。")
+        +' 已歷練 '+S.raidRuns+' 次，通關 '+S.raidWins+' 次。</p><div class="cardRow">';
+      RAID_TIERS.forEach(function(tier,i){
+        var locked=S.stage<tier.stage;
+        html+=cardHTML(tier.name,null,
+          ["守關獸："+tier.foes.join("、")+"。共 "+(3+Math.min(2,i))+" 關，自動應戰，可進攻／服丹回血／撤退保戰利品。",
+           '<span class="now">'+(locked?"需 "+realmLabel(tier.stage)+" 先入得":"可入 · 耗令牌 1 塊")+"</span>",
+           '<span class="roi">通關有機會得永久法寶（首通必得）</span>'],
+          locked?"境界未夠":"入秘境 · 令牌 ×1",
+          'data-raid-start="'+i+'"',locked||tokens<1);
+      });
+      html+="</div>";
+    }
+    html+='<div class="panelSec">身邊同伴<span class="sealSm">人脈</span></div>'
+      +'<p class="hint" style="margin:0 0 10px">境界越高，身邊人越多。撳場景入面嘅同伴可以傾偈同請佢哋幫手（護法／送靈草／送令牌，各有冷卻）。</p>'
+      +'<div class="collGrid">'
+      +Object.keys(COMPANIONS).map(function(k){
+          var got=hasCompanion(k);
+          return '<div class="collItem'+(got?"":" locked")+'"><div class="glyph">'+COMPANIONS[k].rel.charAt(0)+"</div>"
+            +"<div><b>"+(got?companionName(k):COMPANIONS[k].rel+" · 未遇")+"</b><span>"
+            +(got?COMPANIONS[k].line:COMPANIONS[k].unlock)+"</span></div></div>";
+        }).join("")+"</div>";
+    if(S.artifacts.length){
+      html+='<div class="panelSec">永久法寶<span class="sealSm">'+S.artifacts.length+'</span></div><div class="collGrid">'
+        +S.artifacts.map(function(id){ var a=artifactById(id);
+            return '<div class="collItem"><div class="glyph">'+a.glyph+"</div><div><b>"+a.name+"</b><span>"+a.desc+"</span></div></div>";
+          }).join("")+"</div>";
+    }
   }
   else if(name==="xiuxing"){
     ensureQuests();
@@ -1370,7 +1837,7 @@ function renderPanel(name,keepScroll){
         }).join("")+"</div>";
     html+='<div class="panelSec">飛升轉世<span class="sealSm">第 '+(S.prestige+1)+' 世</span></div>'
       +'<div class="setRow"><span class="lbl">轉世</span>'
-      +'<span class="desc">大乘圓滿後可飛升轉世：境界、設施、功法與資源重置，但保留圖鑑、成就印與本命之道，'
+      +'<span class="desc">大乘圓滿後可飛升轉世：境界、設施、功法與資源重置，但保留圖鑑、成就印、永久法寶與本命之道，'
       +"且每世永久收益 ×1.35（現 ×"+prestigeMult().toFixed(2)
       +(S.stage>=MAX_STAGE?"，轉世後 ×"+(prestigeMult()*1.35).toFixed(2):"")+"）。"
       +(S.stage>=MAX_STAGE?"":"現為 "+realmLabel(S.stage)+"，未至大乘圓滿。")+"</span>"
@@ -1385,11 +1852,21 @@ function renderPanel(name,keepScroll){
           var c=COLLECTION[k], got=S.collection.indexOf(k)>=0;
           return '<div class="collItem'+(got?"":" locked")+'"><div class="glyph">'+(got?c.glyph:"？")+"</div>"
             +"<div><b>"+(got?c.name:"未遇")+"</b><span>"+(got?c.desc:"奇遇之中或可得之")+"</span></div></div>";
-        }).join("")+"</div>";
+        }).join("")+"</div>"
+      +'<div class="panelSec">本命之道<span class="sealSm">路線</span></div>'
+      +'<table class="pathTable"><tr><th>路線</th><th>加成</th><th>師父</th><th>秘境獎勵</th></tr>'
+      +Object.keys(BRANCHES).map(function(k){ var b=BRANCHES[k];
+          return "<tr><td><b>"+b.name+"</b>"+(S.branch===k?"（本命）":"")+"</td><td>"+b.desc+"</td><td>"+b.teacher+"</td><td>"+b.raidLoot+"</td></tr>";
+        }).join("")+"</table>"
+      +'<div class="panelSec">永久法寶<span class="sealSm">'+S.artifacts.length+'</span></div>'
+      +(S.artifacts.length?'<div class="collGrid">'+S.artifacts.map(function(id){ var a=artifactById(id);
+          return '<div class="collItem"><div class="glyph">'+a.glyph+"</div><div><b>"+a.name+"</b><span>"+a.desc+"</span></div></div>";
+        }).join("")+"</div>"
+        :'<p class="hint">未有法寶。築基拜師後到「歷練」入秘境，通關可得永久法寶，打坐速度同突破成功率永久提升。</p>');
   }
   else if(name==="shezhi"){
     var audioLabel=audioState==="on"?"開啟中":audioState==="pending"?"待互動開啟":"已關閉";
-    html='<div class="panelHead"><h2>設定</h2><span class="sealSm">v3</span>'
+    html='<div class="panelHead"><h2>設定</h2><span class="sealSm">v4</span>'
       +'<button class="closeBtn" data-close>收起</button></div>'
       +'<div class="setRow"><span class="lbl">環境音</span>'
       +'<span class="desc">古琴散音＋山風流水，程式即時生成，唔搶注意力。預設關閉；'
@@ -1408,7 +1885,14 @@ function renderPanel(name,keepScroll){
       +'<textarea id="saveCode" aria-label="存檔碼" placeholder="匯出後存檔碼會顯示喺度；匯入時將存檔碼貼入再按「匯入」"></textarea></div>'
       +'<div class="setRow"><span class="lbl">桌面版</span>'
       +'<span class="desc">桌面 EXE 版係螢幕底邊透明橫帶：置頂、滑鼠穿透、系統匣控制。下載同安裝步驟見專案 README；網頁版玩法完全相同。</span></div>'
-      +'<p class="hint">修仙掛機 v3 — 日夜跟真實時鐘，四季天氣流轉；奇遇偶至，唔理亦無礙。冇失敗、唔催促，望住佢慢慢修就好。</p>';
+      +'<div class="panelSec">玩法說明<span class="sealSm">v4</span></div>'
+      +'<p class="hint" style="margin:0">主角正面打坐，衣著隨境界改變（素白道袍→青藍鑲邊→金縷丹袍→紫氣元嬰袍→雲紋袍→帝金袍）；'
+      +"築基有師父、金丹有道侶、元嬰有徒弟、化神有好友，逐個企喺身邊，撳佢哋可護法或攞嘢。<br>"
+      +"突破冇 100%：成功率隨修為進度上升，未積滿都可搏；食境界丹／聚氣丹、搵人護法、額外苦修都加成功率（上限 95%）。"
+      +"失敗損失部分修為兼經脈受損，但唔跌境界、唔清存檔。<br>"
+      +"奇遇約八成吉、兩成凶（符修凶率 12%），唔想冒險可婉拒。築基後師父俾令牌入秘境歷練，通關得永久法寶。"
+      +"劍／丹／體／符四條路線嘅加成、師父專長同秘境獎勵全部唔同，詳見「圖鑑」路線表。</p>"
+      +'<p class="hint">修仙掛機 v4 — 日夜跟真實時鐘，四季天氣流轉。慢慢修，唔催促。</p>';
   }
   panel.innerHTML=html;
   if(keepScroll) panel.scrollTop=scroll;
@@ -1460,6 +1944,18 @@ panel.addEventListener("click",function(e){
       S.questClaimed.push(questId); S.stone+=questReward(); save();
       toast("日課 <b>"+QUESTS[questId].name+"</b> 完成，靈石 +"+fmt(questReward())); render(); }
     return; }
+  var craft=t.getAttribute("data-craft-pill");
+  if(craft){ var pc=pillCost(craft);
+    if(S.stone>=pc.stone&&S.herb>=pc.herb){
+      S.stone-=pc.stone; S.herb-=pc.herb; S.pillStock[craft]++;
+      save(); toast("煉成 <b>"+PILLS[craft].name()+"</b>（持有 "+S.pillStock[craft]+"）"); render();
+    }
+    return; }
+  if(t.hasAttribute("data-use-heal")&&S.pillStock.heal>=1){
+    S.pillStock.heal--; S.injuryUntil=0; S.injuryLevel=0;
+    save(); toast("<b>療傷丹</b> 服下，經脈痊癒，修煉速度回復"); render(); return; }
+  var raidTier=t.getAttribute("data-raid-start");
+  if(raidTier!==null){ setPanel(null); startRaid(+raidTier); return; }
   if(t.hasAttribute("data-toggle-audio")){
     if(audioState==="on"){ S.audioOn=false; setAudio(false); }
     else{ S.audioOn=true; setAudio(true); }
@@ -1467,7 +1963,7 @@ panel.addEventListener("click",function(e){
   var br=t.getAttribute("data-branch");
   if(br&&!S.branch&&S.stage>=4){
     S.branch=br; save(); applyFacilityVisuals();
-    toast("擇道 <b>"+BRANCHES[br].name+"</b>，本命既定",4200); render(); return; }
+    toast("擇道 <b>"+BRANCHES[br].name+"</b>，本命既定 — 師父係"+BRANCHES[br].teacher+"，秘境獎勵跟路線變",5200); render(); return; }
   if(t.hasAttribute("data-export")){
     var ta=$("saveCode"); ta.value=exportCode(); ta.select();
     if(navigator.clipboard&&navigator.clipboard.writeText)
@@ -1513,10 +2009,10 @@ var combo=0,comboExpireAt=0;
 function doTuna(x,y){
   var now=Date.now();
   combo=(now<comboExpireAt)?combo+1:1;
-  comboExpireAt=now+2600;
+  comboExpireAt=now+(S.branch==="ti"?4200:2600);
   if(combo>S.bestCombo) S.bestCombo=combo;
-  var comboMult=1+Math.min(combo,50)*0.01;
-  var crit=Math.random()<0.08;
+  var comboMult=1+Math.min(combo,50)*(S.branch==="ti"?0.02:0.01);
+  var crit=Math.random()<critChance();
   var g=clickGain()*comboMult*(crit?5:1); S.qi+=g; S.clicks++;
   bumpQuest("click",1);
   if(window.__fxBurst&&!reduced) window.__fxBurst(x,y,crit?26:10);
@@ -1536,7 +2032,8 @@ function doTuna(x,y){
   var tag=$("comboTag");
   if(combo>=3){
     tag.classList.add("on");
-    $("comboText").textContent="連擊 ×"+combo+"（+"+Math.min(combo,50)+"%）";
+    $("comboText").textContent="連擊 ×"+combo+"（+"+Math.min(combo,50)*(S.branch==="ti"?2:1)+"%）"
+      +(frenzyMult()>1?" · 狂潮 ×3":"");
   }
   checkAchievements();
   render();
@@ -1555,6 +2052,56 @@ $("cultHit").addEventListener("keydown",function(e){
   }
 });
 
+/* ----- companions: click for dialogue + help ----- */
+function companionHelp(key){
+  if(!hasCompanion(key)){
+    toast("<b>"+COMPANIONS[key].rel+"</b> · "+COMPANIONS[key].unlock+"，到時佢會企喺你身邊",4200);
+    return;
+  }
+  var now=Date.now(), readyAt=S.helpReady[key]||0;
+  var name=companionName(key);
+  if(key==="kid"){
+    if(now<readyAt){ toast("<b>"+name+"</b>：「師父，我去採靈草，陣間返！」（冷卻 "+fmtDur((readyAt-now)/1000)+"）"); return; }
+    S.helpReady[key]=now+20*60000;
+    var herbGift=Math.round(10+herbRate()*120); S.herb+=herbGift;
+    save(); toast("<b>"+name+"</b>：「"+COMPANIONS.kid.line+"」靈草 +"+fmt(herbGift),4600); render(); return;
+  }
+  if(key==="friend"){
+    if(now<readyAt){ toast("<b>"+name+"</b>：「"+COMPANIONS.friend.line+"」（冷卻 "+fmtDur((readyAt-now)/1000)+"）"); return; }
+    S.helpReady[key]=now+30*60000;
+    if(raidTokenCount()<3){ S.raidTokens++; save();
+      toast("<b>"+name+"</b> 塞咗塊秘境令牌俾你：「一齊去闖！」令牌 +1",4600); }
+    else { var g=stoneBonus(2); save();
+      toast("<b>"+name+"</b>：「令牌夠啦，呢啲靈石拎去用。」靈石 +"+fmt(g),4600); }
+    render(); return;
+  }
+  /* teacher / partner: 護法 buff for next breakthrough */
+  if(now<readyAt){
+    toast("<b>"+name+"</b> 護法冷卻中，餘 "+fmtDur((readyAt-now)/1000)
+      +(S.helpBuff>0?"（現有護法 +"+S.helpBuff+"%）":""),4200);
+    return;
+  }
+  S.helpReady[key]=now+(key==="teacher"?30:45)*60000;
+  if(key==="teacher"&&S.branch==="ti"){
+    S.frenzyUntil=now+60000;
+    S.helpBuff=Math.max(S.helpBuff,4); S.helpSource=name;
+    save(); toast("<b>"+name+"</b> 一掌拍你背脊：「撳！」吐納狂潮 ×3 一分鐘，兼護法 +4%",5200);
+  }else{
+    var amt=key==="teacher"?8:6;
+    S.helpBuff=Math.max(S.helpBuff,amt); S.helpSource=name;
+    var line=key==="teacher"&&S.branch?BRANCHES[S.branch].teacherLine:COMPANIONS[key].line;
+    save(); toast("<b>"+name+"</b>：「"+line+"」護法生效，下次突破 +"+S.helpBuff+"%",5200);
+  }
+  render();
+}
+document.querySelectorAll(".companion").forEach(function(el){
+  var key=el.getAttribute("data-comp");
+  el.addEventListener("click",function(){ companionHelp(key); });
+  el.addEventListener("keydown",function(e){
+    if(e.key==="Enter"||e.key===" "){ e.preventDefault(); companionHelp(key); }
+  });
+});
+
 /* ----- breakthrough / prestige ----- */
 function petalBurst(n){
   if(reduced) return;
@@ -1571,36 +2118,150 @@ function petalBurst(n){
     (function(el){ setTimeout(function(){el.remove();},3800); })(p);
   }
 }
-$("breakBtn").addEventListener("click",function(){
+/* ----- breakthrough with real success % (v4) ----- */
+function breakChance(opts){
+  opts=opts||{};
+  var req=reqFor(S.stage), prog=Math.min(1,S.qi/req);
+  var major=isMajorBreak();
+  var baseFull=Math.max(35,Math.min(86,86-S.stage*2.2-(major?6:0)));
+  var scaled=baseFull*(0.15+0.85*prog*prog);
+  var parts=[["基礎成功率（"+realmLabel(S.stage)+"）",Math.round(baseFull)],
+             ["修為進度 "+Math.round(prog*100)+"%（未積滿要扣）",-Math.round(baseFull-scaled)]];
+  var total=scaled;
+  if(opts.useBreakPill){ var bp=S.branch==="dan"?18:12; parts.push([breakPillName()+(S.branch==="dan"?"（丹修藥力 ×1.5）":""),bp]); total+=bp; }
+  if(opts.useJuqi){ var jp=S.branch==="dan"?6:4; parts.push(["聚氣丹",jp]); total+=jp; }
+  if(S.helpBuff>0){ parts.push(["護法（"+S.helpSource+"）",S.helpBuff]); total+=S.helpBuff; }
+  if(S.hardTrain>0){ parts.push(["額外苦修 ×"+S.hardTrain,S.hardTrain*2]); total+=S.hardTrain*2; }
+  var art=artifactSum("chance");
+  if(art>0){ parts.push(["法寶加持",art]); total+=art; }
+  if(S.branch==="dan"){ parts.push(["丹修本命",5]); total+=5; }
+  if(Date.now()<S.injuryUntil){ parts.push(["經脈受損",-10]); total-=10; }
+  total=Math.max(3,Math.min(95,Math.round(total)));
+  return {total:total,parts:parts,prog:prog,major:major,req:req};
+}
+var breakOpts={useBreakPill:false,useJuqi:false,useHumai:false};
+function openBreakDialog(){
   if(S.stage>=MAX_STAGE){ setPanel("xiuxing"); return; }
   var req=reqFor(S.stage);
-  if(S.qi<req) return;
-  var major=isMajorBreak();
-  S.qi-=req; S.stage++; S.breaks++;
-  bumpQuest("break",1);
-  var reward=breakReward(S.stage); S.stone+=reward;
-  save(true); render(); applyFacilityVisuals();
-  showSplash(major?"渡劫成功":"突破",realmLabel(S.stage));
-  if(major) tribulationFX();
-  var pillar=$("pillar");
-  pillar.classList.remove("on"); void pillar.offsetWidth; pillar.classList.add("on");
-  petalBurst(26);
-  toast((major?"<b>渡劫成功</b>":"<b>突破</b>")+" · "+realmLabel(S.stage)
-    +"，靈石 +"+fmt(reward),4200);
-  checkAchievements();
+  if(S.qi<req*0.1){ toast("修為未夠一成，先吐納積修為再搏"); return; }
+  breakOpts={useBreakPill:S.pillStock.break>0,useJuqi:false,useHumai:S.pillStock.humai>0};
+  renderBreakDialog();
+  $("breakModal").classList.add("show");
+}
+function closeBreakDialog(){ $("breakModal").classList.remove("show"); }
+function renderBreakDialog(){
+  var c=breakChance(breakOpts), major=c.major;
+  var hardCost=Math.round(c.req*0.06);
+  var html="<h2>"+(major?"渡劫":"突破")+" · "+realmLabel(S.stage)+" → "+realmLabel(S.stage+1)
+    +'<span class="sealSm">成功率</span></h2>'
+    +"<p>修仙冇 100% 保證。修為積得越滿成功率越高；未積滿都可以搏，風險自負。食丹、搵師父道侶護法、額外苦修都可以推高成功率（上限 95%）。</p>"
+    +'<div class="chanceBig">'+c.total+'<small>% 成功</small></div>'
+    +'<div class="chanceTrack"><div class="chanceFill" style="width:'+c.total+'%"></div></div>'
+    +c.parts.map(function(pt){
+        return '<div class="bdRow"><span>'+pt[0]+'</span><b class="'+(pt[1]>=0?"pos":"neg")+'">'
+          +(pt[1]>=0?"+":"")+pt[1]+"%</b></div>";
+      }).join("")
+    +'<div class="optRow"><div class="grow">'+breakPillName()+'（持有 '+S.pillStock.break+'）'
+    +"<small>成功率 +"+(S.branch==="dan"?18:12)+"%，突破時消耗；冇丹可到「丹藥」煉製</small></div>"
+    +'<button class="togBtn'+(breakOpts.useBreakPill?" on":"")+'" data-break-opt="useBreakPill"'
+    +(S.pillStock.break<1?" disabled":"")+">"+(breakOpts.useBreakPill?"服用":"唔服")+"</button></div>"
+    +'<div class="optRow"><div class="grow">聚氣丹（持有 '+fmt(S.pill)+'）'
+    +"<small>成功率 +"+(S.branch==="dan"?6:4)+"%，突破時消耗</small></div>"
+    +'<button class="togBtn'+(breakOpts.useJuqi?" on":"")+'" data-break-opt="useJuqi"'
+    +(S.pill<1?" disabled":"")+">"+(breakOpts.useJuqi?"服用":"唔服")+"</button></div>"
+    +'<div class="optRow"><div class="grow">護脈丹（持有 '+S.pillStock.humai+'）'
+    +"<small>唔加成功率，但失敗時修為損失減半、受傷減輕</small></div>"
+    +'<button class="togBtn'+(breakOpts.useHumai?" on":"")+'" data-break-opt="useHumai"'
+    +(S.pillStock.humai<1?" disabled":"")+">"+(breakOpts.useHumai?"服用":"唔服")+"</button></div>"
+    +'<div class="optRow"><div class="grow">額外苦修（已苦修 '+S.hardTrain+' / 5 次，+'+(S.hardTrain*2)+'%）'
+    +"<small>每次耗修為 "+fmt(hardCost)+"（6%），成功率 +2%，突破後重置</small></div>"
+    +'<button class="togBtn" data-hard-train'+((S.hardTrain>=5||S.qi<hardCost+ c.req*0.1)?" disabled":"")+">苦修一次</button></div>"
+    +'<div class="optRow"><div class="grow">同伴護法'
+    +"<small>"+(S.helpBuff>0?S.helpSource+" 護法中，成功率 +"+S.helpBuff+"%"
+        :hasCompanion("teacher")?"撳場景入面嘅師父／道侶請佢哋護法（有冷卻）":"築基拜師後，師父可為你護法")+"</small></div></div>"
+    +'<div class="riskNote">失敗代價：損失現有修為 '+(breakOpts.useHumai?"20%":"40%")
+    +"，經脈受損（修煉速度 "+(breakOpts.useHumai?"-15% 5 分鐘":"-30% 10 分鐘")
+    +"，可服療傷丹治癒），所服丹藥消耗。<b>唔會跌境界、唔會清存檔。</b>成功獎勵靈石 "
+    +fmt(breakReward(S.stage+1))+"，衣著同身邊同伴亦會隨境界改變。</div>"
+    +'<div class="modalBtns"><button class="ghost" data-break-cancel>再修煉下先</button>'
+    +'<button class="go" data-break-go>'+(major?"渡劫":"突破")+" · "+c.total+"%</button></div>";
+  $("breakModalBody").innerHTML=html;
+}
+$("breakModalBody").addEventListener("click",function(e){
+  var t=e.target.closest("button"); if(!t||t.disabled) return;
+  var opt=t.getAttribute("data-break-opt");
+  if(opt){ breakOpts[opt]=!breakOpts[opt]; renderBreakDialog(); return; }
+  if(t.hasAttribute("data-hard-train")){
+    var cost=Math.round(reqFor(S.stage)*0.06);
+    if(S.hardTrain<5&&S.qi>=cost+reqFor(S.stage)*0.1){
+      S.qi-=cost; S.hardTrain++; save(); renderBreakDialog(); render();
+      toast("<b>苦修</b> · 成功率 +2%（共 +"+(S.hardTrain*2)+"%）");
+    }
+    return;
+  }
+  if(t.hasAttribute("data-break-cancel")){ closeBreakDialog(); return; }
+  if(t.hasAttribute("data-break-go")){ attemptBreakthrough(); }
 });
+$("breakModal").addEventListener("click",function(e){ if(e.target===this) closeBreakDialog(); });
+function attemptBreakthrough(forceRoll){
+  var c=breakChance(breakOpts), major=c.major, req=c.req;
+  if(breakOpts.useBreakPill&&S.pillStock.break>0) S.pillStock.break--;
+  if(breakOpts.useJuqi&&S.pill>=1) S.pill--;
+  var humai=breakOpts.useHumai&&S.pillStock.humai>0;
+  if(humai) S.pillStock.humai--;
+  S.helpBuff=0; S.helpSource=""; S.hardTrain=0;
+  closeBreakDialog();
+  var roll=(typeof forceRoll==="number")?forceRoll:Math.random()*100;
+  if(roll<c.total){
+    S.qi=S.qi>=req?S.qi-req:S.qi*0.15;
+    var beforeTier=realmTier();
+    S.stage++; S.breaks++;
+    bumpQuest("break",1);
+    var reward=breakReward(S.stage); S.stone+=reward;
+    save(true); render(); applyFacilityVisuals();
+    showSplash(major?"渡劫成功":"突破成功",realmLabel(S.stage));
+    if(major) tribulationFX();
+    var pillar=$("pillar");
+    pillar.classList.remove("on"); void pillar.offsetWidth; pillar.classList.add("on");
+    petalBurst(26);
+    var extra="";
+    if(realmTier()>beforeTier) extra="，換上「"+OUTFITS[realmTier()].label+"」";
+    Object.keys(COMPANIONS).forEach(function(k){
+      if(S.stage===COMPANIONS[k].stage) extra+="，"+companionName(k)+" 嚟到你身邊";
+    });
+    toast((major?"<b>渡劫成功</b>":"<b>突破成功</b>")+"（"+c.total+"%）· "+realmLabel(S.stage)
+      +"，靈石 +"+fmt(reward)+extra,5200);
+    checkAchievements();
+    return true;
+  }
+  /* failure: lose part of current cultivation + injury, never realm */
+  var losePct=humai?0.2:0.4, lost=S.qi*losePct;
+  S.qi-=lost; S.breakFails++;
+  S.injuryUntil=Date.now()+(humai?5:10)*60000;
+  S.injuryLevel=humai?2:1;
+  bumpQuest("break",1);
+  save(true); render(); applyFacilityVisuals();
+  var dark=$("tribDark"); dark.classList.add("on");
+  setTimeout(function(){ dark.classList.remove("on"); },1400);
+  showSplash("突破失敗","經脈受損");
+  toast("<b>突破失敗</b>（成功率 "+c.total+"%）· 修為 -"+fmt(lost)
+    +"，經脈受損 "+(humai?"5":"10")+" 分鐘。境界不跌，服療傷丹可治，修養再戰",5600);
+  return false;
+}
+$("breakBtn").addEventListener("click",openBreakDialog);
+
 function doPrestige(){
   if(S.stage<MAX_STAGE) return;
   var wash=$("inkWash");
   wash.classList.remove("on"); void wash.offsetWidth; wash.classList.add("on");
   setTimeout(function(){
-    var keep={branch:S.branch,collection:S.collection,achievements:S.achievements,
+    var keep={branch:S.branch,collection:S.collection,achievements:S.achievements,artifacts:S.artifacts,
       prestige:S.prestige+1,audioOn:S.audioOn,buyMode:S.buyMode,
       questDay:S.questDay,questIds:S.questIds,questProg:S.questProg,questClaimed:S.questClaimed,
       doubleDay:S.doubleDay,clicks:S.clicks,events:S.events,bestCombo:S.bestCombo,seenEvent:true};
     S=freshState();
     Object.assign(S,keep);
-    S.stone=60+S.prestige*40; S.pill=2;
+    S.stone=60+S.prestige*40; S.pill=2; S.raidTokens=1; S.raidTokenAt=Date.now();
     ensureQuests(); applyFacilityVisuals(); save(true); setPanel(null);
     showSplash("飛升轉世","第 "+(S.prestige+1)+" 世");
     petalBurst(34);
@@ -1675,29 +2336,57 @@ function scheduleEvent(first){
   clearTimeout(eventTimer);
   eventTimer=setTimeout(showEvent,first?60000:(240+Math.random()*180)*1000);
 }
+function eventHarmChance(){ return S.branch==="fu"?0.12:0.20; }
+function eventHarm(ev){
+  var roll=Math.random(), msg;
+  if(roll<0.3){
+    var lost=Math.min(S.stone,Math.round(pillPrice()*1.5));
+    S.stone-=lost; msg="凶險成真：中咗埋伏，靈石被劫 -"+fmt(lost)+"。";
+  }else if(roll<0.55){
+    var lq=S.qi*0.15; S.qi-=lq; msg="凶險成真：靈氣反噬，修為 -"+fmt(lq)+"。";
+  }else if(roll<0.8){
+    S.injuryUntil=Math.max(S.injuryUntil,Date.now()+5*60000); S.injuryLevel=2;
+    msg="凶險成真：受咗輕傷，經脈受損 5 分鐘（療傷丹可治）。";
+  }else{
+    var lh=Math.min(S.herb,Math.round(8+herbRate()*60));
+    S.herb-=lh; msg="凶險成真：靈草被靈獸叼走 -"+fmt(lh)+"。";
+  }
+  return msg;
+}
 function showEvent(){
   if(document.hidden){ scheduleEvent(false); return; }
   var ev=EVENTS[Math.floor(Math.random()*EVENTS.length)];
   var card=$("eventCard");
+  var goodPct=Math.round((1-eventHarmChance())*100), harmPct=100-goodPct;
   card.innerHTML="<h3>"+ev.title+'<span class="sealSm">奇遇</span></h3><p>'+ev.body+"</p>"
-    +'<div class="evBtns"><button data-ev="a">'+ev.a.label+"<small>"+ev.a.hint+'</small></button>'
-    +'<button data-ev="b">'+ev.b.label+"<small>"+ev.b.hint+"</small></button></div>"
-    +'<div class="evNote">奇遇可理可不理，唔揀亦無任何損失。</div>'
+    +'<div class="evBtns"><button data-ev="a">'+ev.a.label+"<small>險中求 · "+ev.a.hint+'</small></button>'
+    +'<button data-ev="b">'+ev.b.label+"<small>吉凶未卜 · "+ev.b.hint+"</small></button></div>"
+    +'<div class="evBtns" style="margin-top:8px"><button data-ev="decline">婉拒離開<small>安全，冇獎冇罰</small></button></div>'
+    +'<div class="evNote">奇遇約 '+goodPct+"% 吉、"+harmPct+"% 凶"
+    +(S.branch==="fu"?"（符修化凶為吉）":"")+"；唔想冒險可以婉拒，唔揀亦無損失。</div>"
     +'<div class="evTimer"><i id="evBar"></i></div>';
   card.classList.add("show");
   card.setAttribute("aria-hidden","false");
   if(!S.seenEvent){
     S.seenEvent=true; save();
-    toast("<b>奇遇</b> 偶至 — 揀邊個都得，唔理佢亦無礙，唔會催你",5200);
+    toast("<b>奇遇</b> 偶至 — 約八成吉、兩成凶，唔想冒險可以婉拒",5200);
   }
   var bar=$("evBar"); bar.style.transition="none"; bar.style.width="100%";
   requestAnimationFrame(function(){ bar.style.transition="width 90s linear"; bar.style.width="0%"; });
   card.querySelectorAll("button").forEach(function(btn){
     btn.onclick=function(){
-      var msg=ev[btn.getAttribute("data-ev")].run();
+      var which=btn.getAttribute("data-ev");
+      hideEvent(); scheduleEvent(false);
+      if(which==="decline"){
+        toast("<b>"+ev.title+"</b> · 你婉拒離開，安然無事",3600);
+        return;
+      }
+      var msg;
+      if(Math.random()<eventHarmChance()) msg=eventHarm(ev);
+      else msg=ev[which].run();
       S.events++; bumpQuest("event",1);
-      hideEvent(); save(); checkAchievements(); render();
-      toast("<b>"+ev.title+"</b> · "+msg,4600); scheduleEvent(false);
+      save(); checkAchievements(); render();
+      toast("<b>"+ev.title+"</b> · "+msg,5200);
     };
   });
   clearTimeout(eventExpire);
@@ -1709,6 +2398,166 @@ function hideEvent(){
   card.setAttribute("aria-hidden","true");
   clearTimeout(eventExpire);
 }
+
+/* ===== raid: 外出歷練 / 秘境 (v4) ===== */
+var RAID_TIERS=[
+ {name:"青冥秘境",stage:4,foes:["墨狼","石傀","青冥蛟"]},
+ {name:"丹霞秘境",stage:8,foes:["火鴉","丹霞獸","炎甲龜"]},
+ {name:"紫霄秘境",stage:12,foes:["雷隼","紫霄虎","天雷獸"]},
+ {name:"雲夢秘境",stage:16,foes:["夢貘","雲夢蛟","幻心狐"]},
+ {name:"太虛秘境",stage:20,foes:["虛空獸","太虛龍","混沌獸"]}
+];
+var raid=null,raidTimer=null;
+function raidPower(){
+  return 10*Math.pow(1.55,S.stage)*(S.branch==="jian"?1.35:1)*(1+artifactSum("click")*0.5);
+}
+function raidMaxHp(){ return Math.round(100*Math.pow(1.5,S.stage)*(S.branch==="ti"?1.5:1)); }
+function startRaid(tierIdx){
+  if(S.stage<4){ toast("築基拜師後，師父先會俾秘境令牌你"); return; }
+  var tier=RAID_TIERS[tierIdx];
+  if(!tier||S.stage<tier.stage){ toast("境界未夠，入唔到呢個秘境"); return; }
+  if(raidTokenCount()<1){ toast("冇秘境令牌 — 令牌每 15 分鐘回復一塊（上限 3），好友亦會送"); return; }
+  S.raidTokens--; S.raidTokenAt=Date.now(); S.raidRuns++;
+  bumpQuest("raid",1);
+  var depth=3+Math.min(2,tierIdx);
+  raid={tier:tierIdx,depth:depth,step:0,hp:raidMaxHp(),maxHp:raidMaxHp(),
+        foeHp:0,foeMax:0,foe:"",loot:{stone:0,herb:0,pill:0},log:[],done:false};
+  save(); render();
+  $("raidModal").classList.add("show");
+  raidNextFoe(true);
+  clearInterval(raidTimer);
+  raidTimer=setInterval(raidTick,950);
+}
+function raidFoeStats(){
+  var t=raid.tier, boss=raid.step>=raid.depth-1;
+  var hp=Math.round(raidPower()*(boss?7.5:4.2)*(1+0.12*t)*(0.9+Math.random()*0.25));
+  var atk=raidMaxHp()*(boss?0.062:0.037)*(1+0.06*t)*(3.2/raid.depth)*(0.85+Math.random()*0.3);
+  return {hp:hp,atk:atk,boss:boss};
+}
+function raidNextFoe(first){
+  var tier=RAID_TIERS[raid.tier];
+  raid.foe=tier.foes[Math.min(tier.foes.length-1,raid.step)]+(raid.step>=raid.depth-1?"（守關）":"");
+  var st=raidFoeStats();
+  raid.foeHp=st.hp; raid.foeMax=st.hp; raid.foeAtk=st.atk;
+  raid.log.push(first?"持師父令牌入「"+tier.name+"」，迎面撞見 "+raid.foe+"！"
+                     :"深入秘境，"+raid.foe+" 攔路！");
+  renderRaid();
+}
+function raidLootGain(mult){
+  var base=Math.pow(1.8,S.stage);
+  var st=Math.round(18*base*mult), hb=Math.round((6+herbRate()*40)*mult);
+  raid.loot.stone+=st; raid.loot.herb+=hb;
+  if(Math.random()<0.45){ raid.loot.pill++; return "靈石 +"+fmt(st)+"、靈草 +"+fmt(hb)+"、聚氣丹 +1"; }
+  return "靈石 +"+fmt(st)+"、靈草 +"+fmt(hb);
+}
+function raidDamage(fromClick){
+  if(!raid||raid.done) return;
+  var crit=Math.random()<critChance();
+  var dmg=raidPower()*(0.85+Math.random()*0.4)*(crit?2.2:1)
+    *(fromClick?(S.branch==="ti"?1.6:1.15):1);
+  raid.foeHp-=dmg;
+  raid.log.push((fromClick?"你主動出招":"你自動應戰")+(crit?"，頓悟一擊":"")+"，"+raid.foe+" 受傷 -"+fmt(dmg));
+  if(raid.foeHp<=0){
+    raid.log.push("擊敗 "+raid.foe+"！戰利品："+raidLootGain(raid.step>=raid.depth-1?2.2:1));
+    raid.step++;
+    if(raid.step>=raid.depth){ raidFinish(true); return; }
+    raidNextFoe(false); return;
+  }
+  renderRaid(true);
+}
+function raidTick(){
+  if(!raid||raid.done){ clearInterval(raidTimer); return; }
+  raidDamage(false);
+  if(!raid||raid.done) return;
+  var shield=S.branch==="fu"?0.75:1;
+  var dmg=raid.foeAtk*shield*(0.85+Math.random()*0.35);
+  raid.hp-=dmg;
+  raid.log.push(raid.foe+" 反擊，你氣血 -"+fmt(dmg)+(S.branch==="fu"?"（符盾卸力）":""));
+  if(raid.hp<=0){ raid.hp=0; raidFinish(false); return; }
+  renderRaid();
+}
+function raidArtifactReward(){
+  var poolKey=S.branch&&ARTIFACTS[S.branch]?S.branch:"common";
+  var pool=ARTIFACTS[poolKey].concat(ARTIFACTS.common);
+  var next=null;
+  for(var i=0;i<pool.length;i++){ if(S.artifacts.indexOf(pool[i].id)<0){ next=pool[i]; break; } }
+  if(!next) return null;
+  S.artifacts.push(next.id);
+  return next;
+}
+function raidFinish(won,retreated){
+  if(!raid||raid.done) return;
+  raid.done=true; clearInterval(raidTimer);
+  var keep=won?1:retreated?1:0.5;
+  var st=Math.round(raid.loot.stone*keep), hb=Math.round(raid.loot.herb*keep),
+      pl=Math.floor(raid.loot.pill*keep);
+  S.stone+=st; S.herb+=hb; S.pill+=pl;
+  var art=null;
+  if(won){
+    S.raidWins++;
+    if(S.raidWins===1||Math.random()<0.4) art=raidArtifactReward();
+  }
+  if(!won&&!retreated){
+    S.injuryUntil=Math.max(S.injuryUntil,Date.now()+8*60000); S.injuryLevel=1;
+  }
+  raid.log.push(won?"秘境通關！帶回靈石 +"+fmt(st)+"、靈草 +"+fmt(hb)+(pl?"、聚氣丹 +"+pl:"")
+      +(art?"，更得永久法寶「"+art.name+"」（"+art.desc+"）":"")
+    :retreated?"見好就收，撤出秘境，帶回靈石 +"+fmt(st)+"、靈草 +"+fmt(hb)+(pl?"、聚氣丹 +"+pl:"")
+    :"不敵守關獸，被師父令牌傳送返山門，只帶回一半戰利品，經脈受損 8 分鐘。");
+  save(true); checkAchievements(); render(); applyFacilityVisuals();
+  renderRaid();
+}
+function renderRaid(shakeFoe){
+  if(!raid) return;
+  var tier=RAID_TIERS[raid.tier];
+  var foeSvg='<svg viewBox="0 0 120 90" width="104" height="78" aria-hidden="true">'
+    +'<ellipse cx="60" cy="80" rx="34" ry="6" fill="#2f3631" opacity=".2"/>'
+    +'<path d="M28 72 Q24 38 48 30 Q60 18 76 28 Q98 36 94 72 Q78 80 60 80 Q42 80 28 72Z" fill="#46524b"/>'
+    +'<path d="M40 32 L32 12 L50 24 M82 32 L90 12 L72 24" fill="#333b36"/>'
+    +'<circle cx="48" cy="48" r="4.6" fill="#e8c96a"/><circle cx="74" cy="48" r="4.6" fill="#e8c96a"/>'
+    +'<circle cx="48" cy="48" r="2" fill="#2c302d"/><circle cx="74" cy="48" r="2" fill="#2c302d"/>'
+    +'<path d="M46 64 Q61 72 76 64 L71 72 L66 65 L61 73 L56 65 L51 72Z" fill="#fbf8ef"/>'
+    +'<path d="M28 56 Q10 50 8 34 Q22 42 30 48Z" fill="#54655e"/></svg>';
+  var html="<h2>"+tier.name+'<span class="sealSm">歷練</span></h2>'
+    +"<p>第 "+Math.min(raid.step+1,raid.depth)+" / "+raid.depth+" 關"
+    +(S.branch?" · "+BRANCHES[S.branch].name+"獎勵："+BRANCHES[S.branch].raidLoot:"")
+    +" · 戰利品暫存：靈石 "+fmt(raid.loot.stone)+"、靈草 "+fmt(raid.loot.herb)
+    +(raid.loot.pill?"、丹 +"+raid.loot.pill:"")+"</p>"
+    +'<div class="raidStage"><div class="who"><b>你（'+realmLabel(S.stage)+'）</b>'
+    +'<div class="hpTrack"><div class="hpFill me" style="width:'+Math.max(0,raid.hp/raid.maxHp*100)+'%"></div></div>'
+    +"氣血 "+fmt(Math.max(0,raid.hp))+" / "+fmt(raid.maxHp)+"</div>"
+    +'<div class="vs">戰</div><div class="who"><div id="raidFoeArt"'+(shakeFoe?' class="hitShake"':"")+">"+foeSvg+"</div>"
+    +"<b>"+raid.foe+"</b>"
+    +'<div class="hpTrack"><div class="hpFill foe" style="width:'+Math.max(0,raid.foeHp/raid.foeMax*100)+'%"></div></div>'
+    +"氣血 "+fmt(Math.max(0,raid.foeHp))+" / "+fmt(raid.foeMax)+"</div></div>"
+    +'<div class="raidLog" id="raidLog">'+raid.log.slice(-9).map(function(l){return "<div>"+l+"</div>";}).join("")+"</div>";
+  if(raid.done){
+    html+='<div class="modalBtns"><button class="go" data-raid-close>返山門</button></div>';
+  }else{
+    html+='<div class="modalBtns"><button class="go" data-raid-attack>進攻'
+      +(S.branch==="ti"?"（體修加成）":"")+'</button>'
+      +'<button class="ghost" data-raid-pill'+(S.pill<1?" disabled":"")+">服聚氣丹回血（"+fmt(S.pill)+"）</button>"
+      +'<button class="ghost" data-raid-retreat>撤退保 loot</button></div>'
+      +"<p>自動應戰進行中；撳「進攻」可額外出手。撤退保留已得戰利品，戰敗只帶回一半兼受傷。</p>";
+  }
+  $("raidModalBody").innerHTML=html;
+  var log=$("raidLog"); if(log) log.scrollTop=log.scrollHeight;
+}
+$("raidModalBody").addEventListener("click",function(e){
+  var t=e.target.closest("button"); if(!t||t.disabled||!raid) return;
+  if(t.hasAttribute("data-raid-attack")) raidDamage(true);
+  else if(t.hasAttribute("data-raid-pill")&&S.pill>=1&&!raid.done){
+    S.pill--;
+    var heal=raid.maxHp*(S.branch==="dan"?0.45:0.3);
+    raid.hp=Math.min(raid.maxHp,raid.hp+heal);
+    raid.log.push("服聚氣丹，氣血回復 +"+fmt(heal)+(S.branch==="dan"?"（丹修藥力）":""));
+    save(); renderRaid(); render();
+  }
+  else if(t.hasAttribute("data-raid-retreat")) raidFinish(false,true);
+  else if(t.hasAttribute("data-raid-close")){
+    $("raidModal").classList.remove("show"); raid=null; render();
+  }
+});
 
 /* ===== splash + tribulation ===== */
 function showSplash(sub,big){
@@ -2010,11 +2859,11 @@ function tick(){
     if(combo>0&&now>=comboExpireAt){
       combo=0; $("comboTag").classList.remove("on");
     }else if(combo>=3){
-      $("comboBar").style.width=Math.max(0,(comboExpireAt-now)/2600*100)+"%";
+      $("comboBar").style.width=Math.max(0,(comboExpireAt-now)/(S.branch==="ti"?4200:2600)*100)+"%";
     }
     if(!S.seenBreakReady&&S.stage<MAX_STAGE&&S.qi>=reqFor(S.stage)){
       S.seenBreakReady=true; save();
-      toast("靈氣已滿 — 按底部「<b>"+(isMajorBreak()?"渡劫":"突破")+"</b>」即可晉升，唔急，幾時按都得",5200);
+      toast("修為已滿 — 按底部「<b>"+(isMajorBreak()?"渡劫":"突破")+"</b>」睇成功率，食丹護法推高先搏都得",5200);
     }
     particleTimer+=dt;
     if(particleTimer>0.8){ particleTimer=0; spawnQi(); }
@@ -2059,7 +2908,9 @@ checkAchievements();
 render();
 save();
 window.__xiuxian={state:function(){return S;},qiRate:qiRate,clickGain:clickGain,
-  grantOffline:grantOffline,reqFor:reqFor};
+  grantOffline:grantOffline,reqFor:reqFor,breakChance:breakChance,
+  attemptBreakthrough:attemptBreakthrough,startRaid:startRaid,
+  companionHelp:companionHelp,eventHarmChance:eventHarmChance};
 })();
 </script>
 </body>

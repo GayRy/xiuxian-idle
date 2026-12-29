@@ -43,3 +43,28 @@ No install, no account; progress saves locally in your browser.
 - Code-drawn ink art is simpler than the reference painting.
 - Balance simulated (optimal play ~9.5h to 大乘； casual AFK a few days) but
   not yet long-term playtested by Gary.
+
+## v4 (2026-12-29) — Gary's playtest redesign
+
+- Front-facing cultivator with designed face + portrait icon; outfit changes
+  per realm （素白道袍 → 帝金袍）; companions join beside him as realm rises:
+  師父 teacher （築基）, 道侶 partner （金丹）, 徒弟 disciple （元嬰）, 好友 friend
+  （化神+), each clickable for help （護法 breakthrough guard, gifts, raid tokens).
+- Breakthrough is no longer 100%: attempt anytime, success % shown with full
+  breakdown (base + cultivation progress + pills + companion guard + extra
+  training, capped 95%). Different pills: 聚氣丹 / 境界丹 （築基丹・結金丹…) /
+  護脈丹 (softens failure) / 療傷丹 (cures injury). Failure loses part of
+  current-stage cultivation + temporary 經脈受損 debuff; never loses a realm.
+  Simulated: ~86% at full cultivation early → ~35% late realms before bonuses.
+- 奇遇 sudden quests: ~80% good / 20% harmful outcomes, risk hints shown,
+  can decline safely.
+- 秘境歷練 raid: teacher grants entry tokens; auto-battle ink beasts stage by
+  stage, advance/retreat choices; permanent artifacts boost training speed
+  and breakthrough chance forever; loot scales with realm tier.
+- Path-dependent everything （劍/丹/體/符）: 體修 = click speed + click bonus
+  focus (teacher specialises in it); 劍修 = crit/頓悟 + raid damage; 丹修 =
+  pill potency + breakthrough; 符修 = offline gains + event luck. Teacher
+  title/outfit, outfit accent, raid loot and companion help all follow path.
+- v3 saves migrate automatically (same save key); offline, backup slot and
+  export/import preserved. QA: audit pass, no console errors, mobile 390px
+  no overflow; breakthrough/raid balance simulated, Gary playtest pending.
