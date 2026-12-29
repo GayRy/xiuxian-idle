@@ -68,3 +68,23 @@ No install, no account; progress saves locally in your browser.
 - v3 saves migrate automatically (same save key); offline, backup slot and
   export/import preserved. QA: audit pass, no console errors, mobile 390px
   no overflow; breakthrough/raid balance simulated, Gary playtest pending.
+
+## v5 (2026-12-29) — character creation & outfit overhaul
+
+Gary supplied reference images (purple veil gown, blue-white hanfu, teal
+saintess, dark queen, white/teal swordsman, rough starter outfit, ornate
+ice-blue figures) and asked for proper character creation. Original
+illustrated SVG art inspired by that level of layering — not photoreal CG,
+and no reference art copied.
+
+- Choose 男修 / 女修 at start (existing saves prompted once, progress kept);
+  switch free anytime in settings. Distinct face/hair/body/outfit cut.
+- Outfit = realm tier （粗布行裝 → 宗門道袍 → 錦繡法衣 → 雲霞仙裳 →
+  帝金天衣 → 玄天法袍 → 飛升仙衣） × path theme （劍 white/teal+sword,
+  丹 teal/green+pill gourd, 體 crimson/bronze+bracers, 符 purple/gold+talismans)
+  × teacher emblem/sash after 師承 unlocks.
+- Effects unlock by realm: aura → rotating 法陣 magic circle （金丹） →
+  蓮台 lotus seat + floating path items （元嬰） → 靈寵 pet + double circle
+  （化神） → halo + cloud sea （大乘）.
+- Companions （師父/道侶/徒弟/好友） redrawn to match; 圖鑑 shows full
+  outfit progression preview. All v4 systems preserved; save migrates.

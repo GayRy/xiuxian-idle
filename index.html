@@ -416,6 +416,32 @@
   .miniFace{width:46px; height:46px; border-radius:50%; overflow:hidden; border:1.5px solid var(--line); flex:0 0 auto;
     background:radial-gradient(circle at 50% 30%,#fbf8ef,#e6ddc6)}
   .miniFace svg{width:100%; height:100%; display:block}
+  /* v5 character art motion + creation + outfit preview */
+  .spinSlow{transform-box:view-box;animation:spinSlow 46s linear infinite}
+  .spinRev{transform-box:view-box;animation:spinSlow 60s linear infinite reverse}
+  @keyframes spinSlow{to{transform:rotate(360deg)}}
+  .floaty{animation:floaty 3.4s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .ribbonSway{transform-box:fill-box;transform-origin:50% 0%;animation:robeSway 5.2s ease-in-out infinite}
+  .petBob{animation:charBob 3.1s ease-in-out infinite}
+  .mote{animation:moteFloat 3.8s ease-in-out infinite}
+  @keyframes moteFloat{0%,100%{opacity:.25}50%{opacity:.95}}
+  #createModal{z-index:46;position:fixed;inset:0}
+  .createGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+  .createCard{border:1.5px solid var(--line);border-radius:8px;padding:10px 8px 12px;text-align:center;
+    background:radial-gradient(120% 90% at 50% 0%,#fdfaf0,#efe7d2);color:var(--ink);width:100%}
+  .createCard:hover,.createCard:focus-visible{border-color:var(--gold);box-shadow:0 6px 20px rgba(176,141,79,.35)}
+  .createCard svg{width:100%;height:min(300px,44vh);display:block}
+  .createCard b{font-family:var(--calli);font-weight:400;font-size:30px;display:block;line-height:1.15}
+  .createCard span{font-size:13px;color:var(--ink-soft);line-height:1.55;display:block}
+  .outfitGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(106px,1fr));gap:10px;margin-top:8px}
+  .outfitCard{border:1px solid var(--line);border-radius:6px;padding:8px 6px;text-align:center;background:rgba(255,253,246,.65)}
+  .outfitCard svg{width:100%;height:132px;display:block}
+  .outfitCard b{font-family:var(--calli);font-weight:400;font-size:17px;display:block;line-height:1.25}
+  .outfitCard span{font-size:11.5px;color:var(--ink-soft);line-height:1.45;display:block}
+  .outfitCard.locked svg{filter:grayscale(1);opacity:.42}
+  .outfitCard.current{border-color:var(--gold);box-shadow:0 0 0 1.5px rgba(176,141,79,.5)}
+  .genderBtns{display:flex;gap:8px;flex-wrap:wrap}
   body.wallpaper{background:transparent}
   body.wallpaper #sceneWrap{background:linear-gradient(180deg,rgba(244,240,227,.55),rgba(244,240,227,.88) 78%,rgba(236,229,210,.95))}
   body.wallpaper #bar{background:linear-gradient(180deg,rgba(248,244,232,.92),rgba(236,229,210,.96))}
@@ -462,6 +488,12 @@
     #goalScroll{top:10px; left:45%; max-width:43vw; font-size:12.5px; padding:6px 13px 7px}
     #toast{top:84px}
     #eventCard{right:10px; left:10px; width:auto; bottom:106px}
+    .createCard svg{height:min(250px,38vh)}
+    .createCard b{font-size:24px}
+    .createCard span{font-size:12px}
+    #createModal .modal{padding:14px 14px 12px}
+    #createModal .modal h2{font-size:26px}
+    #createModal .modal p{font-size:13.5px;line-height:1.6}
   }
 </style>
 </head>
@@ -694,7 +726,7 @@
       <ellipse cx="662" cy="528" rx="30" ry="7" fill="#eef4ee" stroke="none" opacity=".65"/>
     </g>
     <!-- pines: layered needle fans on gnarled branches -->
-    <g id="pineL">
+    <g transform="translate(-86 34) scale(.92)"><g id="pineL">
       <path d="M672 300 Q664 240 676 196 Q682 172 672 150" fill="none" stroke="#3a423c" stroke-width="6" stroke-linecap="round"/>
       <path d="M674 205 Q640 192 612 198 M675 178 Q706 162 734 168 M672 152 Q646 138 622 142" fill="none" stroke="#3a423c" stroke-width="3.4" stroke-linecap="round"/>
       <use href="#needleFan" transform="translate(606 202)"/>
@@ -702,8 +734,8 @@
       <use href="#needleFan" transform="translate(618 146) scale(.85)"/>
       <use href="#needleFan" transform="translate(680 138) scale(.72)"/>
       <use href="#needleFan" transform="translate(648 178) scale(.6)" opacity=".85"/>
-    </g>
-    <g id="pineR">
+    </g></g>
+    <g transform="translate(86 34) scale(.92)"><g id="pineR">
       <path d="M928 300 Q938 238 926 192 Q920 168 932 146" fill="none" stroke="#3a423c" stroke-width="6" stroke-linecap="round"/>
       <path d="M927 200 Q962 186 990 194 M928 174 Q898 158 870 164 M932 148 Q958 134 982 140" fill="none" stroke="#3a423c" stroke-width="3.4" stroke-linecap="round"/>
       <use href="#needleFan" transform="translate(996 200) scale(-1 1)"/>
@@ -711,7 +743,7 @@
       <use href="#needleFan" transform="translate(986 144) scale(-.85 .85)"/>
       <use href="#needleFan" transform="translate(924 134) scale(.7)"/>
       <use href="#needleFan" transform="translate(954 176) scale(-.6 .6)" opacity=".85"/>
-    </g>
+    </g></g>
 
     <!-- plum branch with red blossom -->
     <g id="plum">
@@ -726,252 +758,42 @@
       <g fill="#c96a5c" class="petalDrift" style="animation-delay:-4.5s"><ellipse cx="1096" cy="316" rx="5.5" ry="3.6"/></g>
     </g>
 
-    <!-- aura + front-facing cultivator & companions (v4) -->
-    <circle cx="800" cy="222" r="128" fill="url(#auraGrad)"/>
-    <ellipse class="auraRing" cx="800" cy="226" rx="96" ry="88" fill="none" stroke="#b08d4f" stroke-width="2.4"/>
-    <ellipse class="auraRing2" cx="800" cy="226" rx="72" ry="66" fill="none" stroke="#c9a86a" stroke-width="1.6"/>
-    <circle id="coreGlow" cx="800" cy="240" r="30" fill="url(#auraGrad)" opacity="0"/>
-    <g id="swordOrbit" opacity="0">
-      <g transform="translate(912 222) rotate(38)">
-        <path d="M0 -34 L5 8 L0 16 L-5 8 Z" fill="#dfe6e2" stroke="#46524b" stroke-width="1.8"/>
-        <rect x="-11" y="16" width="22" height="4.6" rx="2" fill="#b08d4f"/>
-        <rect x="-2.6" y="20" width="5.2" height="15" rx="2.4" fill="#5c4632"/>
-        <circle cx="0" cy="39" r="3.6" fill="#a83a2c"/>
-        <path d="M0 42 Q6 56 0 68" fill="none" stroke="#a83a2c" stroke-width="2.4" stroke-linecap="round"/>
-      </g>
-    </g>
-
-    <!-- 師父 teacher (left, unlocks 築基) -->
+    <!-- v5: layered character art generated by figureSVG (gender x realm x path x teacher) -->
+    <g id="fxBehind" pointer-events="none"></g>
     <g id="compTeacher" class="companion" data-comp="teacher" tabindex="0" role="button" aria-label="師父">
-      <ellipse class="compHalo" cx="648" cy="222" rx="62" ry="104" fill="url(#auraGrad)"/>
-      <ellipse cx="648" cy="314" rx="46" ry="8" fill="#2f3631" opacity=".25"/>
-      <g class="charBob2">
-        <path d="M688 196 L700 312" stroke="#6d5836" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="687" cy="190" r="7" fill="none" stroke="#b08d4f" stroke-width="3"/>
-        <path d="M612 312 Q616 232 632 200 Q648 188 664 200 Q680 232 684 312 Q648 322 612 312Z" fill="#8b948c" stroke="#3a423c" stroke-width="2.4"/>
-        <path d="M648 196 L648 312 Q630 316 612 312 Q616 240 632 202Z" fill="#767f78" opacity=".65"/>
-        <path d="M634 198 L648 224 L662 198 L654 192 L648 204 L642 192Z" fill="#efe9d8" stroke="#3a423c" stroke-width="1.6"/>
-        <path d="M620 252 Q648 262 676 252 L676 264 Q648 274 620 264Z" fill="#5c4632"/>
-        <path d="M624 214 Q606 248 612 282 Q626 288 634 276 Q630 242 632 216Z" fill="#7d877f" stroke="#3a423c" stroke-width="2"/>
-        <circle cx="620" cy="282" r="7" fill="#e8cdb2" stroke="#3a423c" stroke-width="1.6"/>
-        <circle cx="686" cy="238" r="7.5" fill="#e8cdb2" stroke="#3a423c" stroke-width="1.6"/>
-        <circle cx="630" cy="168" r="4.4" fill="#e8cdb2" stroke="#3a423c" stroke-width="1.6"/>
-        <circle cx="666" cy="168" r="4.4" fill="#e8cdb2" stroke="#3a423c" stroke-width="1.6"/>
-        <ellipse cx="648" cy="166" rx="18" ry="20" fill="#eccfae" stroke="#3a423c" stroke-width="2.2"/>
-        <path d="M630 160 Q632 140 648 138 Q664 140 666 160 Q660 148 648 147 Q636 148 630 160Z" fill="#d8d5cc"/>
-        <circle cx="648" cy="136" r="7.5" fill="#d8d5cc" stroke="#3a423c" stroke-width="1.6"/>
-        <path d="M632 176 Q634 214 648 226 Q662 214 664 176 Q656 190 648 190 Q640 190 632 176Z" fill="#e3e0d6" stroke="#b9b4a4" stroke-width="1.4"/>
-        <path d="M634 158 Q640 154 645 157 M651 157 Q656 154 662 158" fill="none" stroke="#f2efe6" stroke-width="3.4" stroke-linecap="round"/>
-        <g class="eyes eyes2" fill="#2c302d"><ellipse cx="640" cy="164" rx="2.6" ry="3.2"/><ellipse cx="656" cy="164" rx="2.6" ry="3.2"/></g>
-        <path d="M648 166 L646 173 Q648 175 651 173" fill="none" stroke="#b98d64" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M642 181 Q648 184 654 181" fill="none" stroke="#8c5a4a" stroke-width="1.8" stroke-linecap="round"/>
-      </g>
-      <g id="teacherTag"><rect x="596" y="102" width="104" height="25" rx="12" fill="rgba(250,247,236,.92)" stroke="#b08d4f" stroke-width="1.4"/>
-      <text id="teacherLabel" x="648" y="119" text-anchor="middle" font-size="14.5" fill="#2c302d" font-family="var(--serif)" font-weight="700">師父 · 玄機子</text></g>
+      <ellipse class="compHalo" cx="600" cy="212" rx="66" ry="112" fill="url(#auraGrad)"/>
+      <g transform="translate(600 320) scale(.92)"><g class="charBob2" id="compInner-teacher"></g></g>
+      <g id="teacherTag"><rect x="544" y="76" width="112" height="25" rx="12" fill="rgba(250,247,236,.94)" stroke="#b08d4f" stroke-width="1.4"/>
+      <text id="teacherLabel" x="600" y="93" text-anchor="middle" font-size="14.5" fill="#2c302d" font-family="var(--serif)" font-weight="700">師父 · 玄機子</text></g>
     </g>
-
-    <!-- 好友 friend (far right, unlocks 化神) -->
     <g id="compFriend" class="companion" data-comp="friend" tabindex="0" role="button" aria-label="好友師兄">
-      <ellipse class="compHalo" cx="1014" cy="232" rx="56" ry="96" fill="url(#auraGrad)"/>
-      <ellipse cx="1014" cy="314" rx="42" ry="8" fill="#2f3631" opacity=".25"/>
-      <g class="charBob3">
-        <path d="M1032 158 Q1050 196 1042 238 Q1034 200 1026 172Z" fill="#33302c"/>
-        <path d="M980 312 Q984 240 998 208 Q1014 196 1030 208 Q1044 240 1048 312 Q1014 321 980 312Z" fill="#5d7285" stroke="#3a423c" stroke-width="2.4"/>
-        <path d="M1014 204 L1014 312 Q996 316 980 312 Q984 248 998 210Z" fill="#4c6073" opacity=".7"/>
-        <path d="M1000 206 L1014 232 L1028 206 L1020 200 L1014 212 L1008 200Z" fill="#eef2f0" stroke="#3a423c" stroke-width="1.6"/>
-        <path d="M988 258 Q1014 267 1040 258 L1040 269 Q1014 278 988 269Z" fill="#33424f"/>
-        <path d="M992 222 Q976 254 982 286 Q995 291 1002 279 Q998 248 1000 224Z" fill="#546a7d" stroke="#3a423c" stroke-width="2"/>
-        <circle cx="990" cy="286" r="6.6" fill="#e8cdb2" stroke="#3a423c" stroke-width="1.6"/>
-        <path d="M1036 224 Q1054 244 1052 268 L1034 262 Q1032 242 1036 224Z" fill="#546a7d" stroke="#3a423c" stroke-width="2"/>
-        <g transform="translate(1052 258) rotate(18)"><path d="M0 0 L-20 -30 Q0 -40 20 -30Z" fill="#efe3c2" stroke="#b08d4f" stroke-width="1.6"/><path d="M0 0 L-12 -33 M0 0 L0 -37 M0 0 L12 -33" stroke="#b08d4f" stroke-width="1.2"/></g>
-        <circle cx="1046" cy="266" r="6.6" fill="#e8cdb2" stroke="#3a423c" stroke-width="1.6"/>
-        <circle cx="997" cy="176" r="4.2" fill="#e8cdb2" stroke="#3a423c" stroke-width="1.6"/>
-        <circle cx="1031" cy="176" r="4.2" fill="#e8cdb2" stroke="#3a423c" stroke-width="1.6"/>
-        <ellipse cx="1014" cy="174" rx="17" ry="19" fill="#f0d3ae" stroke="#3a423c" stroke-width="2.2"/>
-        <path d="M997 168 Q998 146 1014 144 Q1030 146 1031 168 Q1026 154 1014 153 Q1002 154 997 168Z" fill="#33302c"/>
-        <circle cx="1028" cy="148" r="6" fill="#33302c"/>
-        <path d="M1001 166 Q1006 163 1010 165 M1018 165 Q1023 163 1027 166" fill="none" stroke="#33302c" stroke-width="2.4" stroke-linecap="round"/>
-        <g class="eyes eyes3" fill="#2c302d"><ellipse cx="1007" cy="172" rx="2.5" ry="3.1"/><ellipse cx="1021" cy="172" rx="2.5" ry="3.1"/></g>
-        <path d="M1014 174 L1012 180 Q1014 182 1017 180" fill="none" stroke="#b98d64" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M1007 186 Q1014 191 1021 185" fill="none" stroke="#8c5a4a" stroke-width="1.9" stroke-linecap="round"/>
-        <ellipse cx="1001" cy="182" rx="4" ry="2.4" fill="#e0a184" opacity=".45"/>
-      </g>
-      <g id="friendTag"><rect x="962" y="82" width="104" height="25" rx="12" fill="rgba(250,247,236,.92)" stroke="#5d7285" stroke-width="1.4"/>
-      <text id="friendLabel" x="1014" y="99" text-anchor="middle" font-size="14.5" fill="#2c302d" font-family="var(--serif)" font-weight="700">好友 · 陸青雲</text></g>
+      <ellipse class="compHalo" cx="1068" cy="218" rx="60" ry="104" fill="url(#auraGrad)"/>
+      <g transform="translate(1068 320) scale(.88)"><g class="charBob3" id="compInner-friend"></g></g>
+      <g id="friendTag"><rect x="1012" y="86" width="112" height="25" rx="12" fill="rgba(250,247,236,.94)" stroke="#5d7285" stroke-width="1.4"/>
+      <text id="friendLabel" x="1068" y="103" text-anchor="middle" font-size="14.5" fill="#2c302d" font-family="var(--serif)" font-weight="700">好友 · 陸青雲</text></g>
     </g>
-
-    <!-- MAIN cultivator, front-facing -->
-    <g id="cultivator" class="breath">
-      <ellipse cx="800" cy="314" rx="88" ry="11" fill="#2f3631" opacity=".3"/>
-      <g id="accHalo" opacity="0">
-        <circle class="haloSpin" cx="800" cy="160" r="42" fill="none" stroke="#c9a86a" stroke-width="3" stroke-dasharray="10 7"/>
-        <circle cx="800" cy="160" r="50" fill="none" stroke="#e8d9a8" stroke-width="1.6" opacity=".7"/>
-      </g>
-      <path id="mainCape" d="M748 196 Q716 260 726 316 Q800 330 874 316 Q884 260 852 196 Q800 214 748 196Z" fill="#7a4a56" opacity="0"/>
-      <g id="pathAccJian" opacity="0">
-        <path d="M838 150 L884 236 L872 242 L830 162Z" fill="#dfe6e2" stroke="#46524b" stroke-width="2"/>
-        <rect x="826" y="138" width="26" height="6" rx="3" fill="#b08d4f" transform="rotate(58 839 141)"/>
-        <circle cx="826" cy="132" r="5" fill="#a83a2c"/>
-      </g>
-      <!-- crossed-leg robe base -->
-      <path d="M716 310 Q730 264 800 258 Q870 264 884 310 Q842 324 800 324 Q758 324 716 310Z"
-        fill="url(#robeGrad)" stroke="#3a423c" stroke-width="2.6"/>
-      <path d="M740 306 Q770 286 800 286 Q830 286 860 306" fill="none" stroke="#b6ab8e" stroke-width="1.9"/>
-      <path d="M756 314 Q782 300 800 300 Q818 300 844 314" fill="none" stroke="#c4b998" stroke-width="1.6"/>
-      <ellipse cx="752" cy="308" rx="17" ry="8" fill="#e9e2cf" stroke="#3a423c" stroke-width="1.8"/>
-      <ellipse cx="848" cy="308" rx="17" ry="8" fill="#e9e2cf" stroke="#3a423c" stroke-width="1.8"/>
-      <!-- torso -->
-      <path id="mainTorso" d="M750 272 Q744 208 770 184 Q800 170 830 184 Q856 208 850 272 Q826 284 800 284 Q774 284 750 272Z"
-        fill="url(#robeGrad)" stroke="#3a423c" stroke-width="2.6"/>
-      <path d="M800 184 L800 284 Q774 284 750 272 Q744 212 768 186Z" fill="#3a423c" opacity=".07"/>
-      <!-- wide sleeves, hands at dantian -->
-      <path d="M758 206 Q722 236 728 282 Q748 294 766 280 Q758 240 760 208Z" fill="#e9e2cf" stroke="#3a423c" stroke-width="2.3"/>
-      <path d="M842 206 Q878 236 872 282 Q852 294 834 280 Q842 240 840 208Z" fill="#e9e2cf" stroke="#3a423c" stroke-width="2.3"/>
-      <path class="outfitTrim" d="M732 274 Q748 284 764 274 L766 284 Q748 294 730 284Z" fill="#7d918c"/>
-      <path class="outfitTrim" d="M868 274 Q852 284 836 274 L834 284 Q852 294 870 284Z" fill="#7d918c"/>
-      <!-- collar V + trim -->
-      <path d="M774 182 L800 222 L826 182 L812 174 L800 194 L788 174Z" fill="#fbf8ef" stroke="#3a423c" stroke-width="1.9"/>
-      <path class="outfitTrim" d="M774 182 L800 222 L794 228 L766 188Z" fill="#7d918c"/>
-      <path class="outfitTrim" d="M826 182 L800 222 L806 228 L834 188Z" fill="#7d918c"/>
-      <path d="M800 222 L800 258" stroke="#c9bfa4" stroke-width="1.8"/>
-      <!-- belt / sash by tier -->
-      <g id="accBelt" opacity="0">
-        <path id="mainBelt" d="M752 254 Q800 266 848 254 L848 268 Q800 280 752 268Z" fill="#4c6073"/>
-        <rect x="788" y="258" width="24" height="13" rx="3" fill="#b08d4f" stroke="#6d5836" stroke-width="1.5"/>
-        <circle cx="800" cy="264.5" r="4" fill="#a83a2c"/>
-      </g>
-      <g id="accGold" opacity="0">
-        <path d="M756 238 Q800 250 844 238 L844 248 Q800 260 756 248Z" fill="#c9a86a" opacity=".9"/>
-        <path d="M770 246 Q762 276 768 300 Q778 276 780 250Z" fill="#a83a2c"/>
-        <path d="M830 246 Q838 276 832 300 Q822 276 820 250Z" fill="#8c2f23"/>
-      </g>
-      <g id="accOrnate" opacity="0">
-        <path d="M744 200 Q762 182 782 188 Q766 206 748 212Z" fill="#b08d4f" stroke="#6d5836" stroke-width="1.8"/>
-        <path d="M856 200 Q838 182 818 188 Q834 206 852 212Z" fill="#b08d4f" stroke="#6d5836" stroke-width="1.8"/>
-        <circle cx="800" cy="232" r="9" fill="#a83a2c" stroke="#b08d4f" stroke-width="2.4"/>
-      </g>
-      <!-- path accessories -->
-      <g id="pathAccDan" opacity="0">
-        <ellipse cx="852" cy="272" rx="11" ry="14" fill="#7d9a72" stroke="#42534c" stroke-width="1.8"/>
-        <ellipse cx="852" cy="258" rx="7" ry="8" fill="#93b088" stroke="#42534c" stroke-width="1.6"/>
-        <rect x="848" y="246" width="8" height="7" fill="#8c2f23"/>
-      </g>
-      <g id="pathAccTi" opacity="0">
-        <path d="M776 146 Q800 136 824 146 L824 154 Q800 145 776 154Z" fill="#a83a2c"/>
-        <path d="M824 148 Q840 156 838 174 Q830 160 822 156Z" fill="#8c2f23"/>
-        <path d="M730 252 Q744 258 758 252 L760 264 Q744 270 728 264Z" fill="#a83a2c"/>
-        <path d="M870 252 Q856 258 842 252 L840 264 Q856 270 872 264Z" fill="#a83a2c"/>
-      </g>
-      <g id="pathAccFu" opacity="0">
-        <g transform="translate(822 216) rotate(7)">
-          <rect x="-10" y="-24" width="20" height="48" rx="2" fill="#e8c96a" stroke="#b08d4f" stroke-width="1.6"/>
-          <text x="0" y="-6" text-anchor="middle" font-size="14" fill="#a83a2c" font-family="var(--calli)">符</text>
-          <path d="M-6 2 Q0 8 6 2 M-6 12 Q0 18 6 12" fill="none" stroke="#a83a2c" stroke-width="1.6"/>
-        </g>
-      </g>
-      <!-- qi orb + hands -->
-      <circle id="mainOrb" class="orbPulse" cx="800" cy="246" r="13" fill="url(#auraGrad)" opacity="0"/>
-      <circle id="mainOrbCore" cx="800" cy="246" r="5.5" fill="#e8d9a8" opacity="0"/>
-      <ellipse cx="782" cy="254" rx="8.5" ry="5.6" fill="#eec9a0" stroke="#3a423c" stroke-width="1.6" transform="rotate(-18 782 254)"/>
-      <ellipse cx="818" cy="254" rx="8.5" ry="5.6" fill="#eec9a0" stroke="#3a423c" stroke-width="1.6" transform="rotate(18 818 254)"/>
-      <!-- head: designed face, front-facing -->
-      <path d="M776 150 Q770 196 778 214 Q786 196 784 164Z" fill="#33302c"/>
-      <path d="M824 150 Q830 196 822 214 Q814 196 816 164Z" fill="#33302c"/>
-      <circle cx="778" cy="160" r="5" fill="#f0d3ae" stroke="#3a423c" stroke-width="1.8"/>
-      <circle cx="822" cy="160" r="5" fill="#f0d3ae" stroke="#3a423c" stroke-width="1.8"/>
-      <ellipse cx="800" cy="159" rx="21" ry="23" fill="#f2d5b0" stroke="#3a423c" stroke-width="2.4"/>
-      <path d="M779 154 Q778 130 800 128 Q822 130 821 154 Q816 139 800 138 Q784 139 779 154Z" fill="#33302c"/>
-      <path d="M786 136 Q800 131 814 136" fill="none" stroke="#4c4842" stroke-width="1.7"/>
-      <circle cx="800" cy="124" r="9" fill="#33302c"/>
-      <path d="M794 119 Q800 115 806 119" fill="none" stroke="#4c4842" stroke-width="1.6"/>
-      <line x1="783" y1="120" x2="819" y2="129" stroke="#a83a2c" stroke-width="2.8" stroke-linecap="round"/>
-      <circle cx="821" cy="129.5" r="3.4" fill="#b08d4f"/>
-      <g id="accImperial" opacity="0">
-        <path d="M782 132 L788 112 L796 126 L800 106 L804 126 L812 112 L818 132 Q800 124 782 132Z" fill="#c9a86a" stroke="#8a6d3a" stroke-width="1.8"/>
-        <circle cx="800" cy="120" r="4" fill="#a83a2c"/>
-      </g>
-      <path d="M784 152 Q790 148 796 151 M804 151 Q810 148 816 152" fill="none" stroke="#33302c" stroke-width="2.8" stroke-linecap="round"/>
-      <g class="eyes" fill="#2c302d">
-        <ellipse cx="791" cy="159" rx="3" ry="3.8"/><ellipse cx="809" cy="159" rx="3" ry="3.8"/>
-        <circle cx="792" cy="157.6" r="1" fill="#fbf8ef"/><circle cx="810" cy="157.6" r="1" fill="#fbf8ef"/>
-      </g>
-      <path d="M800 161 L797.5 169 Q800 171.5 803 169.5" fill="none" stroke="#b98d64" stroke-width="1.7" stroke-linecap="round"/>
-      <path d="M792 176 Q800 181 808 176" fill="none" stroke="#9a5a4a" stroke-width="2.1" stroke-linecap="round"/>
-      <ellipse cx="785" cy="170" rx="4.6" ry="2.7" fill="#e0a184" opacity=".4"/>
-      <ellipse cx="815" cy="170" rx="4.6" ry="2.7" fill="#e0a184" opacity=".4"/>
+    <g id="compPartner" class="companion" data-comp="partner" tabindex="0" role="button" aria-label="道侶">
+      <ellipse class="compHalo" cx="962" cy="218" rx="60" ry="104" fill="url(#auraGrad)"/>
+      <g transform="translate(962 320) scale(.88)"><g class="charBob" id="compInner-partner"></g></g>
+      <g id="partnerTag"><rect x="906" y="76" width="112" height="25" rx="12" fill="rgba(250,247,236,.94)" stroke="#b85c68" stroke-width="1.4"/>
+      <text id="partnerLabel" x="962" y="93" text-anchor="middle" font-size="14.5" fill="#2c302d" font-family="var(--serif)" font-weight="700">道侶 · 蘇晚晴</text></g>
     </g>
-    <rect id="cultHit" x="726" y="104" width="148" height="216" fill="transparent" style="cursor:pointer"
+    <g id="cultivator" transform="translate(800 320)"><g class="breath" id="mainInner"></g></g>
+    <g id="mainPlate" pointer-events="none">
+      <rect id="mainPlateRect" x="692" y="326" width="216" height="26" rx="13" fill="rgba(250,247,236,.94)" stroke="#b08d4f" stroke-width="1.4"/>
+      <text id="mainPlateText" x="800" y="344" text-anchor="middle" font-size="14.5" fill="#2c302d" font-family="var(--serif)" font-weight="700">粗布行裝</text>
+    </g>
+    <rect id="cultHit" x="706" y="52" width="188" height="272" fill="transparent" style="cursor:pointer"
       tabindex="0" role="button" aria-label="吐納，點擊或按 Enter 獲得靈氣">
       <title>吐納</title>
     </rect>
-
-    <!-- 道侶 partner (right, unlocks 金丹) -->
-    <g id="compPartner" class="companion" data-comp="partner" tabindex="0" role="button" aria-label="道侶">
-      <ellipse class="compHalo" cx="934" cy="232" rx="56" ry="98" fill="url(#auraGrad)"/>
-      <ellipse cx="934" cy="314" rx="42" ry="8" fill="#2f3631" opacity=".25"/>
-      <g class="charBob">
-        <path d="M912 162 Q902 226 910 282 Q922 240 920 188Z" fill="#2e2a28"/>
-        <path d="M956 162 Q966 226 958 282 Q946 240 948 188Z" fill="#2e2a28"/>
-        <path d="M900 312 Q904 240 918 208 Q934 196 950 208 Q964 240 968 312 Q934 321 900 312Z" fill="#7d9a96" stroke="#3a423c" stroke-width="2.4"/>
-        <path d="M934 204 L934 312 Q916 316 900 312 Q904 248 918 210Z" fill="#68857f" opacity=".7"/>
-        <path d="M920 206 L934 234 L948 206 L940 199 L934 212 L928 199Z" fill="#f7ead9" stroke="#3a423c" stroke-width="1.6"/>
-        <path d="M908 256 Q934 266 960 256 L960 268 Q934 278 908 268Z" fill="#b85c68"/>
-        <path d="M934 268 Q928 292 932 310 Q938 292 940 270Z" fill="#a83a2c" opacity=".85"/>
-        <path d="M912 222 Q896 254 902 286 Q915 291 922 279 Q918 248 920 224Z" fill="#72908a" stroke="#3a423c" stroke-width="2"/>
-        <path d="M956 222 Q972 254 966 286 Q953 291 946 279 Q950 248 948 224Z" fill="#72908a" stroke="#3a423c" stroke-width="2"/>
-        <circle cx="910" cy="286" r="6.4" fill="#f2d5b0" stroke="#3a423c" stroke-width="1.6"/>
-        <circle cx="958" cy="286" r="6.4" fill="#f2d5b0" stroke="#3a423c" stroke-width="1.6"/>
-        <circle cx="917" cy="176" r="4.2" fill="#f2d5b0" stroke="#3a423c" stroke-width="1.6"/>
-        <circle cx="951" cy="176" r="4.2" fill="#f2d5b0" stroke="#3a423c" stroke-width="1.6"/>
-        <ellipse cx="934" cy="174" rx="17" ry="19" fill="#f6dcba" stroke="#3a423c" stroke-width="2.2"/>
-        <path d="M917 168 Q918 145 934 143 Q950 145 951 168 Q946 153 934 152 Q922 153 917 168Z" fill="#2e2a28"/>
-        <circle cx="934" cy="140" r="8" fill="#2e2a28"/>
-        <line x1="922" y1="134" x2="950" y2="142" stroke="#c9a86a" stroke-width="2.6" stroke-linecap="round"/>
-        <circle cx="952" cy="142.5" r="3.2" fill="#b85c68"/>
-        <path d="M952 145 Q956 156 952 164" fill="none" stroke="#b85c68" stroke-width="1.8"/>
-        <path d="M922 165 Q927 162 931 164 M937 164 Q942 162 946 165" fill="none" stroke="#2e2a28" stroke-width="2.2" stroke-linecap="round"/>
-        <g class="eyes eyes2" fill="#2c302d"><ellipse cx="927" cy="171" rx="2.6" ry="3.4"/><ellipse cx="941" cy="171" rx="2.6" ry="3.4"/>
-        <circle cx="928" cy="169.8" r=".9" fill="#fbf8ef"/><circle cx="942" cy="169.8" r=".9" fill="#fbf8ef"/></g>
-        <path d="M934 173 L932.4 179 Q934 180.6 936 179.4" fill="none" stroke="#b98d64" stroke-width="1.4" stroke-linecap="round"/>
-        <path d="M928 185 Q934 189 940 185" fill="none" stroke="#b85c68" stroke-width="2" stroke-linecap="round"/>
-        <ellipse cx="922" cy="181" rx="4.4" ry="2.6" fill="#e09a8e" opacity=".55"/>
-        <ellipse cx="946" cy="181" rx="4.4" ry="2.6" fill="#e09a8e" opacity=".55"/>
-        <circle cx="934" cy="222" r="4.6" fill="#b85c68" stroke="#c9a86a" stroke-width="1.6"/>
-      </g>
-      <g id="partnerTag"><rect x="882" y="108" width="104" height="25" rx="12" fill="rgba(250,247,236,.92)" stroke="#b85c68" stroke-width="1.4"/>
-      <text id="partnerLabel" x="934" y="125" text-anchor="middle" font-size="14.5" fill="#2c302d" font-family="var(--serif)" font-weight="700">道侶 · 蘇晚晴</text></g>
-    </g>
-
-    <!-- 徒弟 kid disciple (front-left, unlocks 元嬰) -->
     <g id="compKid" class="companion" data-comp="kid" tabindex="0" role="button" aria-label="徒弟">
-      <ellipse class="compHalo" cx="700" cy="276" rx="44" ry="58" fill="url(#auraGrad)"/>
-      <ellipse cx="700" cy="320" rx="34" ry="7" fill="#2f3631" opacity=".25"/>
-      <g class="charBob3">
-        <path d="M672 318 Q676 272 688 254 Q700 246 712 254 Q724 272 728 318 Q700 325 672 318Z" fill="#7d9a72" stroke="#3a423c" stroke-width="2.2"/>
-        <path d="M700 252 L700 318 Q686 321 672 318 Q676 278 688 256Z" fill="#68855e" opacity=".7"/>
-        <path d="M689 254 L700 272 L711 254 L705 249 L700 258 L695 249Z" fill="#fbf8ef" stroke="#3a423c" stroke-width="1.4"/>
-        <path d="M680 288 Q700 295 720 288 L720 297 Q700 304 680 297Z" fill="#8a6d45"/>
-        <path d="M684 266 Q672 288 676 306 Q686 309 691 300 Q688 282 689 268Z" fill="#729068" stroke="#3a423c" stroke-width="1.8"/>
-        <path d="M716 266 Q728 288 724 306 Q714 309 709 300 Q712 282 711 268Z" fill="#729068" stroke="#3a423c" stroke-width="1.8"/>
-        <circle cx="682" cy="306" r="5.4" fill="#f2d5b0" stroke="#3a423c" stroke-width="1.4"/>
-        <circle cx="718" cy="306" r="5.4" fill="#f2d5b0" stroke="#3a423c" stroke-width="1.4"/>
-        <circle cx="686" cy="232" r="3.8" fill="#f2d5b0" stroke="#3a423c" stroke-width="1.4"/>
-        <circle cx="714" cy="232" r="3.8" fill="#f2d5b0" stroke="#3a423c" stroke-width="1.4"/>
-        <ellipse cx="700" cy="231" rx="14.5" ry="15.5" fill="#f6dcba" stroke="#3a423c" stroke-width="2"/>
-        <path d="M686 226 Q687 209 700 208 Q713 209 714 226 Q710 214 700 213 Q690 214 686 226Z" fill="#33302c"/>
-        <circle cx="687" cy="208" r="6" fill="#33302c"/><circle cx="713" cy="208" r="6" fill="#33302c"/>
-        <circle cx="687" cy="208" r="2.2" fill="#a83a2c"/><circle cx="713" cy="208" r="2.2" fill="#a83a2c"/>
-        <path d="M691 224 Q695 221.6 698 223.4 M702 223.4 Q705 221.6 709 224" fill="none" stroke="#33302c" stroke-width="2" stroke-linecap="round"/>
-        <g class="eyes" fill="#2c302d"><ellipse cx="694.5" cy="229.5" rx="2.3" ry="3"/><ellipse cx="705.5" cy="229.5" rx="2.3" ry="3"/>
-        <circle cx="695.4" cy="228.4" r=".8" fill="#fbf8ef"/><circle cx="706.4" cy="228.4" r=".8" fill="#fbf8ef"/></g>
-        <path d="M700 231 L698.8 235.6 Q700 236.8 701.6 235.8" fill="none" stroke="#b98d64" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M694 240 Q700 244.4 706 240" fill="none" stroke="#9a5a4a" stroke-width="1.9" stroke-linecap="round"/>
-        <ellipse cx="690" cy="237" rx="4" ry="2.4" fill="#e09a8e" opacity=".6"/>
-        <ellipse cx="710" cy="237" rx="4" ry="2.4" fill="#e09a8e" opacity=".6"/>
-      </g>
-      <g id="kidTag"><rect x="652" y="176" width="96" height="24" rx="12" fill="rgba(250,247,236,.92)" stroke="#7d9a72" stroke-width="1.4"/>
-      <text id="kidLabel" x="700" y="192" text-anchor="middle" font-size="14" fill="#2c302d" font-family="var(--serif)" font-weight="700">徒弟 · 阿豆</text></g>
+      <ellipse class="compHalo" cx="690" cy="262" rx="46" ry="64" fill="url(#auraGrad)"/>
+      <g transform="translate(690 322) scale(.62)"><g class="charBob3" id="compInner-kid"></g></g>
+      <g id="kidTag"><rect x="642" y="142" width="96" height="24" rx="12" fill="rgba(250,247,236,.94)" stroke="#7d9a72" stroke-width="1.4"/>
+      <text id="kidLabel" x="690" y="158" text-anchor="middle" font-size="14" fill="#2c302d" font-family="var(--serif)" font-weight="700">徒弟 · 阿豆</text></g>
     </g>
+    <g id="fxFront" pointer-events="none"></g>
 
     <!-- disciples carrying baskets -->
     <g id="disciples" opacity="0">
@@ -1051,6 +873,24 @@
   <div id="inkWash" aria-hidden="true"></div>
   <div id="breakModal" class="modalWrap" role="dialog" aria-modal="true" aria-label="突破確認"><div class="modal" id="breakModalBody"></div></div>
   <div id="raidModal" class="modalWrap" role="dialog" aria-modal="true" aria-label="秘境歷練"><div class="modal" id="raidModalBody"></div></div>
+  <div id="createModal" class="modalWrap" role="dialog" aria-modal="true" aria-label="揀選修士">
+    <div class="modal" style="width:min(620px,96vw)">
+      <h2>踏入仙途<span class="sealSm">創角</span></h2>
+      <p>揀你嘅修士。衣著會跟你嘅<b>境界、本命之道同師承</b>改變：由粗布行裝一路升到帝金天衣，
+      背後法陣、腳下蓮台、身邊靈寵逐級解鎖。之後喺「設定」隨時免費轉男／女，進度唔受影響。</p>
+      <div class="createGrid">
+        <button class="createCard" data-create-gender="male" aria-label="揀男修">
+          <svg id="createMale" viewBox="-95 -268 190 278" aria-hidden="true"></svg>
+          <b>男修</b><span>劍眉星目 · 金冠束髮<br>交領廣袖，劍氣凌霄</span>
+        </button>
+        <button class="createCard" data-create-gender="female" aria-label="揀女修">
+          <svg id="createFemale" viewBox="-95 -268 190 278" aria-hidden="true"></svg>
+          <b>女修</b><span>雲鬢花顏 · 面紗仙裳<br>層紗流裙，紫氣東來</span>
+        </button>
+      </div>
+      <p style="font-size:12.5px">預覽為高境界造型；開局著粗布行裝，升境界、擇道、拜師之後逐級換裝。</p>
+    </div>
+  </div>
   <div id="welcome" role="dialog" aria-label="閉關歸來">
     <h2>閉關歸來</h2>
     <p id="welcomeText"></p>
@@ -1065,22 +905,7 @@
   <div id="panel" aria-hidden="true"></div>
   <div id="realmBox">
     <div id="realmLine">
-      <span id="portrait" title="主角頭像（衣著隨境界改變）" aria-hidden="true"><svg viewBox="0 0 100 100">
-        <path id="portRobe" d="M14 100 Q20 66 50 62 Q80 66 86 100Z" fill="#fbf8ef" stroke="#3a423c" stroke-width="2.4"/>
-        <path d="M38 64 L50 84 L62 64 L55 60 L50 70 L45 60Z" fill="#fbf8ef" stroke="#3a423c" stroke-width="1.8"/>
-        <path id="portTrim" d="M38 64 L50 84 L46 88 L33 68Z" fill="#7d918c"/>
-        <path id="portTrim2" d="M62 64 L50 84 L54 88 L67 68Z" fill="#7d918c"/>
-        <ellipse cx="50" cy="42" rx="17" ry="18.5" fill="#f2d5b0" stroke="#3a423c" stroke-width="2.4"/>
-        <path d="M33 38 Q32 18 50 16 Q68 18 67 38 Q63 26 50 25 Q37 26 33 38Z" fill="#33302c"/>
-        <circle cx="50" cy="13" r="7.5" fill="#33302c"/>
-        <line x1="36" y1="10" x2="65" y2="17" stroke="#a83a2c" stroke-width="2.6" stroke-linecap="round"/>
-        <circle cx="67" cy="17.5" r="3" fill="#b08d4f"/>
-        <path d="M38 37 Q43 34.4 47 36.4 M53 36.4 Q57 34.4 62 37" fill="none" stroke="#33302c" stroke-width="2.6" stroke-linecap="round"/>
-        <ellipse cx="43" cy="42" rx="2.5" ry="3.2" fill="#2c302d"/><ellipse cx="57" cy="42" rx="2.5" ry="3.2" fill="#2c302d"/>
-        <path d="M50 44 L48.4 50 Q50 52 52.4 50.4" fill="none" stroke="#b98d64" stroke-width="1.6" stroke-linecap="round"/>
-        <path d="M43.5 55 Q50 59.4 56.5 55" fill="none" stroke="#9a5a4a" stroke-width="2" stroke-linecap="round"/>
-        <circle id="portAccent" cx="78" cy="80" r="7" fill="#7d918c" stroke="#fbf8ef" stroke-width="2"/>
-      </svg></span>
+      <span id="portrait" title="主角頭像（衣著隨境界、路線與師承改變）" aria-hidden="true"><svg id="portSvg" viewBox="0 0 100 100"></svg></span>
       <span id="realmName">練氣</span><span id="realmStage">初期</span>
       <span id="prestigeTag"></span><span id="injuryTag"></span>
       <button id="breakBtn" disabled>突破</button>
@@ -1106,7 +931,7 @@
   </nav>
   <div id="barMeta">
     <span id="saveTag" title="進度自動儲存於此裝置">未存檔</span>
-    <span id="verStamp">修仙掛機 v4</span>
+    <span id="verStamp">修仙掛機 v5</span>
   </div>
 </footer>
 
@@ -1144,16 +969,386 @@ var COMPANIONS={
   kid:{stage:12,rel:"徒弟",name:"阿豆",unlock:"元嬰後收徒",line:"師父師父！我今日又採咗好多靈草俾你！"},
   friend:{stage:16,rel:"好友",name:"陸青雲",unlock:"化神後重逢",line:"多年不見，你都化神啦。得閒一齊去秘境闖下？"}
 };
-/* outfit per realm tier: 練氣 plain -> 築基 blue trim -> 金丹 gold -> 元嬰 purple+halo -> 化神/合體 ornate -> 大乘 imperial */
-var OUTFITS=[
- {robe1:"#fbf8ef",robe2:"#ddd6c2",trim:"#7d918c",belt:"#8a7a52",cape:"#7a4a56",label:"素白道袍"},
- {robe1:"#eef3f6",robe2:"#c3d2de",trim:"#4c6b8a",belt:"#33424f",cape:"#4c6073",label:"青藍鑲邊袍"},
- {robe1:"#faf3df",robe2:"#e3d3a8",trim:"#b08d4f",belt:"#8c2f23",cape:"#8c5a3a",label:"金縷丹袍"},
- {robe1:"#f1ecf7",robe2:"#c9bce0",trim:"#6d5a9e",belt:"#4a3a6e",cape:"#5a4a7d",label:"紫氣元嬰袍"},
- {robe1:"#eef4ee",robe2:"#b9cdb9",trim:"#4c6b4f",belt:"#33473a",cape:"#42534c",label:"化神雲紋袍"},
- {robe1:"#f7efe2",robe2:"#dec39a",trim:"#9e6a3a",belt:"#6d4632",cape:"#7a4a3a",label:"合體玄紋袍"},
- {robe1:"#fbf0d8",robe2:"#e8c96a",trim:"#a83a2c",belt:"#8c2f23",cape:"#8c2f23",label:"大乘帝金袍"}
-];
+/*ART_START*/
+/* ===== v5 character art: original layered SVG, inspired by reference style =====
+   outfit = realm tier x path x teacher; gender changes face/hair/silhouette/cut */
+var PATH_STYLE={
+  jian:{light:"#eef7fa",main:"#a8d0de",deep:"#2e6b7a",accent:"#35b6c9",trim:"#c9a86a",glow:"#8fe8f5",iris:"#256b7d",femaleMain:"#9fd0e8"},
+  dan:{light:"#f2f7e6",main:"#9fc49a",deep:"#2f6b4f",accent:"#d9a441",trim:"#c9a86a",glow:"#ffd98a",iris:"#2f6b4f",femaleMain:"#3f9a8a"},
+  ti:{light:"#f7e8dd",main:"#c97a5a",deep:"#7d2e22",accent:"#e08a3c",trim:"#b08d4f",glow:"#ffb27a",iris:"#7d3a22",femaleMain:"#b84a4a"},
+  fu:{light:"#f1eaf8",main:"#b7a3dd",deep:"#4a3577",accent:"#9a6ee0",trim:"#c9a86a",glow:"#cfa8ff",iris:"#5a4390",femaleMain:"#7a5cc0"}
+};
+var TEACHER_STYLE={
+  jian:{color:"#35b6c9",emblem:"劍"},dan:{color:"#d9a441",emblem:"丹"},
+  ti:{color:"#e05a3c",emblem:"體"},fu:{color:"#9a6ee0",emblem:"符"}
+};
+var OUTFIT_NAMES=["粗布行裝","宗門道袍","錦繡法衣","雲霞仙裳","帝金天衣","玄天法袍","飛升仙衣"];
+var EFFECT_NAMES=["靈氣微塵","護體靈光","旋轉法陣 · 金丹光","蓮台 · 浮空法器","靈寵 · 雙重法陣","靈寵 · 天衣流光","光輪 · 雲海"];
+function outfitName(tier,path,gender){
+  tier=Math.max(0,Math.min(6,tier|0));
+  var n=OUTFIT_NAMES[tier];
+  if(tier===3&&gender==="male") n="雲霞法衣";
+  return (path&&BRANCHES[path]?BRANCHES[path].name+" · ":"")+n;
+}
+function teacherOf(){ return S.branch?BRANCHES[S.branch].teacher:null; }
+var __uid=0;
+function paletteFor(o){
+  var ps=o.path?PATH_STYLE[o.path]:{light:"#f4f1e6",main:"#b9c4bb",deep:"#54655e",accent:"#7d918c",trim:"#b08d4f",glow:"#e8d9a8",iris:"#3a423c",femaleMain:"#a9bab2"};
+  var p={light:ps.light,main:ps.main,deep:ps.deep,accent:ps.accent,trim:ps.trim,glow:ps.glow,iris:ps.iris};
+  if(o.tier===0){ p={light:"#dcc7a4",main:"#b09468",deep:"#6d5638",accent:o.path?ps.accent:"#8a6d45",trim:"#7a6248",glow:"#e8d9a8",iris:ps.iris}; }
+  else if(o.tier===1){ p.main=ps.light; }
+  else if(o.tier===3){ p.main=o.gender==="female"?ps.femaleMain:ps.light; }
+  else if(o.tier>=4){ p.main=o.gender==="female"?ps.femaleMain:ps.main; if(o.tier>=5&&o.gender!=="female") p.main=ps.deep; }
+  if(o.tier===6){ p.light="#fff8e6"; p.main=o.gender==="female"?ps.femaleMain:"#f0d9a0"; p.trim="#c9a86a"; }
+  if(o.palette){ for(var k in o.palette) p[k]=o.palette[k]; }
+  return p;
+}
+function cloudSwirl(x,y,s,color,op){
+  return '<path d="M'+x+' '+y+' q'+(10*s)+' '+(-9*s)+' '+(20*s)+' 0 q'+(8*s)+' '+(7*s)+' '+(-2*s)+' '+(11*s)
+    +' q'+(-9*s)+' '+(3*s)+' '+(-10*s)+' '+(-5*s)+'" fill="none" stroke="'+color+'" stroke-width="'+(1.7*s)
+    +'" stroke-linecap="round" opacity="'+op+'"/>';
+}
+function figureSVG(o){
+  o=o||{}; var gender=o.gender==="female"?"female":"male";
+  var tier=Math.max(0,Math.min(6,o.tier|0)), path=o.path||null, role=o.role||"main";
+  var p=paletteFor({gender:gender,tier:tier,path:path,palette:o.palette});
+  var uid="g"+(++__uid);
+  var hair=o.hair||(tier===0?"#3a2e26":"#2b2622");
+  var skin=o.skin||(gender==="female"?"#f7ddc2":"#f0d0a8");
+  var F=gender==="female", kid=role==="kid";
+  var sh=F?27:35, waist=F?16:23, hem=F?58:45;
+  if(kid){ sh=24; waist=18; hem=38; }
+  var s="";
+  s+='<defs>'
+    +'<linearGradient id="'+uid+'r" x1="0" y1="0" x2="0" y2="1">'
+    +'<stop offset="0" stop-color="'+p.light+'"/><stop offset=".45" stop-color="'+p.main+'"/>'
+    +'<stop offset="1" stop-color="'+p.deep+'"/></linearGradient>'
+    +'<linearGradient id="'+uid+'h" x1="0" y1="0" x2="0" y2="1">'
+    +'<stop offset="0" stop-color="'+hair+'"/><stop offset="1" stop-color="#171310"/></linearGradient>'
+    +'<radialGradient id="'+uid+'s" cx=".5" cy=".38" r=".75">'
+    +'<stop offset="0" stop-color="#fff0da"/><stop offset="1" stop-color="'+skin+'"/></radialGradient>'
+    +'<linearGradient id="'+uid+'gold" x1="0" y1="0" x2="1" y2="1">'
+    +'<stop offset="0" stop-color="#f0d9a0"/><stop offset=".55" stop-color="#c9a86a"/><stop offset="1" stop-color="#8a6d3a"/></linearGradient>'
+    +'<pattern id="'+uid+'bro" width="16" height="16" patternUnits="userSpaceOnUse">'
+    +'<circle cx="4" cy="4" r="1.6" fill="'+p.trim+'"/><path d="M10 13 q3 -4 6 0" fill="none" stroke="'+p.trim+'" stroke-width="1.1"/></pattern>'
+    +'</defs>';
+  /* veil + back hair + crescent ribbons */
+  if(F&&tier>=3&&role==="main")
+    s+='<path d="M-22 -228 Q-52 -170 -44 -84 Q-24 -104 -16 -150 L-14 -214Z M22 -228 Q52 -170 44 -84 Q24 -104 16 -150 L14 -214Z" fill="'+p.light+'" opacity=".38"/>';
+  if(tier>=3){
+    s+='<g class="ribbonSway"><path d="M-'+(sh+2)+' -174 Q-86 -146 -78 -80 L-63 -86 Q-68 -134 -28 -150 Q-38 -164 -'+(sh+2)+' -174Z" fill="'+p.accent+'" opacity=".55"/></g>'
+      +'<g class="ribbonSway" style="animation-delay:-2s"><path d="M'+(sh+2)+' -174 Q86 -146 78 -80 L63 -86 Q68 -134 28 -150 Q38 -164 '+(sh+2)+' -174Z" fill="'+p.accent+'" opacity=".55"/></g>';
+  }
+  if(tier>=4)
+    s+='<path d="M-34 -150 Q-88 -118 -80 -52 Q-58 -104 -32 -118Z M34 -150 Q88 -118 80 -52 Q58 -104 32 -118Z" fill="url(#'+uid+'gold)" opacity=".55"/>';
+  var hairW=F?27:21, hairBot=kid?-150:(F?-82:-96);
+  s+='<path d="M-'+(hairW-7)+' -226 C-'+(hairW+9)+' -192 -'+(hairW+5)+' -128 -'+(hairW-3)+' '+hairBot
+    +' Q0 '+(hairBot+12)+' '+(hairW-3)+' '+hairBot+' C'+(hairW+5)+' -128 '+(hairW+9)+' -192 '+(hairW-7)+' -226 Q0 -240 -'+(hairW-7)+' -226Z" fill="url(#'+uid+'h)"/>';
+  if(tier===0&&role==="main") /* bedroll on back */
+    s+='<g transform="rotate(14 34 -168)"><rect x="24" y="-206" width="19" height="76" rx="9" fill="#5c4a36" stroke="#3e3122" stroke-width="2"/>'
+      +'<path d="M24 -186 L43 -186 M24 -160 L43 -160" stroke="#8a6d45" stroke-width="3"/></g>';
+  if(role==="teacher") /* staff */
+    s+='<path d="M-52 -196 L-46 -4" stroke="#6d5836" stroke-width="5" stroke-linecap="round"/>'
+      +'<circle cx="-53" cy="-206" r="10" fill="none" stroke="url(#'+uid+'gold)" stroke-width="3.4"/>'
+      +'<circle cx="-53" cy="-206" r="3.4" fill="'+p.accent+'"/>';
+  /* skirt / robe lower */
+  var hemPath=tier===0
+    ? 'M-'+waist+' -134 Q-'+(hem-8)+' -78 -'+hem+' -14 L-'+(hem-16)+' -6 L-'+(hem-30)+' -16 L-14 -5 L0 -15 L14 -5 L'+(hem-30)+' -16 L'+(hem-16)+' -6 L'+hem+' -14 Q'+(hem-8)+' -78 '+waist+' -134Z'
+    : 'M-'+waist+' -134 Q-'+(hem-6)+' -80 -'+hem+' -10 Q-'+(hem/2)+' 3 0 -2 Q'+(hem/2)+' 3 '+hem+' -10 Q'+(hem-6)+' -80 '+waist+' -134Z';
+  s+='<path d="'+hemPath+'" fill="url(#'+uid+'r)" stroke="'+p.deep+'" stroke-width="2.2"/>';
+  if(tier>=2) s+='<path d="'+hemPath+'" fill="url(#'+uid+'bro)" opacity=".34"/>';
+  /* fabric folds + highlights */
+  [-0.62,-0.34,-0.12,0.12,0.34,0.62].forEach(function(f,i){
+    s+='<path d="M'+(waist*f*1.4)+' -128 Q'+(hem*f*0.92)+' -70 '+(hem*f)+' -12" fill="none" stroke="'
+      +(i%2?p.light:p.deep)+'" stroke-width="1.7" opacity="'+(i%2?0.5:0.32)+'"/>';
+  });
+  if(tier>=3) /* translucent overskirt / outer panels */
+    s+='<path d="M-'+waist+' -132 Q-'+(hem+8)+' -74 -'+(hem+4)+' -16 Q-'+(waist+8)+' -34 -'+(waist-2)+' -96Z" fill="'+p.light+'" opacity=".42"/>'
+      +'<path d="M'+waist+' -132 Q'+(hem+8)+' -74 '+(hem+4)+' -16 Q'+(waist+8)+' -34 '+(waist-2)+' -96Z" fill="'+p.light+'" opacity=".42"/>';
+  if(tier===0){ /* patches + stitching */
+    s+='<rect x="-34" y="-66" width="17" height="14" rx="2" fill="#8a7350" stroke="#5c4632" stroke-width="1.4" stroke-dasharray="3 2.4" transform="rotate(-6 -26 -59)"/>'
+      +'<rect x="16" y="-40" width="14" height="12" rx="2" fill="#77603f" stroke="#5c4632" stroke-width="1.4" stroke-dasharray="3 2.4" transform="rotate(5 23 -34)"/>'
+      +'<path d="M-20 -104 L18 -98" stroke="#5c4632" stroke-width="1.6" stroke-dasharray="4 3"/>';
+  }
+  if(tier>=2){ s+=cloudSwirl(-34,-58,1,p.trim,.75)+cloudSwirl(14,-84,.85,p.trim,.65)+cloudSwirl(-12,-30,.8,p.light,.7); }
+  if(tier>=4) s+='<path d="M-'+hem+' -14 Q0 4 '+hem+' -14" fill="none" stroke="'+p.glow+'" stroke-width="3" opacity=".75"/>';
+  /* boots / shoes */
+  s+='<path d="M-20 -8 L-6 -8 L-4 0 L-24 0 Q-26 -5 -20 -8Z M20 -8 L6 -8 L4 0 L24 0 Q26 -5 20 -8Z" fill="'
+    +(tier===0?"#5c4632":p.deep)+'" stroke="#33291d" stroke-width="1.6"/>';
+  /* torso */
+  s+='<path d="M-'+sh+' -176 Q0 -192 '+sh+' -176 L'+(waist+3)+' -126 Q0 -118 -'+(waist+3)+' -126Z" fill="url(#'+uid+'r)" stroke="'+p.deep+'" stroke-width="2.2"/>';
+  s+='<path d="M0 -188 L0 -122 Q-'+(waist+3)+' -122 -'+(waist+3)+' -126 L-'+sh+' -176 Q-'+(sh/2)+' -186 0 -188Z" fill="#000" opacity=".08"/>';
+  if(tier>=2) s+='<path d="M-'+sh+' -176 Q0 -192 '+sh+' -176 L'+(waist+3)+' -126 Q0 -118 -'+(waist+3)+' -126Z" fill="url(#'+uid+'bro)" opacity=".3"/>';
+  /* sleeves + arms (體修: short sleeves, forged forearms, bracers) */
+  var tiArms=path==="ti"&&role==="main";
+  [-1,1].forEach(function(side){
+    if(tiArms){
+      s+='<path d="M'+(side*sh)+' -176 Q'+(side*(sh+17))+' -156 '+(side*(sh+13))+' -134 L'+(side*(sh-4))+' -128 Q'+(side*(sh-2))+' -154 '+(side*(sh-6))+' -170Z" fill="url(#'+uid+'r)" stroke="'+p.deep+'" stroke-width="2"/>'
+        +'<path d="M'+(side*(sh+11))+' -136 Q'+(side*(sh+2))+' -116 '+(side*13)+' -110 L'+(side*9)+' -122 Q'+(side*(sh-6))+' -128 '+(side*(sh-2))+' -134Z" fill="'+skin+'" stroke="#b98d64" stroke-width="1.6"/>'
+        +'<path d="M'+(side*(sh+4))+' -130 L'+(side*(sh-8))+' -124 L'+(side*(sh-10))+' -114 L'+(side*(sh+1))+' -120Z" fill="#6d4632" stroke="url(#'+uid+'gold)" stroke-width="1.8"/>';
+    }else{
+      var sw=F?15:21;
+      s+='<path d="M'+(side*(sh-2))+' -178 Q'+(side*(sh+sw))+' -148 '+(side*(sh+sw-4))+' -98 Q'+(side*(sh-6))+' -90 '+(side*12)+' -104 Q'+(side*(sh-10))+' -140 '+(side*(sh-8))+' -168Z" fill="url(#'+uid+'r)" stroke="'+p.deep+'" stroke-width="2"/>'
+        +'<path d="M'+(side*(sh+sw-6))+' -104 Q'+(side*(sh-8))+' -94 '+(side*13)+' -106" fill="none" stroke="'+(tier>=2?p.trim:p.deep)+'" stroke-width="'+(tier>=4?3.4:2.2)+'" opacity=".9"/>';
+      if(F&&tier>=3) s+='<path d="M'+(side*(sh+sw))+' -140 Q'+(side*(sh+sw+10))+' -96 '+(side*(sh+2))+' -76 Q'+(side*(sh+sw-8))+' -104 '+(side*(sh+4))+' -132Z" fill="'+p.light+'" opacity=".4"/>';
+    }
+  });
+  /* collar: male cross-collar / female embroidered collar */
+  if(F){
+    s+='<path d="M-17 -184 Q0 -172 17 -184 L14 -168 Q0 -158 -14 -168Z" fill="'+p.light+'" stroke="'+(tier>=2?p.trim:p.deep)+'" stroke-width="2.2"/>'
+      +'<path d="M-13 -176 Q0 -167 13 -176" fill="none" stroke="'+p.accent+'" stroke-width="1.8" stroke-dasharray="3 2.4"/>';
+    if(tier>=2) s+='<path d="M-11 -166 Q0 -156 11 -166" fill="none" stroke="url(#'+uid+'gold)" stroke-width="2.2"/>'
+      +'<circle cx="0" cy="-158" r="4.4" fill="'+p.accent+'" stroke="url(#'+uid+'gold)" stroke-width="1.8"/>';
+  }else{
+    s+='<path d="M-16 -186 L2 -156 L-4 -150 L-22 -178Z M16 -186 L-2 -156 L4 -150 L22 -178Z" fill="'+p.light+'" stroke="'+p.deep+'" stroke-width="1.7"/>'
+      +'<path d="M-16 -186 L2 -156 M16 -186 L-2 -156" stroke="'+(tier>=1?p.accent:p.deep)+'" stroke-width="'+(tier>=4?3.2:2.2)+'"/>';
+  }
+  if(tier>=4) /* ornate shoulder pieces */
+    s+='<path d="M-'+(sh+3)+' -180 Q-'+(sh-12)+' -194 -12 -188 Q-'+(sh-16)+' -176 -'+(sh-2)+' -168Z M'+(sh+3)+' -180 Q'+(sh-12)+' -194 12 -188 Q'+(sh-16)+' -176 '+(sh-2)+' -168Z" fill="url(#'+uid+'gold)" stroke="#8a6d3a" stroke-width="1.6"/>'
+      +'<circle cx="-'+(sh-6)+'" cy="-180" r="3.6" fill="'+p.accent+'"/><circle cx="'+(sh-6)+'" cy="-180" r="3.6" fill="'+p.accent+'"/>';
+  /* belt / sash + teacher-line sash */
+  var beltC=tier===0?"#7a6248":(tier>=2?"url(#"+uid+"gold)":p.deep);
+  s+='<path d="M-'+(waist+4)+' -136 Q0 -129 '+(waist+4)+' -136 L'+(waist+3)+' -124 Q0 -117 -'+(waist+3)+' -124Z" fill="'+beltC+'" stroke="'+p.deep+'" stroke-width="1.5"/>';
+  if(tier===0) s+='<path d="M-6 -130 Q-10 -112 -6 -100 M6 -130 Q10 -114 5 -102" fill="none" stroke="#7a6248" stroke-width="3" stroke-linecap="round"/>';
+  else{
+    var sashC=o.teacher&&TEACHER_STYLE[o.teacher]?TEACHER_STYLE[o.teacher].color:p.accent;
+    s+='<path d="M-'+(waist-2)+' -126 Q-'+(waist+4)+' -96 -'+(waist-4)+' -72 Q-'+(waist-12)+' -98 -'+(waist-10)+' -124Z" fill="'+sashC+'" opacity=".92"/>'
+      +'<path d="M'+(waist-2)+' -126 Q'+(waist+4)+' -100 '+(waist-4)+' -80 Q'+(waist-12)+' -102 '+(waist-10)+' -124Z" fill="'+sashC+'" opacity=".75"/>';
+    if(tier>=2) s+='<rect x="-9" y="-136" width="18" height="13" rx="3" fill="url(#'+uid+'gold)" stroke="#8a6d3a" stroke-width="1.5"/>'
+      +'<circle cx="0" cy="-129.5" r="4" fill="'+p.accent+'"/>';
+  }
+  /* teacher emblem pendant */
+  if(o.teacher&&TEACHER_STYLE[o.teacher]){
+    var tc=TEACHER_STYLE[o.teacher];
+    s+='<circle cx="0" cy="-147" r="8.6" fill="'+tc.color+'" stroke="url(#'+uid+'gold)" stroke-width="2.4"/>'
+      +'<text x="0" y="-143" text-anchor="middle" font-size="10" fill="#fff8e6" font-family="var(--calli)">'+tc.emblem+'</text>';
+  }
+  /* path props */
+  if(path==="jian"&&role==="main"){
+    s+='<g transform="translate(-54 -122) rotate(20)"><path d="M0 -52 L4.4 14 L0 22 L-4.4 14Z" fill="#e6f0f2" stroke="#46524b" stroke-width="1.7"/>'
+      +'<rect x="-11" y="22" width="22" height="5" rx="2.4" fill="url(#'+uid+'gold)"/>'
+      +'<rect x="-2.6" y="27" width="5.2" height="15" rx="2.4" fill="#33424f"/>'
+      +'<path d="M0 42 Q7 56 1 70" fill="none" stroke="'+p.accent+'" stroke-width="2.6" stroke-linecap="round"/></g>';
+  }else if(path==="dan"&&role==="main"){
+    s+='<g><ellipse cx="'+(waist+12)+'" cy="-112" rx="10" ry="13" fill="#3f7a5a" stroke="#2f5540" stroke-width="1.8"/>'
+      +'<ellipse cx="'+(waist+12)+'" cy="-126" rx="6.4" ry="7.4" fill="#5d9a72" stroke="#2f5540" stroke-width="1.6"/>'
+      +'<rect x="'+(waist+8)+'" y="-137" width="8" height="6" fill="#8c2f23"/>'
+      +'<path d="M'+(waist+12)+' -120 Q'+(waist+2)+' -112 '+(waist+12)+' -104" fill="none" stroke="url(#'+uid+'gold)" stroke-width="2"/></g>';
+  }else if(path==="fu"&&role==="main"){
+    s+='<g class="floaty"><g transform="translate(46 -150) rotate(8)"><rect x="-9" y="-26" width="18" height="52" rx="2" fill="#e8c96a" stroke="#b08d4f" stroke-width="1.6"/>'
+      +'<text x="0" y="-8" text-anchor="middle" font-size="13" fill="#a83a2c" font-family="var(--calli)">符</text>'
+      +'<path d="M-5 0 Q0 6 5 0 M-5 11 Q0 17 5 11" fill="none" stroke="#a83a2c" stroke-width="1.6"/></g></g>'
+      +'<text x="-'+(waist+2)+'" y="-96" font-size="12" fill="'+p.glow+'" font-family="var(--calli)" opacity=".9">鎮</text>'
+      +'<text x="'+waist+'" y="-66" font-size="12" fill="'+p.glow+'" font-family="var(--calli)" opacity=".8">靈</text>';
+  }else if(path==="ti"&&role==="main"){
+    s+='<path d="M-15 -222 Q0 -230 15 -222 L15 -215 Q0 -222 -15 -215Z" fill="#a83a2c"/>'
+      +'<path d="M15 -220 Q27 -212 25 -196 Q19 -208 13 -212Z" fill="#8c2f23"/>';
+  }
+  if(role==="friend")
+    s+='<g transform="translate(48 -122) rotate(16)"><path d="M0 0 L-24 -36 Q0 -48 24 -36Z" fill="#efe3c2" stroke="#b08d4f" stroke-width="1.7"/>'
+      +'<path d="M0 0 L-14 -40 M0 0 L0 -45 M0 0 L14 -40" stroke="#b08d4f" stroke-width="1.2"/>'
+      +'<text x="0" y="-24" text-anchor="middle" font-size="12" fill="#8c2f23" font-family="var(--calli)">雲</text></g>';
+  /* hands + qi orb at dantian */
+  s+='<ellipse cx="-10" cy="-112" rx="8" ry="5.4" fill="'+skin+'" stroke="#b98d64" stroke-width="1.4" transform="rotate(-16 -10 -112)"/>'
+    +'<ellipse cx="10" cy="-112" rx="8" ry="5.4" fill="'+skin+'" stroke="#b98d64" stroke-width="1.4" transform="rotate(16 10 -112)"/>';
+  if(tier>=1||role!=="main")
+    s+='<circle class="orbPulse" cx="0" cy="-120" r="'+(tier>=2?13:9)+'" fill="'+p.glow+'" opacity=".45"/>'
+      +'<circle cx="0" cy="-120" r="'+(tier>=2?5.6:4)+'" fill="#fff3cf"/>';
+  if(path==="dan"&&role==="main"&&tier>=1)
+    s+='<path d="M0 -138 Q7 -128 0 -119 Q-7 -128 0 -138Z" fill="#f0a04c" opacity=".92"/><path d="M0 -132 Q3.6 -126 0 -121 Q-3.6 -126 0 -132Z" fill="#ffe1a0"/>';
+  /* neck + head */
+  s+='<rect x="-6" y="-192" width="12" height="14" rx="4" fill="'+skin+'"/>';
+  s+='<circle cx="-16" cy="-206" r="4.4" fill="'+skin+'" stroke="#b98d64" stroke-width="1.2"/>'
+    +'<circle cx="16" cy="-206" r="4.4" fill="'+skin+'" stroke="#b98d64" stroke-width="1.2"/>';
+  if(F&&tier>=1) s+='<path d="M-16 -202 L-16 -192 M16 -202 L16 -192" stroke="url(#'+uid+'gold)" stroke-width="1.8"/>'
+    +'<circle cx="-16" cy="-189" r="2.8" fill="'+p.accent+'"/><circle cx="16" cy="-189" r="2.8" fill="'+p.accent+'"/>';
+  var face=F
+    ? 'M-15 -220 Q-16.5 -200 -8 -189 Q0 -183 8 -189 Q16.5 -200 15 -220 Q7 -233 0 -233 Q-7 -233 -15 -220Z'
+    : 'M-16 -220 Q-17 -198 -10 -187 Q0 -181.5 10 -187 Q17 -198 16 -220 Q8 -232 0 -232 Q-8 -232 -16 -220Z';
+  if(kid) face='M-16 -218 Q-17 -196 -8 -188 Q0 -183 8 -188 Q17 -196 16 -218 Q8 -231 0 -231 Q-8 -231 -16 -218Z';
+  s+='<path d="'+face+'" fill="url(#'+uid+'s)" stroke="#a87f5c" stroke-width="1.5"/>';
+  if(role==="teacher")
+    s+='<path d="M-13 -196 Q-12 -158 0 -146 Q12 -158 13 -196 Q7 -186 0 -186 Q-7 -186 -13 -196Z" fill="#e8e4da" stroke="#b9b4a4" stroke-width="1.4"/>'
+      +'<path d="M-6 -188 Q-5 -166 0 -156 M6 -188 Q5 -166 0 -156" fill="none" stroke="#c9c4b4" stroke-width="1.4"/>';
+  /* face features */
+  var browC=role==="teacher"?"#f2efe6":hair;
+  if(F){
+    s+='<path d="M-12.5 -214 Q-7 -217.5 -2.5 -214.6 M2.5 -214.6 Q7 -217.5 12.5 -214" fill="none" stroke="'+browC+'" stroke-width="1.9" stroke-linecap="round"/>'
+      +'<g class="eyes"><ellipse cx="-7" cy="-206.5" rx="3.1" ry="4" fill="#fff"/><ellipse cx="7" cy="-206.5" rx="3.1" ry="4" fill="#fff"/>'
+      +'<circle cx="-7" cy="-206" r="2.3" fill="'+p.iris+'"/><circle cx="7" cy="-206" r="2.3" fill="'+p.iris+'"/>'
+      +'<circle cx="-7" cy="-206" r="1.05" fill="#1c1a18"/><circle cx="7" cy="-206" r="1.05" fill="#1c1a18"/>'
+      +'<circle cx="-7.8" cy="-207.4" r=".75" fill="#fff"/><circle cx="6.2" cy="-207.4" r=".75" fill="#fff"/></g>'
+      +'<path d="M-10.4 -209 Q-7 -211.4 -3.6 -209 M3.6 -209 Q7 -211.4 10.4 -209" fill="none" stroke="#2b2622" stroke-width="1.9" stroke-linecap="round"/>'
+      +'<path d="M-10.4 -209 L-12.4 -210.6 M10.4 -209 L12.4 -210.6" stroke="#2b2622" stroke-width="1.6" stroke-linecap="round"/>'
+      +'<path d="M0 -204 L-1.6 -198 Q0 -196.6 2 -198" fill="none" stroke="#c49a72" stroke-width="1.3" stroke-linecap="round"/>'
+      +'<path d="M-4.6 -191.5 Q0 -194 4.6 -191.5 Q2.4 -187.6 0 -187.8 Q-2.4 -187.6 -4.6 -191.5Z" fill="#c25a68"/>'
+      +'<ellipse cx="-11" cy="-197" rx="4" ry="2.4" fill="#e8a08e" opacity=".55"/><ellipse cx="11" cy="-197" rx="4" ry="2.4" fill="#e8a08e" opacity=".55"/>'
+      +'<circle cx="9.5" cy="-193" r="1" fill="#6d4a3a"/>';
+    if(tier>=2) s+='<path d="M0 -222 L3.4 -217 L0 -212.6 L-3.4 -217Z" fill="'+p.accent+'" opacity=".9"/>';
+  }else{
+    s+='<path d="M-13 -214.5 Q-7 -217 -2 -214.8 M2 -214.8 Q7 -217 13 -214.5" fill="none" stroke="'+browC+'" stroke-width="'+(role==="teacher"?3.4:2.9)+'" stroke-linecap="round"/>'
+      +'<g class="eyes"><ellipse cx="-7" cy="-206.5" rx="2.9" ry="3.4" fill="#fff"/><ellipse cx="7" cy="-206.5" rx="2.9" ry="3.4" fill="#fff"/>'
+      +'<circle cx="-7" cy="-206.2" r="2" fill="'+p.iris+'"/><circle cx="7" cy="-206.2" r="2" fill="'+p.iris+'"/>'
+      +'<circle cx="-7" cy="-206.2" r=".95" fill="#1c1a18"/><circle cx="7" cy="-206.2" r=".95" fill="#1c1a18"/>'
+      +'<circle cx="-7.7" cy="-207.4" r=".65" fill="#fff"/><circle cx="6.3" cy="-207.4" r=".65" fill="#fff"/></g>'
+      +'<path d="M-10 -209.4 Q-7 -211 -4 -209.4 M4 -209.4 Q7 -211 10 -209.4" fill="none" stroke="#2b2622" stroke-width="1.7" stroke-linecap="round"/>'
+      +'<path d="M0 -204 L-2 -197.6 Q0 -196 2.6 -197.8" fill="none" stroke="#b98d64" stroke-width="1.5" stroke-linecap="round"/>'
+      +'<path d="M-5 -191 Q0 -188.6 5 -191" fill="none" stroke="#9a5a4a" stroke-width="1.9" stroke-linecap="round"/>';
+    if(kid) s+='<ellipse cx="-11" cy="-197" rx="4.2" ry="2.6" fill="#e8a08e" opacity=".6"/><ellipse cx="11" cy="-197" rx="4.2" ry="2.6" fill="#e8a08e" opacity=".6"/>';
+  }
+  /* front hair */
+  if(kid){
+    s+='<path d="M-16 -216 Q-15 -234 0 -234 Q15 -234 16 -216 Q10 -226 0 -226 Q-10 -226 -16 -216Z" fill="url(#'+uid+'h)"/>'
+      +'<circle cx="-15" cy="-232" r="7.4" fill="url(#'+uid+'h)"/><circle cx="15" cy="-232" r="7.4" fill="url(#'+uid+'h)"/>'
+      +'<circle cx="-15" cy="-232" r="2.6" fill="#c25a68"/><circle cx="15" cy="-232" r="2.6" fill="#c25a68"/>';
+  }else if(F){
+    s+='<path d="M-16 -214 Q-17 -236 0 -237 Q17 -236 16 -214 Q12 -228 0 -228.6 Q-12 -228 -16 -214Z" fill="url(#'+uid+'h)"/>'
+      +'<path d="M-15 -222 Q-20 -188 -15 -158 Q-10 -188 -11 -218Z M15 -222 Q20 -188 15 -158 Q10 -188 11 -218Z" fill="url(#'+uid+'h)"/>'
+      +'<path d="M-9 -234 Q0 -240 9 -234" fill="none" stroke="#4c423a" stroke-width="1.6"/>';
+    if(tier===0){
+      s+='<circle cx="0" cy="-238" r="7" fill="url(#'+uid+'h)"/>'
+        +'<path d="M-14 -228 Q0 -234 14 -228 L14 -223 Q0 -229 -14 -223Z" fill="#8a6d45"/>';
+    }else{
+      s+='<ellipse cx="0" cy="-240" rx="10" ry="8" fill="url(#'+uid+'h)"/>'
+        +'<path d="M-9 -243 Q0 -249 9 -243 M-10 -238 Q0 -244 10 -238" fill="none" stroke="#55483e" stroke-width="1.7"/>'
+        +'<line x1="-16" y1="-246" x2="15" y2="-237" stroke="url(#'+uid+'gold)" stroke-width="2.6" stroke-linecap="round"/>'
+        +'<circle cx="17" cy="-236.6" r="3.4" fill="'+p.accent+'"/>'
+        +'<path d="M17 -233 Q20 -224 17 -216" fill="none" stroke="url(#'+uid+'gold)" stroke-width="1.6"/>'
+        +'<circle cx="17" cy="-213" r="2.4" fill="'+p.accent+'"/>';
+      if(tier>=2) s+='<g fill="'+p.accent+'"><circle cx="-12" cy="-240" r="3.2"/><circle cx="-16" cy="-236" r="2.6"/><circle cx="-9" cy="-235" r="2.4"/></g>'
+        +'<circle cx="-12" cy="-238" r="1.4" fill="#fff3cf"/>';
+      if(tier>=4) s+='<path d="M-13 -244 L-8 -256 L-3 -246 L0 -259 L3 -246 L8 -256 L13 -244 Q0 -238 -13 -244Z" fill="url(#'+uid+'gold)" stroke="#8a6d3a" stroke-width="1.5"/>'
+        +'<circle cx="0" cy="-248" r="3.4" fill="'+p.accent+'"/>';
+    }
+  }else{
+    s+='<path d="M-16.5 -214 Q-17 -236 0 -237 Q17 -236 16.5 -214 Q13 -227 2 -228 Q-11 -228 -16.5 -214Z" fill="url(#'+uid+'h)"/>'
+      +'<path d="M-15 -220 Q-19 -190 -15 -164 Q-11 -192 -11.5 -216Z M15 -220 Q19 -190 15 -164 Q11 -192 11.5 -216Z" fill="url(#'+uid+'h)"/>';
+    if(tier===0){
+      s+='<circle cx="2" cy="-240" r="7.6" fill="url(#'+uid+'h)"/>'
+        +'<path d="M6 -244 Q20 -226 16 -198 Q10 -222 2 -234Z" fill="url(#'+uid+'h)"/>'
+        +'<path d="M-5 -238 Q2 -243 9 -238" fill="none" stroke="#7a6248" stroke-width="2.6"/>';
+    }else{
+      s+='<circle cx="0" cy="-241" r="8.4" fill="url(#'+uid+'h)"/>'
+        +'<line x1="-15" y1="-245" x2="15" y2="-238" stroke="'+(tier>=2?"url(#"+uid+"gold)":p.accent)+'" stroke-width="2.6" stroke-linecap="round"/>'
+        +'<circle cx="16.6" cy="-237.6" r="3" fill="'+p.accent+'"/>';
+      if(tier>=2) s+='<path d="M-10 -244 Q0 -254 10 -244 L8 -236 Q0 -242 -8 -236Z" fill="url(#'+uid+'gold)" stroke="#8a6d3a" stroke-width="1.5"/>'
+        +'<circle cx="0" cy="-245" r="3" fill="'+p.accent+'"/>';
+      if(tier>=4) s+='<path d="M-13 -242 L-8 -255 L-3 -245 L0 -258 L3 -245 L8 -255 L13 -242 Q0 -236 -13 -242Z" fill="url(#'+uid+'gold)" stroke="#8a6d3a" stroke-width="1.5"/>';
+    }
+  }
+  return s;
+}
+function magicCircleSVG(cx,cy,r,color,glow,doubleRing){
+  var glyphs="☰☱☲☳☴☵☶☷", s="";
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+color+'" opacity=".07"/>'
+    +'<g class="spinSlow" style="transform-origin:'+cx+'px '+cy+'px">'
+    +'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="2.6" opacity=".85"/>'
+    +'<circle cx="'+cx+'" cy="'+cy+'" r="'+(r-13)+'" fill="none" stroke="'+glow+'" stroke-width="1.6" stroke-dasharray="9 7" opacity=".9"/>';
+  for(var i=0;i<8;i++){
+    var a=i*Math.PI/4, x=cx+Math.cos(a)*(r-26), y=cy+Math.sin(a)*(r-26);
+    s+='<text x="'+x.toFixed(1)+'" y="'+(y+6).toFixed(1)+'" text-anchor="middle" font-size="19" fill="'+color+'" opacity=".92">'+glyphs.charAt(i)+'</text>';
+    var x2=cx+Math.cos(a+Math.PI/8)*r, y2=cy+Math.sin(a+Math.PI/8)*r;
+    s+='<circle cx="'+x2.toFixed(1)+'" cy="'+y2.toFixed(1)+'" r="3" fill="'+glow+'"/>';
+  }
+  s+='</g><g class="spinRev" style="transform-origin:'+cx+'px '+cy+'px">'
+    +'<circle cx="'+cx+'" cy="'+cy+'" r="'+(r-42)+'" fill="none" stroke="'+color+'" stroke-width="1.8" stroke-dasharray="4 8" opacity=".8"/>';
+  var pts="";
+  for(var j=0;j<8;j++){ var a2=j*Math.PI/4+Math.PI/8;
+    pts+=(cx+Math.cos(a2)*(r-42)).toFixed(1)+","+(cy+Math.sin(a2)*(r-42)).toFixed(1)+" "; }
+  s+='<polygon points="'+pts+'" fill="none" stroke="'+glow+'" stroke-width="1.4" opacity=".65"/></g>';
+  if(doubleRing)
+    s+='<g class="spinRev" style="transform-origin:'+cx+'px '+cy+'px">'
+      +'<circle cx="'+cx+'" cy="'+cy+'" r="'+(r+17)+'" fill="none" stroke="'+glow+'" stroke-width="2" stroke-dasharray="16 10" opacity=".75"/></g>';
+  return s;
+}
+function lotusSVG(cx,cy,color,glow){
+  var s='<ellipse cx="'+cx+'" cy="'+(cy+8)+'" rx="104" ry="15" fill="#2f3631" opacity=".22"/>';
+  [-72,-48,-24,0,24,48,72].forEach(function(dx,i){
+    var h=i===3?34:(Math.abs(dx)===24?28:21);
+    s+='<path d="M'+(cx+dx-17)+' '+(cy+8)+' Q'+(cx+dx)+' '+(cy-h)+' '+(cx+dx+17)+' '+(cy+8)
+      +' Q'+(cx+dx)+' '+(cy+15)+' '+(cx+dx-17)+' '+(cy+8)+'Z" fill="'+(i%2?color:glow)
+      +'" opacity="'+(i%2?0.82:0.62)+'" stroke="#fff8e6" stroke-width="1.2"/>';
+  });
+  [-52,-26,0,26,52].forEach(function(dx){
+    s+='<path d="M'+(cx+dx-14)+' '+(cy+12)+' Q'+(cx+dx)+' '+(cy-12)+' '+(cx+dx+14)+' '+(cy+12)
+      +' Q'+(cx+dx)+' '+(cy+18)+' '+(cx+dx-14)+' '+(cy+12)+'Z" fill="#f6d9e2" opacity=".9" stroke="#fff" stroke-width="1"/>';
+  });
+  s+='<ellipse cx="'+cx+'" cy="'+(cy+7)+'" rx="34" ry="9" fill="#e8c96a" opacity=".9"/>';
+  return s;
+}
+function orbitItemSVG(path,color,glow){
+  if(path==="jian") return '<g><path d="M0 -30 L4 12 L0 19 L-4 12Z" fill="#e6f0f2" stroke="#46524b" stroke-width="1.6"/>'
+    +'<rect x="-10" y="19" width="20" height="4.6" rx="2" fill="#c9a86a"/><rect x="-2.4" y="23" width="4.8" height="13" rx="2" fill="#33424f"/></g>';
+  if(path==="dan") return '<g><circle cx="0" cy="0" r="11" fill="#f3dfae" stroke="#c9a86a" stroke-width="2"/>'
+    +'<path d="M-11 0 Q0 -8 11 0" fill="none" stroke="#d9a441" stroke-width="2"/><circle cx="0" cy="-3" r="3" fill="'+glow+'"/></g>';
+  if(path==="ti") return '<g><circle cx="0" cy="0" r="15" fill="'+glow+'" opacity=".4"/>'
+    +'<path d="M-9 6 Q-12 -8 -3 -11 L8 -11 Q14 -6 11 4 Q6 12 -3 11 Q-8 10 -9 6Z" fill="#e8b08a" stroke="#9a5a3a" stroke-width="1.8"/>'
+    +'<path d="M-8 -4 L10 -4 M-6 3 L11 3" stroke="#9a5a3a" stroke-width="1.5"/></g>';
+  if(path==="fu") return '<g transform="rotate(8)"><rect x="-9" y="-24" width="18" height="48" rx="2" fill="#e8c96a" stroke="#b08d4f" stroke-width="1.6"/>'
+    +'<text x="0" y="-6" text-anchor="middle" font-size="13" fill="#a83a2c" font-family="var(--calli)">符</text>'
+    +'<path d="M-5 2 Q0 8 5 2 M-5 13 Q0 19 5 13" fill="none" stroke="#a83a2c" stroke-width="1.6"/></g>';
+  return '<g><circle cx="0" cy="0" r="12" fill="'+glow+'" opacity=".45"/><circle cx="0" cy="0" r="5.4" fill="#fff3cf"/></g>';
+}
+function petSVG(color,glow){
+  return '<g class="petBob"><ellipse cx="0" cy="4" rx="34" ry="7" fill="#2f3631" opacity=".22"/>'
+    +'<g class="ribbonSway"><path d="M-24 -22 Q-58 -44 -62 -14 Q-44 -24 -28 -10Z" fill="#f4ecdc" stroke="'+color+'" stroke-width="1.8"/></g>'
+    +'<g class="ribbonSway" style="animation-delay:-1.4s"><path d="M-22 -30 Q-50 -62 -58 -34 Q-40 -38 -26 -18Z" fill="#fbf6ea" stroke="'+color+'" stroke-width="1.8"/></g>'
+    +'<path d="M-26 -18 Q-52 -30 -54 -6 Q-38 -12 -26 -6Z" fill="#efe2cc" stroke="'+color+'" stroke-width="1.8"/>'
+    +'<ellipse cx="-2" cy="-16" rx="27" ry="15" fill="#f7f0df" stroke="'+color+'" stroke-width="1.9"/>'
+    +'<path d="M-18 -4 L-18 4 M14 -4 L14 4" stroke="'+color+'" stroke-width="4" stroke-linecap="round"/>'
+    +'<circle cx="24" cy="-30" r="14" fill="#fbf6ea" stroke="'+color+'" stroke-width="1.9"/>'
+    +'<path d="M14 -41 L16 -56 L24 -43 M27 -43 L34 -56 L35 -40" fill="#fbf6ea" stroke="'+color+'" stroke-width="1.8"/>'
+    +'<path d="M17 -44 L18 -51 L21 -44 M30 -44 L33 -51 L33.4 -43" fill="#e8a08e"/>'
+    +'<circle cx="28" cy="-30" r="2.2" fill="#2b2622"/><circle cx="36" cy="-25" r="1.8" fill="#8c5a4a"/>'
+    +'<path d="M30 -21 Q34 -18 37 -21" fill="none" stroke="#8c5a4a" stroke-width="1.5"/>'
+    +'<circle cx="16" cy="-15" r="4.6" fill="#c9a86a" stroke="#8a6d3a" stroke-width="1.4"/>'
+    +'<circle cx="24" cy="-46" r="3" fill="'+glow+'"/></g>';
+}
+function effectsSVG(tier,path){
+  var ps=path?PATH_STYLE[path]:{accent:"#b08d4f",glow:"#e8d9a8",deep:"#54655e"};
+  var s="";
+  if(tier===0){
+    [[-70,-60],[-46,-130],[58,-96],[76,-170],[-84,-190],[40,-210]].forEach(function(pt,i){
+      s+='<circle class="mote" style="animation-delay:-'+(i*0.7)+'s" cx="'+(800+pt[0])+'" cy="'+(320+pt[1])+'" r="3.2" fill="#e8d9a8" opacity=".75"/>';
+    });
+    return s;
+  }
+  s+='<ellipse class="auraRing" cx="800" cy="205" rx="104" ry="118" fill="none" stroke="'+ps.glow+'" stroke-width="2.4" opacity=".65"/>'
+    +'<ellipse cx="800" cy="205" rx="92" ry="106" fill="'+ps.glow+'" opacity=".1"/>';
+  if(tier>=2) s+=magicCircleSVG(800,202,tier>=4?126:112,ps.accent,ps.glow,tier>=4);
+  if(tier>=3){
+    s+=lotusSVG(800,318,ps.accent,ps.glow);
+    s+='<g class="spinSlow" style="transform-origin:800px 202px">';
+    [0,90,180,270].forEach(function(deg){
+      var a=deg*Math.PI/180, x=800+Math.cos(a)*104, y=202+Math.sin(a)*104;
+      s+='<g transform="translate('+x.toFixed(0)+' '+y.toFixed(0)+')">'+orbitItemSVG(path,ps.accent,ps.glow)+'</g>';
+    });
+    s+='</g>';
+  }
+  if(tier>=6){
+    s+='<g class="spinSlow" style="transform-origin:800px 108px"><circle cx="800" cy="108" r="40" fill="none" stroke="#c9a86a" stroke-width="3.4" stroke-dasharray="11 7"/>'
+      +'<circle cx="800" cy="108" r="49" fill="none" stroke="#f0d9a0" stroke-width="1.8" opacity=".85"/></g>'
+      +'<g fill="#fffaf0" opacity=".92"><ellipse cx="706" cy="326" rx="86" ry="17"/><ellipse cx="800" cy="334" rx="112" ry="19"/>'
+      +'<ellipse cx="898" cy="326" rx="86" ry="17"/></g>';
+  }
+  return s;
+}
+function companionFigure(key){
+  var tier=realmTier(), path=S.branch;
+  if(key==="teacher") return figureSVG({gender:"male",tier:Math.max(2,tier),path:path,role:"teacher",
+    hair:"#e8e4da",palette:{light:"#eef0e8",main:path?PATH_STYLE[path].main:"#9aa79c",deep:path?PATH_STYLE[path].deep:"#54655e"}});
+  if(key==="partner"){
+    var pg=S.gender==="female"?"male":"female";
+    return figureSVG({gender:pg,tier:Math.max(2,tier),path:path,role:"partner",
+      palette:pg==="female"?{accent:"#c25a68"}:{main:"#a8c4de",accent:"#5d84a8"}});
+  }
+  if(key==="kid") return figureSVG({gender:"female",tier:1,path:null,role:"kid",
+    palette:{light:"#f2f7e6",main:"#a9c89a",deep:"#4c6b4f",accent:"#c25a68"}});
+  return figureSVG({gender:"male",tier:Math.max(2,tier),path:path,role:"friend",
+    palette:{light:"#eef3f8",main:"#93aec4",deep:"#3d5468",accent:"#c9a86a"}});
+}
+/*ART_END*/
+
 function realmTier(){ return Math.floor(S.stage/4); }
 function breakPillName(){ var n=["築基丹","結金丹","凝嬰丹","化神丹","合體丹","大乘丹","飛升丹"]; return n[Math.min(6,realmTier())]; }
 var PILLS={
@@ -1190,11 +1385,12 @@ function artifactSum(field){ var t=0; (S.artifacts||[]).forEach(function(id){var
 function hasCompanion(key){ return S.stage>=COMPANIONS[key].stage; }
 function companionName(key){
   if(key==="teacher"&&S.branch) return BRANCHES[S.branch].teacher;
+  if(key==="partner"&&S.gender==="female") return "道侶 · 顧長風";
   return COMPANIONS[key].rel+" · "+COMPANIONS[key].name;
 }
 
 function freshState(){
-  return {v:4,qi:0,stone:60,herb:0,pill:1,stage:0,
+  return {v:5,gender:null,qi:0,stone:60,herb:0,pill:1,stage:0,
     pillStock:{break:0,humai:0,heal:0},hardTrain:0,injuryUntil:0,injuryLevel:0,
     helpBuff:0,helpSource:"",helpReady:{},frenzyUntil:0,
     raidTokens:1,raidTokenAt:Date.now(),raidWins:0,raidRuns:0,artifacts:[],breakFails:0,
@@ -1236,8 +1432,9 @@ function sanitize(d){
   if(!Array.isArray(f.questClaimed)) f.questClaimed=[];
   if(!f.questProg||typeof f.questProg!=="object") f.questProg={};
   if(f.branch&&!BRANCHES[f.branch]) f.branch=null;
+  if(f.gender!=="male"&&f.gender!=="female") f.gender=null; /* v4 saves: prompt once, progress kept */
   f.prestige=Math.max(0,Math.floor(+f.prestige||0));
-  f.v=4;
+  f.v=5;
   return f;
 }
 function save(forceBackup){
@@ -1273,11 +1470,11 @@ function exportCode(){
   var json=JSON.stringify(S), bin="";
   var bytes=new TextEncoder().encode(json);
   bytes.forEach(function(b){ bin+=String.fromCharCode(b); });
-  return "XIUXIAN4."+btoa(bin);
+  return "XIUXIAN5."+btoa(bin);
 }
 function importCode(code){
   code=String(code||"").trim();
-  if(code.indexOf("XIUXIAN4.")!==0&&code.indexOf("XIUXIAN3.")!==0) return null;
+  if(!/^XIUXIAN[345]\./.test(code)) return null;
   try{
     var bin=atob(code.slice(9)), bytes=new Uint8Array(bin.length);
     for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
@@ -1497,8 +1694,6 @@ function applyFacilityVisuals(){
   var total=S.fac.field+S.fac.furnace+S.fac.array;
   $("disciples").setAttribute("opacity",total>=6?0.92:0);
   $("fox").setAttribute("opacity",(S.collection.indexOf("fox")>=0||S.stage>=8)?0.95:0);
-  $("swordOrbit").setAttribute("opacity",S.stage>=4?0.95:0);
-  $("coreGlow").setAttribute("opacity",S.stage>=8?1:0);
   /* building visual tiers */
   $("pavBanners").setAttribute("opacity",total>=10?0.95:0);
   $("pavLanterns2").setAttribute("opacity",total>=25?0.95:0);
@@ -1506,29 +1701,35 @@ function applyFacilityVisuals(){
   applyCharacterVisuals();
 }
 function applyCharacterVisuals(){
-  var tier=realmTier(), o=OUTFITS[tier];
-  var r1=$("robeStop1"),r2=$("robeStop2");
-  if(r1){ r1.setAttribute("stop-color",o.robe1); r2.setAttribute("stop-color",o.robe2); }
-  document.querySelectorAll(".outfitTrim").forEach(function(el){ el.setAttribute("fill",o.trim); });
-  var belt=$("mainBelt"); if(belt) belt.setAttribute("fill",o.belt);
-  var cape=$("mainCape"); if(cape){ cape.setAttribute("fill",o.cape); cape.setAttribute("opacity",tier>=4?0.92:0); }
-  var show=function(id,on){ var el=$(id); if(el) el.setAttribute("opacity",on?1:0); };
-  show("accBelt",tier>=1); show("accGold",tier>=2); show("accHalo",tier>=3);
-  show("accOrnate",tier>=4); show("accImperial",tier>=6);
-  show("mainOrb",tier>=2); show("mainOrbCore",tier>=2);
-  show("pathAccJian",S.branch==="jian"); show("pathAccDan",S.branch==="dan");
-  show("pathAccTi",S.branch==="ti"); show("pathAccFu",S.branch==="fu");
-  /* portrait icon follows outfit + path accent */
-  var pr=$("portRobe"); if(pr) pr.setAttribute("fill",o.robe2);
-  var pt=$("portTrim"),pt2=$("portTrim2");
-  if(pt){ pt.setAttribute("fill",o.trim); pt2.setAttribute("fill",o.trim); }
-  var pa=$("portAccent"); if(pa) pa.setAttribute("fill",S.branch?BRANCHES[S.branch].accent:o.trim);
-  /* companions appear progressively; locked ones are faint silhouettes */
+  var tier=realmTier();
+  var sig=[S.gender||"male",tier,S.branch||"",S.stage>=4,S.stage>=8,S.stage>=12,S.stage>=16].join("|");
+  if(sig!==applyCharacterVisuals._sig){
+    applyCharacterVisuals._sig=sig;
+    var ps=S.branch?PATH_STYLE[S.branch]:null;
+    $("fxBehind").innerHTML=effectsSVG(tier,S.branch);
+    $("mainInner").innerHTML=figureSVG({gender:S.gender||"male",tier:tier,path:S.branch,
+      teacher:S.branch&&hasCompanion("teacher")?S.branch:null,role:"main"});
+    $("fxFront").innerHTML=tier>=4?'<g transform="translate(884 330)">'+petSVG(ps?ps.accent:"#b08d4f",ps?ps.glow:"#e8d9a8")+"</g>":"";
+    ["teacher","partner","kid","friend"].forEach(function(key){
+      var inner=$("compInner-"+key);
+      if(inner) inner.innerHTML=companionFigure(key);
+    });
+    var plate=(S.gender==="female"?"女修":S.gender==="male"?"男修":"修士")+" · "+outfitName(tier,S.branch,S.gender)
+      +(S.branch&&hasCompanion("teacher")?" · 師承"+TEACHER_STYLE[S.branch].emblem:"");
+    $("mainPlateText").textContent=plate;
+    var w=Math.max(150,plate.length*15.5+26);
+    var rect=$("mainPlateRect"); rect.setAttribute("x",800-w/2); rect.setAttribute("width",w);
+    /* portrait icon follows gender + outfit + path */
+    $("portSvg").innerHTML='<circle cx="50" cy="50" r="50" fill="'+(ps?ps.light:"#f4f0e3")+'"/>'
+      +'<g transform="translate(50 234) scale(1.02)">'
+      +figureSVG({gender:S.gender||"male",tier:tier,path:S.branch,
+        teacher:S.branch&&hasCompanion("teacher")?S.branch:null,role:"main"})+"</g>";
+  }
   var map={teacher:"compTeacher",partner:"compPartner",kid:"compKid",friend:"compFriend"};
   Object.keys(map).forEach(function(key){
     var el=$(map[key]); if(!el) return;
     var got=hasCompanion(key);
-    el.style.opacity=got?"1":"0.34";
+    el.style.opacity=got?"1":"0.36";
     el.style.filter=got?"":"grayscale(1)";
     var label=$(key+"Label");
     if(label) label.textContent=got?companionName(key):COMPANIONS[key].rel+" · "+REALMS[Math.floor(COMPANIONS[key].stage/4)]+"後";
@@ -1539,6 +1740,23 @@ function applyCharacterVisuals(){
     setTimeout(function(){ toast("<b>拜師成功</b> · "+companionName("teacher")+" 企喺你身邊，撳佢可以護法同攞秘境令牌",5600); },600);
   }
 }
+function maybeShowCreation(){
+  if(S.gender) return;
+  $("createMale").innerHTML=figureSVG({gender:"male",tier:3,path:"jian",teacher:"jian",role:"main"});
+  $("createFemale").innerHTML=figureSVG({gender:"female",tier:3,path:"fu",teacher:"fu",role:"main"});
+  $("createModal").classList.add("show");
+}
+function chooseGender(g,quiet){
+  if(g!=="male"&&g!=="female") return;
+  S.gender=g; save(); applyCharacterVisuals();
+  $("createModal").classList.remove("show");
+  if(!quiet) toast(g==="female"?"<b>女修</b> 踏入仙途 · 衣著隨境界、路線與師承改變"
+                        :"<b>男修</b> 踏入仙途 · 衣著隨境界、路線與師承改變",4600);
+  render._panelSig=null; render();
+}
+document.querySelectorAll("[data-create-gender]").forEach(function(b){
+  b.addEventListener("click",function(){ chooseGender(b.getAttribute("data-create-gender")); });
+});
 function fitScene(){
   var r=sceneWrap.getBoundingClientRect();
   var aspect=r.width/Math.max(r.height,1), W,H,x,y;
@@ -1617,7 +1835,7 @@ function render(){
     btn.disabled=S.qi<req*0.1;
     btn.classList.toggle("ready",chance>=70);
     $("progressFill").style.width=pct+"%";
-    $("progNums").textContent="修為 "+fmt(Math.min(S.qi,req))+" / "+fmt(req)+"（"+pct.toFixed(1)+"%）· "+OUTFITS[realmTier()].label;
+    $("progNums").textContent="修為 "+fmt(Math.min(S.qi,req))+" / "+fmt(req)+"（"+pct.toFixed(1)+"%）· "+outfitName(realmTier(),S.branch,S.gender);
     $("progEta").textContent=S.qi>=req?"修為已滿，成功率 "+chance+"%（唔係 100%，食丹護法可提升）"
       :S.qi>=req*0.1?"而家可搏一搏（"+chance+"%），積滿成功率更高"
       :"修為達 10% 即可嘗試突破，積滿約 "+fmtDur((req-S.qi)/qiRate());
@@ -1642,7 +1860,7 @@ function render(){
     var sig=openPanel+"|"+Math.floor(S.stone)+"|"+Math.floor(S.pill)
       +"|"+S.fac.field+","+S.fac.furnace+","+S.fac.array
       +"|"+S.tech.tuna+","+S.tech.ningshen+","+S.tech.guixi
-      +"|"+S.branch+"|"+S.collection.length+"|"+S.audioOn+"|"+audioState
+      +"|"+S.branch+"|"+S.gender+"|"+S.collection.length+"|"+S.audioOn+"|"+audioState
       +"|"+S.buyMode+"|"+S.prestige+"|"+S.achievements.length
       +"|"+S.questIds.join(",")+"|"+S.questClaimed.join(",")
       +"|"+S.questIds.map(function(id){return Math.floor(S.questProg[id]||0);}).join(",")
@@ -1844,8 +2062,26 @@ function renderPanel(name,keepScroll){
       +'<button class="setBtn gold" data-prestige'+(S.stage>=MAX_STAGE?"":" disabled")+">飛升轉世</button></div>";
   }
   else if(name==="tujian"){
+    var ctier=realmTier();
     html='<div class="panelHead"><h2>圖鑑</h2><span class="sealSm">收藏</span>'
       +'<button class="closeBtn" data-close>收起</button></div>'
+      +'<div class="panelSec">角色衣著<span class="sealSm">'+(S.gender==="female"?"女修":"男修")+'</span></div>'
+      +'<p class="hint" style="margin:0">現著 <b>'+outfitName(ctier,S.branch,S.gender)+'</b>（'+REALMS[ctier]+'）'
+      +(S.branch&&hasCompanion("teacher")?" · 師承："+companionName("teacher")+"，衣紋隨師（胸前"+TEACHER_STYLE[S.branch].emblem+"字師門徽、師門色披帛）"
+        :S.branch?" · 已擇"+BRANCHES[S.branch].name+"，築基拜師後衣紋隨師"
+        :" · 築基擇道拜師後，衣著配飾跟路線與師承改變")
+      +'。已解鎖特效：<b>'+EFFECT_NAMES[ctier]+'</b>'
+      +(ctier<6?"；下一境界（"+REALMS[ctier+1]+"）換「"+outfitName(ctier+1,S.branch,S.gender)+"」＋"+EFFECT_NAMES[ctier+1]:"")
+      +'。男女造型可喺「設定」免費切換。</p>'
+      +'<div class="outfitGrid">'
+      +[0,1,2,3,4,5,6].map(function(t){
+          return '<div class="outfitCard'+(t>ctier?" locked":"")+(t===ctier?" current":"")+'">'
+            +'<svg viewBox="-95 -268 190 278" aria-hidden="true">'
+            +figureSVG({gender:S.gender||"male",tier:t,path:S.branch,teacher:S.branch,role:"main"})+'</svg>'
+            +'<b>'+outfitName(t,S.branch,S.gender)+'</b><span>'+REALMS[t]+' · '+EFFECT_NAMES[t]+(t>ctier?"（未解鎖）":t===ctier?"（現著）":"")+'</span></div>';
+        }).join("")+'</div>'
+      +'<p class="hint">角色為原創插畫風 SVG，造型靈感嚟自參考圖嘅華麗層次（面紗、層紗、金飾、法陣、蓮台），唔係真人 CG。</p>'
+      +'<div class="panelSec">收藏<span class="sealSm">'+S.collection.length+'</span></div>'
       +'<p class="hint" style="margin:0 0 12px">奇遇之中偶得靈獸法寶，收錄於此（已得 '+S.collection.length+" / "+Object.keys(COLLECTION).length+'），飛升轉世亦保留。靈狐入圖鑑後會喺雲海邊徘徊。</p>'
       +'<div class="collGrid">'
       +Object.keys(COLLECTION).map(function(k){
@@ -1866,8 +2102,14 @@ function renderPanel(name,keepScroll){
   }
   else if(name==="shezhi"){
     var audioLabel=audioState==="on"?"開啟中":audioState==="pending"?"待互動開啟":"已關閉";
-    html='<div class="panelHead"><h2>設定</h2><span class="sealSm">v4</span>'
+    html='<div class="panelHead"><h2>設定</h2><span class="sealSm">v5</span>'
       +'<button class="closeBtn" data-close>收起</button></div>'
+      +'<div class="setRow"><span class="lbl">修士造型</span>'
+      +'<span class="desc">現為 <b>'+(S.gender==="female"?"女修":"男修")+'</b>，著「'+outfitName(realmTier(),S.branch,S.gender)+'」'
+      +(S.branch&&hasCompanion("teacher")?"，師承"+companionName("teacher"):"")
+      +'。隨時免費切換，樣貌、髮型、身形同衣著剪裁即刻跟住變，進度唔受影響。</span>'
+      +'<span class="genderBtns"><button class="togBtn'+(S.gender!=="female"?" on":"")+'" data-gender="male">男修</button>'
+      +'<button class="togBtn'+(S.gender==="female"?" on":"")+'" data-gender="female">女修</button></span></div>'
       +'<div class="setRow"><span class="lbl">環境音</span>'
       +'<span class="desc">古琴散音＋山風流水，程式即時生成，唔搶注意力。預設關閉；'
       +(audioState==="pending"?"你上次開咗環境音，撳一下畫面即會開始（瀏覽器需要互動先可出聲）。":"")+"</span>"
@@ -1885,14 +2127,16 @@ function renderPanel(name,keepScroll){
       +'<textarea id="saveCode" aria-label="存檔碼" placeholder="匯出後存檔碼會顯示喺度；匯入時將存檔碼貼入再按「匯入」"></textarea></div>'
       +'<div class="setRow"><span class="lbl">桌面版</span>'
       +'<span class="desc">桌面 EXE 版係螢幕底邊透明橫帶：置頂、滑鼠穿透、系統匣控制。下載同安裝步驟見專案 README；網頁版玩法完全相同。</span></div>'
-      +'<div class="panelSec">玩法說明<span class="sealSm">v4</span></div>'
-      +'<p class="hint" style="margin:0">主角正面打坐，衣著隨境界改變（素白道袍→青藍鑲邊→金縷丹袍→紫氣元嬰袍→雲紋袍→帝金袍）；'
+      +'<div class="panelSec">玩法說明<span class="sealSm">v5</span></div>'
+      +'<p class="hint" style="margin:0">開局揀男修／女修，主角正面企喺崖頂，衣著隨境界、路線同師承改變'
+      +'（粗布行裝→宗門道袍→錦繡法衣→雲霞仙裳→帝金天衣→玄天法袍→飛升仙衣）；'
+      +'金丹背後旋轉法陣、元嬰腳下蓮台加浮空法器、化神靈寵陪伴、大乘光輪雲海。圖鑑有全套衣著預覽；'
       +"築基有師父、金丹有道侶、元嬰有徒弟、化神有好友，逐個企喺身邊，撳佢哋可護法或攞嘢。<br>"
       +"突破冇 100%：成功率隨修為進度上升，未積滿都可搏；食境界丹／聚氣丹、搵人護法、額外苦修都加成功率（上限 95%）。"
       +"失敗損失部分修為兼經脈受損，但唔跌境界、唔清存檔。<br>"
       +"奇遇約八成吉、兩成凶（符修凶率 12%），唔想冒險可婉拒。築基後師父俾令牌入秘境歷練，通關得永久法寶。"
       +"劍／丹／體／符四條路線嘅加成、師父專長同秘境獎勵全部唔同，詳見「圖鑑」路線表。</p>"
-      +'<p class="hint">修仙掛機 v4 — 日夜跟真實時鐘，四季天氣流轉。慢慢修，唔催促。</p>';
+      +'<p class="hint">修仙掛機 v5 — 日夜跟真實時鐘，四季天氣流轉。慢慢修，唔催促。</p>';
   }
   panel.innerHTML=html;
   if(keepScroll) panel.scrollTop=scroll;
@@ -1915,6 +2159,8 @@ document.addEventListener("keydown",function(e){
 panel.addEventListener("click",function(e){
   var t=e.target.closest("button"); if(!t||t.disabled) return;
   if(t.hasAttribute("data-close")){ setPanel(openPanel); return; }
+  var genderPick=t.getAttribute("data-gender");
+  if(genderPick){ chooseGender(genderPick); return; }
   var mode=t.getAttribute("data-buy-mode");
   if(mode){ S.buyMode=mode==="max"?"max":+mode; save(); render._panelSig=null; render(); return; }
   var fac=t.getAttribute("data-buy-fac");
@@ -1963,7 +2209,7 @@ panel.addEventListener("click",function(e){
   var br=t.getAttribute("data-branch");
   if(br&&!S.branch&&S.stage>=4){
     S.branch=br; save(); applyFacilityVisuals();
-    toast("擇道 <b>"+BRANCHES[br].name+"</b>，本命既定 — 師父係"+BRANCHES[br].teacher+"，秘境獎勵跟路線變",5200); render(); return; }
+    toast("擇道 <b>"+BRANCHES[br].name+"</b>，本命既定 — 師父係"+BRANCHES[br].teacher+"，衣著換上「"+outfitName(realmTier(),br,S.gender)+"」，秘境獎勵跟路線變",5600); render(); return; }
   if(t.hasAttribute("data-export")){
     var ta=$("saveCode"); ta.value=exportCode(); ta.select();
     if(navigator.clipboard&&navigator.clipboard.writeText)
@@ -1975,7 +2221,7 @@ panel.addEventListener("click",function(e){
     if(!imported){ toast("存檔碼唔正確，未有匯入"); return; }
     if(t.classList.contains("armed")){
       save(true); /* current progress goes to backup slot first */
-      S=imported; ensureQuests(); applyFacilityVisuals(); save(true);
+      S=imported; ensureQuests(); applyFacilityVisuals(); save(true); maybeShowCreation();
       setPanel(null); toast("<b>存檔已匯入</b> · "+realmLabel(S.stage)); render();
     }else{
       t.classList.add("armed"); t.textContent="確認覆蓋匯入？";
@@ -1992,9 +2238,9 @@ panel.addEventListener("click",function(e){
     return; }
   if(t.hasAttribute("data-reset")){
     if(t.classList.contains("armed")){
-      var keepBranch=S.branch;
+      var keepBranch=S.branch, keepGender=S.gender;
       stopAudioHard();
-      S=freshState(); S.branch=keepBranch;
+      S=freshState(); S.branch=keepBranch; S.gender=keepGender;
       ensureQuests(); applyFacilityVisuals(); save(true); setPanel(null);
       toast("已散功重修，<b>練氣初期</b> 重新開始"+(keepBranch?"（本命之道保留）":"")); render();
     }else{
@@ -2225,7 +2471,7 @@ function attemptBreakthrough(forceRoll){
     pillar.classList.remove("on"); void pillar.offsetWidth; pillar.classList.add("on");
     petalBurst(26);
     var extra="";
-    if(realmTier()>beforeTier) extra="，換上「"+OUTFITS[realmTier()].label+"」";
+    if(realmTier()>beforeTier) extra="，換上「"+outfitName(realmTier(),S.branch,S.gender)+"」，特效「"+EFFECT_NAMES[realmTier()]+"」";
     Object.keys(COMPANIONS).forEach(function(k){
       if(S.stage===COMPANIONS[k].stage) extra+="，"+companionName(k)+" 嚟到你身邊";
     });
@@ -2255,7 +2501,7 @@ function doPrestige(){
   var wash=$("inkWash");
   wash.classList.remove("on"); void wash.offsetWidth; wash.classList.add("on");
   setTimeout(function(){
-    var keep={branch:S.branch,collection:S.collection,achievements:S.achievements,artifacts:S.artifacts,
+    var keep={branch:S.branch,gender:S.gender,collection:S.collection,achievements:S.achievements,artifacts:S.artifacts,
       prestige:S.prestige+1,audioOn:S.audioOn,buyMode:S.buyMode,
       questDay:S.questDay,questIds:S.questIds,questProg:S.questProg,questClaimed:S.questClaimed,
       doubleDay:S.doubleDay,clicks:S.clicks,events:S.events,bestCombo:S.bestCombo,seenEvent:true};
@@ -2907,10 +3153,13 @@ scheduleEvent(true);
 checkAchievements();
 render();
 save();
+maybeShowCreation();
 window.__xiuxian={state:function(){return S;},qiRate:qiRate,clickGain:clickGain,
   grantOffline:grantOffline,reqFor:reqFor,breakChance:breakChance,
   attemptBreakthrough:attemptBreakthrough,startRaid:startRaid,
-  companionHelp:companionHelp,eventHarmChance:eventHarmChance};
+  companionHelp:companionHelp,eventHarmChance:eventHarmChance,
+  figureSVG:figureSVG,effectsSVG:effectsSVG,outfitName:outfitName,
+  applyCharacterVisuals:applyCharacterVisuals,chooseGender:chooseGender};
 })();
 </script>
 </body>
