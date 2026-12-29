@@ -73,17 +73,20 @@
     text-shadow:0 1px 0 rgba(250,247,236,.9); white-space:nowrap}
 
   /* goal hanging scroll */
-  #goalScroll{position:absolute; top:46px; left:50%; transform:translateX(-50%); z-index:6;
-    max-width:min(92vw,560px); text-align:center; pointer-events:none;
-    background:linear-gradient(180deg,rgba(250,247,236,.94),rgba(241,234,216,.94));
-    border:1px solid var(--line); border-radius:3px; padding:7px 26px 8px;
-    box-shadow:0 3px 14px rgba(44,48,45,.14); font-size:14.5px; color:var(--ink)}
+  /* v10: goal scroll is a small card at top-left (clear of the cats and of
+     season/resources); toast lives at bottom-centre above the menu bar.
+     Companion scene labels are short role pills below the feet (see SVG). */
+  #goalScroll{position:absolute; top:16px; left:104px; z-index:6;
+    max-width:min(34vw,360px); text-align:left; pointer-events:none;
+    background:linear-gradient(180deg,rgba(250,247,236,.96),rgba(241,234,216,.96));
+    border:1px solid var(--line); border-radius:3px; padding:6px 18px 7px;
+    box-shadow:0 3px 14px rgba(44,48,45,.14); font-size:13px; line-height:1.55; color:var(--ink)}
   #goalScroll::before,#goalScroll::after{content:""; position:absolute; top:50%; width:7px; height:130%;
     transform:translateY(-50%); border-radius:4px;
     background:linear-gradient(180deg,#8a6d45,#5c4632 55%,#8a6d45)}
   #goalScroll::before{left:-4px} #goalScroll::after{right:-4px}
-  #goalScroll b{font-family:var(--calli); font-weight:400; font-size:18px; color:var(--red-deep)}
-  #goalScroll .eta{color:var(--ink-soft); font-size:13px}
+  #goalScroll b{font-family:var(--calli); font-weight:400; font-size:16px; color:var(--red-deep)}
+  #goalScroll .eta{color:var(--ink-soft); font-size:12px}
 
   /* 吐納 round button + combo */
   #tunaBtn{position:absolute; left:26px; bottom:22px; z-index:6; width:92px; height:92px; border-radius:50%;
@@ -120,12 +123,12 @@
     100%{opacity:0; transform:translate(var(--dx,40px),190px) rotate(320deg)}}
 
   /* toast */
-  #toast{position:absolute; left:50%; top:96px; transform:translate(-50%,-8px); z-index:20;
-    background:rgba(250,247,236,.96); border:1px solid var(--line); border-radius:4px;
-    padding:9px 16px; font-size:15px; opacity:0; pointer-events:none; transition:opacity .3s,transform .3s;
-    box-shadow:0 4px 18px rgba(44,48,45,.15); max-width:min(92vw,560px); text-align:center}
+  #toast{position:absolute; left:50%; bottom:18px; top:auto; transform:translate(-50%,8px); z-index:30;
+    background:rgba(250,247,236,.98); border:1px solid var(--line); border-radius:4px;
+    padding:8px 16px; font-size:14.5px; line-height:1.55; opacity:0; pointer-events:none; transition:opacity .3s,transform .3s;
+    box-shadow:0 4px 18px rgba(44,48,45,.18); width:max-content; max-width:min(88vw,520px); text-align:center}
   #toast.show{opacity:1; transform:translate(-50%,0)}
-  #toast b{font-family:var(--calli); font-weight:400; font-size:19px; color:var(--red-deep)}
+  #toast b{font-family:var(--calli); font-weight:400; font-size:17px; color:var(--red-deep)}
 
   /* welcome-back scroll */
   #welcome{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:30;
@@ -304,19 +307,19 @@
   .cloudDrift2{animation:drift 64s ease-in-out infinite alternate-reverse}
   .mistBand{animation:drift 80s ease-in-out infinite alternate}
   @keyframes drift{from{transform:translateX(-26px)}to{transform:translateX(46px)}}
-  .auraRing{transform-box:fill-box; transform-origin:center; animation:auraBreathe 4.6s ease-in-out infinite}
-  .auraRing2{transform-box:fill-box; transform-origin:center; animation:auraBreathe 4.6s ease-in-out -2.3s infinite}
-  @keyframes auraBreathe{0%,100%{transform:scale(.92); opacity:.35}50%{transform:scale(1.1); opacity:.8}}
-  .breath{animation:breath 4.6s ease-in-out infinite}
-  @keyframes breath{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5px)}}
+  .auraRing{transform-box:fill-box; transform-origin:center; animation:auraBreathe 8s ease-in-out infinite}
+  .auraRing2{transform-box:fill-box; transform-origin:center; animation:auraBreathe 8s ease-in-out -4s infinite}
+  @keyframes auraBreathe{0%,100%{transform:scale(.96); opacity:.4}50%{transform:scale(1.04); opacity:.7}}
+  .breath{animation:breath 8s ease-in-out infinite}
+  @keyframes breath{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
   .smokePuff{transform-box:fill-box; transform-origin:center; opacity:0; animation:smokeUp 5.2s ease-out infinite}
   @keyframes smokeUp{0%{opacity:0; transform:translateY(0) scale(.55)}
     22%{opacity:.5}100%{opacity:0; transform:translateY(-92px) translateX(20px) scale(1.9)}}
   .craneFly{animation:craneAcross 85s linear infinite}
   @keyframes craneAcross{0%{transform:translate(-140px,120px)}55%{transform:translate(880px,74px)}
     100%{transform:translate(1760px,110px)}}
-  .craneBob{animation:bob 2.8s ease-in-out infinite}
-  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .craneBob{animation:bob 5.6s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
   .petalDrift{animation:petalDrift 9s ease-in-out infinite}
   @keyframes petalDrift{0%{transform:translate(0,0) rotate(0deg); opacity:0}
     12%{opacity:.85}88%{opacity:.7}100%{transform:translate(-130px,120px) rotate(260deg); opacity:0}}
@@ -343,10 +346,10 @@
   .companion{cursor:pointer; outline:none}
   .companion:focus .compHalo,.companion:hover .compHalo{opacity:.85}
   .compHalo{opacity:0; transition:opacity .25s}
-  .charBob{animation:charBob 3.8s ease-in-out infinite}
-  .charBob2{animation:charBob 4.4s ease-in-out -1.4s infinite}
-  .charBob3{animation:charBob 3.3s ease-in-out -2.1s infinite}
-  @keyframes charBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .charBob{animation:charBob 8.2s ease-in-out infinite}
+  .charBob2{animation:charBob 9s ease-in-out -3s infinite}
+  .charBob3{animation:charBob 7.4s ease-in-out -4.2s infinite}
+  @keyframes charBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
   .haloSpin{transform-box:fill-box; transform-origin:center; animation:haloSpin 22s linear infinite}
   @keyframes haloSpin{to{transform:rotate(360deg)}}
   .orbPulse{animation:corePulse 2.6s ease-in-out infinite}
@@ -400,17 +403,17 @@
   .pathTable th{font-family:var(--calli); font-weight:400; font-size:18px; background:rgba(232,217,168,.35)}
   /* v8: Gary-supplied cat art (transparent cutouts, embedded) */
   .catImg{pointer-events:none; filter:drop-shadow(0 6px 6px rgba(44,48,45,.2))}
-  /* v9.1: living cats — whole-sprite sway/skew wag (no cut tail), cute/struggle fx beside the head */
+  /* v10: living cats — whole-sprite sway/skew wag (no cut tail), cute/struggle fx beside the head */
   .squashWrap{transform-box:fill-box; transform-origin:50% 100%}
-  .cute .squashWrap{animation:cuteSquash .68s ease}
-  @keyframes cuteSquash{0%{transform:scale(1,1)}30%{transform:scale(1.07,.9)}
-    55%{transform:scale(.96,1.06)}78%{transform:scale(1.03,.97)}100%{transform:scale(1,1)}}
-  #cultivator.struggle2:not(.cute) .squashWrap{animation:tremble .3s linear infinite}
-  #cultivator.struggle3:not(.cute) .squashWrap{animation:trembleHard .17s linear infinite}
+  .cute .squashWrap{animation:cuteSquash .9s ease}
+  @keyframes cuteSquash{0%{transform:scale(1,1)}30%{transform:scale(1.04,.94)}
+    55%{transform:scale(.98,1.03)}78%{transform:scale(1.015,.985)}100%{transform:scale(1,1)}}
+  #cultivator.struggle2:not(.cute) .squashWrap{animation:tremble .55s linear infinite}
+  #cultivator.struggle3:not(.cute) .squashWrap{animation:trembleHard .38s linear infinite}
   @keyframes tremble{0%,100%{transform:translate(0,0) rotate(0deg)}
-    25%{transform:translate(-1.3px,.5px) rotate(-.4deg)}75%{transform:translate(1.3px,-.5px) rotate(.4deg)}}
+    25%{transform:translate(-.7px,.3px) rotate(-.2deg)}75%{transform:translate(.7px,-.3px) rotate(.2deg)}}
   @keyframes trembleHard{0%,100%{transform:translate(0,0) rotate(0deg)}
-    25%{transform:translate(-2.4px,.8px) rotate(-.8deg)}75%{transform:translate(2.4px,-.8px) rotate(.8deg)}}
+    25%{transform:translate(-1.3px,.5px) rotate(-.4deg)}75%{transform:translate(1.3px,-.5px) rotate(.4deg)}}
   .cuteFx,.struggleFx,.struggleAura{opacity:0; transition:opacity .18s ease; pointer-events:none}
   .cute .cuteFx{opacity:1}
   .struggleFx .s1,.struggleFx .s2,.struggleFx .s3{opacity:0; transition:opacity .25s ease}
@@ -423,12 +426,12 @@
   #cultivator.struggle2 .struggleAura{opacity:.6; stroke:#d97b4a}
   #cultivator.struggle3 .struggleAura{opacity:.85; stroke:#c23a2c}
   #cultivator.cute .struggleFx,#cultivator.cute .struggleAura{opacity:0 !important}
-  .sweatDrop{transform-box:fill-box; animation:sweatFall 1.15s ease-in infinite}
+  .sweatDrop{transform-box:fill-box; animation:sweatFall 1.9s ease-in infinite}
   @keyframes sweatFall{0%{transform:translateY(-3px); opacity:0}30%{opacity:1}
     100%{transform:translateY(15px); opacity:0}}
-  .cuteSpark{transform-box:fill-box; transform-origin:center; animation:cuteSpark 1s ease-in-out infinite}
-  @keyframes cuteSpark{0%,100%{transform:scale(.75) rotate(0deg); opacity:.55}
-    50%{transform:scale(1.2) rotate(20deg); opacity:1}}
+  .cuteSpark{transform-box:fill-box; transform-origin:center; animation:cuteSpark 1.8s ease-in-out infinite}
+  @keyframes cuteSpark{0%,100%{transform:scale(.85) rotate(0deg); opacity:.6}
+    50%{transform:scale(1.1) rotate(12deg); opacity:1}}
   .heartFloat{position:absolute; z-index:8; color:#e85d75; pointer-events:none;
     text-shadow:0 1px 0 rgba(250,247,236,.95),0 0 10px rgba(242,160,168,.8);
     animation:heartRise 1.3s ease-out forwards; line-height:1}
@@ -445,18 +448,18 @@
   #musicBtn.pending{border-color:var(--gold); color:#7d5f2c; animation:readyPulse 1.8s ease-in-out infinite}
   .volSlider{width:150px; accent-color:var(--red); vertical-align:middle}
   .volPct{font-size:13px; color:var(--ink-soft); min-width:38px; display:inline-block}
-  #portrait img{animation:portraitBob 3.6s ease-in-out infinite}
-  @keyframes portraitBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-  .createCard img,.outfitCard img{animation:catBobImg 3.8s ease-in-out infinite}
-  .outfitCard:nth-child(2n) img{animation-delay:-1.3s}
-  .outfitCard:nth-child(3n) img{animation-delay:-2.4s}
-  @keyframes catBobImg{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-4px) rotate(.4deg)}}
+  #portrait img{animation:portraitBob 7.5s ease-in-out infinite}
+  @keyframes portraitBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)}}
+  .createCard img,.outfitCard img{animation:catBobImg 8s ease-in-out infinite}
+  .outfitCard:nth-child(2n) img{animation-delay:-2.6s}
+  .outfitCard:nth-child(3n) img{animation-delay:-4.8s}
+  @keyframes catBobImg{0%,100%{transform:translateY(0) rotate(-.2deg)}50%{transform:translateY(-2px) rotate(.2deg)}}
   .spinSlow{transform-box:view-box;animation:spinSlow 46s linear infinite}
   .spinRev{transform-box:view-box;animation:spinSlow 60s linear infinite reverse}
   @keyframes spinSlow{to{transform:rotate(360deg)}}
-  .floaty{animation:floaty 3.4s ease-in-out infinite}
-  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-  .mote{animation:moteFloat 3.8s ease-in-out infinite}
+  .floaty{animation:floaty 7.5s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  .mote{animation:moteFloat 7s ease-in-out infinite}
   @keyframes moteFloat{0%,100%{opacity:.25}50%{opacity:.95}}
   #createModal{z-index:46;position:fixed;inset:0}
   .createGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
@@ -498,9 +501,9 @@
     #sectMark{top:8px; left:12px} #sectMark .vname{font-size:20px} #sectMark .seal{margin-top:46px}
     .res{font-size:12.5px} .res .dot{width:17px; height:17px; font-size:10px}
     #seasonTag{display:none}
-    #goalScroll{top:8px; font-size:12.5px; padding:4px 16px 5px}
-    #goalScroll b{font-size:15px}
-    #toast{top:48px}
+    #goalScroll{top:8px; left:92px; max-width:42vw; font-size:12px; padding:4px 14px 5px}
+    #goalScroll b{font-size:14px}
+    #toast{bottom:82px; top:auto; max-width:min(92vw,520px); font-size:13.5px}
     #panel{max-height:80vh}
     #barMeta{display:none}
     #musicBtn{right:10px; bottom:10px; font-size:14px; padding:3px 12px; min-height:32px}
@@ -521,8 +524,9 @@
     #sectMark .seal{font-size:11px; margin-top:42px; padding:5px 2px 7px}
     #resources{right:10px; top:10px}
     #seasonTag{display:none}
-    #goalScroll{top:10px; left:45%; max-width:43vw; font-size:12.5px; padding:6px 13px 7px}
-    #toast{top:84px}
+    #goalScroll{top:8px; left:70px; transform:none; max-width:48vw; font-size:12px; padding:5px 14px 6px; text-align:left}
+    #goalScroll b{font-size:14px}
+    #toast{bottom:106px; top:auto; max-width:92vw; font-size:13.5px; padding:7px 12px}
     #eventCard{right:10px; left:10px; width:auto; bottom:106px}
     .createCard img{height:min(250px,38vh)}
     .createCard b{font-size:24px}
@@ -801,20 +805,20 @@
     <g id="compTeacher" class="companion" data-comp="teacher" tabindex="-1" role="button" aria-label="" aria-hidden="true" style="display:none">
       <ellipse class="compHalo" cx="600" cy="212" rx="66" ry="112" fill="url(#auraGrad)"/>
       <g transform="translate(598 320) scale(.84)"><g class="charBob2" id="compInner-teacher"></g></g>
-      <g id="teacherTag"><rect x="544" y="76" width="112" height="25" rx="12" fill="rgba(250,247,236,.94)" stroke="#b08d4f" stroke-width="1.4"/>
-      <text id="teacherLabel" x="600" y="93" text-anchor="middle" font-size="14.5" fill="#2c302d" font-family="var(--serif)" font-weight="700"></text></g>
+      <g id="teacherTag"><title id="teacherTitle"></title><rect x="572" y="356" width="56" height="22" rx="11" fill="rgba(250,247,236,.96)" stroke="#b08d4f" stroke-width="1.3"/>
+      <text id="teacherLabel" x="600" y="371" text-anchor="middle" font-size="13" fill="#2c302d" font-family="var(--serif)" font-weight="700"></text></g>
     </g>
     <g id="compFriend" class="companion" data-comp="friend" tabindex="-1" role="button" aria-label="" aria-hidden="true" style="display:none">
       <ellipse class="compHalo" cx="1068" cy="218" rx="60" ry="104" fill="url(#auraGrad)"/>
       <g transform="translate(1072 320) scale(.8)"><g class="charBob3" id="compInner-friend"></g></g>
-      <g id="friendTag"><rect x="1012" y="86" width="112" height="25" rx="12" fill="rgba(250,247,236,.94)" stroke="#5d7285" stroke-width="1.4"/>
-      <text id="friendLabel" x="1068" y="103" text-anchor="middle" font-size="14.5" fill="#2c302d" font-family="var(--serif)" font-weight="700"></text></g>
+      <g id="friendTag"><title id="friendTitle"></title><rect x="1040" y="356" width="56" height="22" rx="11" fill="rgba(250,247,236,.96)" stroke="#5d7285" stroke-width="1.3"/>
+      <text id="friendLabel" x="1068" y="371" text-anchor="middle" font-size="13" fill="#2c302d" font-family="var(--serif)" font-weight="700"></text></g>
     </g>
     <g id="compPartner" class="companion" data-comp="partner" tabindex="-1" role="button" aria-label="" aria-hidden="true" style="display:none">
       <ellipse class="compHalo" cx="962" cy="218" rx="60" ry="104" fill="url(#auraGrad)"/>
       <g transform="translate(958 320) scale(.8)"><g class="charBob" id="compInner-partner"></g></g>
-      <g id="partnerTag"><rect x="906" y="76" width="112" height="25" rx="12" fill="rgba(250,247,236,.94)" stroke="#b85c68" stroke-width="1.4"/>
-      <text id="partnerLabel" x="962" y="93" text-anchor="middle" font-size="14.5" fill="#2c302d" font-family="var(--serif)" font-weight="700"></text></g>
+      <g id="partnerTag"><title id="partnerTitle"></title><rect x="934" y="356" width="56" height="22" rx="11" fill="rgba(250,247,236,.96)" stroke="#b85c68" stroke-width="1.3"/>
+      <text id="partnerLabel" x="962" y="371" text-anchor="middle" font-size="13" fill="#2c302d" font-family="var(--serif)" font-weight="700"></text></g>
     </g>
     <g id="cultivator" transform="translate(800 320)"><g class="breath" id="mainInner"></g></g>
     <g id="mainPlate" pointer-events="none">
@@ -828,8 +832,8 @@
     <g id="compKid" class="companion" data-comp="kid" tabindex="-1" role="button" aria-label="" aria-hidden="true" style="display:none">
       <ellipse class="compHalo" cx="680" cy="262" rx="46" ry="64" fill="url(#auraGrad)"/>
       <g transform="translate(680 322) scale(.58)"><g class="charBob3" id="compInner-kid"></g></g>
-      <g id="kidTag"><rect x="632" y="142" width="96" height="24" rx="12" fill="rgba(250,247,236,.94)" stroke="#7d9a72" stroke-width="1.4"/>
-      <text id="kidLabel" x="680" y="158" text-anchor="middle" font-size="14" fill="#2c302d" font-family="var(--serif)" font-weight="700"></text></g>
+      <g id="kidTag"><title id="kidTitle"></title><rect x="652" y="356" width="56" height="22" rx="11" fill="rgba(250,247,236,.96)" stroke="#7d9a72" stroke-width="1.3"/>
+      <text id="kidLabel" x="680" y="371" text-anchor="middle" font-size="13" fill="#2c302d" font-family="var(--serif)" font-weight="700"></text></g>
     </g>
     <g id="fxFront" pointer-events="none"></g>
 
@@ -937,7 +941,7 @@
   </nav>
   <div id="barMeta">
     <span id="saveTag" title="進度自動儲存於此裝置">未存檔</span>
-    <span id="verStamp">修仙掛機 v9.1 · 貓貓圖 by Gary</span>
+    <span id="verStamp">修仙掛機 v10 · 貓貓圖 by Gary</span>
   </div>
 </footer>
 
@@ -1032,11 +1036,11 @@ function playerArtKey(gender,tier,path){
   if(tier>=1) return gender==="female"?"f2":"m2";
   return gender==="female"?"f1":"m1";
 }
-/* ===== v9.1 living cats (bug fix) =====
+/* ===== v10 living cats (bug fix) =====
    v9 cut the tail out with a polygon mask and rotated a clipped duplicate:
    the cut edge showed as a detached/segmented tail, and the face overlays
    (heart eyes, brows, gritted teeth) landed on top of the painted features.
-   v9.1 never cuts the sprite: one whole image sways (rotate about the feet)
+   v10 never cuts the sprite: one whole image sways (rotate about the feet)
    with a gentle skewX wobble on a different period, so the tail tip traces
    a wagging arc while staying seamlessly attached to the body.
    Face effects never cover eyes/nose/mouth: cute = hearts + sparkles
@@ -1101,12 +1105,14 @@ function faceFxSVG(key,w,h,struggle){
    opts: {delay:seconds stagger, dur:wag seconds, struggle:bool} */
 function catImageSVG(key,w,h,opts){
   opts=opts||{};
-  var delay=opts.delay||0, dur=opts.dur||1.7;
+  var delay=opts.delay||0, dur=opts.dur||5.2;
+  /* v10 slow gentle idle: sway +-0.7deg over ~8.4-9.9s, skew wag +-0.9deg
+     over 4.6-6.4s (was +-1.4deg/3.6s and +-1.9deg/1.35-2.2s) */
   var sway=reduced?"":'<animateTransform attributeName="transform" type="rotate"'
-    +' values="-1.4 0 0; 1.4 0 0; -1.4 0 0" dur="'+(3.6+delay*.7).toFixed(2)+'s"'
-    +' begin="'+(-delay*1.7).toFixed(2)+'s" repeatCount="indefinite"/>';
+    +' values="-0.7 0 0; 0.7 0 0; -0.7 0 0" dur="'+(8.4+delay*1.2).toFixed(2)+'s"'
+    +' begin="'+(-delay*3.4).toFixed(2)+'s" repeatCount="indefinite"/>';
   var wag=reduced?"":'<animateTransform attributeName="transform" type="skewX"'
-    +' values="-1.9; 1.9; -1.9" dur="'+dur.toFixed(2)+'s"'
+    +' values="-0.9; 0.9; -0.9" dur="'+dur.toFixed(2)+'s"'
     +' begin="'+(-delay).toFixed(2)+'s" repeatCount="indefinite"/>';
   return '<g class="catUnit">'+sway+'<g class="catWag">'+wag+'<g class="squashWrap">'
     +(opts.struggle?'<ellipse class="struggleAura" cx="0" cy="'+(-h*.52)+'" rx="'+(w*.47)+'" ry="'+(h*.46)
@@ -1117,7 +1123,7 @@ function catImageSVG(key,w,h,opts){
     +'</g></g></g>';
 }
 function playerFigureSVG(gender,tier,path){
-  return catImageSVG(playerArtKey(gender,tier,path),212,283,{struggle:true,dur:1.6});
+  return catImageSVG(playerArtKey(gender,tier,path),212,283,{struggle:true,dur:5.2});
 }
 function magicCircleSVG(cx,cy,r,color,glow,doubleRing){
   var glyphs="☰☱☲☳☴☵☶☷", s="";
@@ -1208,10 +1214,10 @@ function effectsSVG(tier,path){
   return s;
 }
 function companionFigure(key){
-  if(key==="teacher") return catImageSVG("master",212,283,{delay:.9,dur:2.2});
-  if(key==="partner") return catImageSVG(S.gender==="female"?"partnerM":"partnerF",212,283,{delay:.45,dur:1.8});
-  if(key==="kid") return catImageSVG("kid",212,283,{delay:1.25,dur:1.35});
-  return catImageSVG("friend",212,283,{delay:.7,dur:1.5});
+  if(key==="teacher") return catImageSVG("master",212,283,{delay:.9,dur:6.4});
+  if(key==="partner") return catImageSVG(S.gender==="female"?"partnerM":"partnerF",212,283,{delay:.45,dur:5.6});
+  if(key==="kid") return catImageSVG("kid",212,283,{delay:1.25,dur:4.6});
+  return catImageSVG("friend",212,283,{delay:.7,dur:5.0});
 }
 function petUnlocked(){ return realmTier()>=4||S.collection.indexOf("fox")>=0; }
 /*ART_END*/
@@ -1257,13 +1263,13 @@ function companionName(key){
 }
 
 function freshState(){
-  return {v:9,gender:null,qi:0,stone:60,herb:0,pill:1,stage:0,
+  return {v:10,gender:null,qi:0,stone:60,herb:0,pill:1,stage:0,
     pillStock:{break:0,humai:0,heal:0},hardTrain:0,injuryUntil:0,injuryLevel:0,
     helpBuff:0,helpSource:"",helpReady:{},frenzyUntil:0,
     raidTokens:1,raidTokenAt:Date.now(),raidWins:0,raidRuns:0,artifacts:[],breakFails:0,
     fac:{field:1,furnace:0,array:0},tech:{tuna:0,ningshen:0,guixi:0},
     boostUntil:0,muted:false,lastSeen:Date.now(),
-    branch:null,collection:[],audioOn:true,musicOn:true,sfxOn:true,musicVol:0.65,sfxVol:0.75,
+    branch:null,collection:[],audioOn:true,musicOn:true,sfxOn:true,musicVol:0.4,sfxVol:0.75,
     events:0,breaks:0,
     prestige:0,achievements:[],clicks:0,buys:0,bestCombo:0,
     questDay:"",questIds:[],questProg:{},questClaimed:[],
@@ -1312,10 +1318,14 @@ function sanitize(d){
      v9 saves keep whatever the player chose. */
   if((+d.v||0)<9){ f.musicOn=true; f.sfxOn=true; }
   else{ f.musicOn=f.musicOn!==false; f.sfxOn=f.sfxOn!==false; }
-  f.musicVol=isFinite(+f.musicVol)?Math.max(0,Math.min(1,+f.musicVol)):0.65;
+  /* v10: quieter default music. Pre-v10 saves with a loud setting (>0.5,
+     incl. the old 0.65 default) are brought down to 0.4 once; after that
+     the player's own slider choice is respected. */
+  f.musicVol=isFinite(+f.musicVol)?Math.max(0,Math.min(1,+f.musicVol)):0.4;
+  if((+d.v||0)<10&&f.musicVol>0.5) f.musicVol=0.4;
   f.sfxVol=isFinite(+f.sfxVol)?Math.max(0,Math.min(1,+f.sfxVol)):0.75;
   f.audioOn=f.musicOn;
-  f.v=9;
+  f.v=10;
   return f;
 }
 function save(forceBackup){
@@ -1351,13 +1361,13 @@ function exportCode(){
   var json=JSON.stringify(S), bin="";
   var bytes=new TextEncoder().encode(json);
   bytes.forEach(function(b){ bin+=String.fromCharCode(b); });
-  return "XIUXIAN9."+btoa(bin);
+  return "XIUXIAN10."+btoa(bin);
 }
 function importCode(code){
   code=String(code||"").trim();
-  if(!/^XIUXIAN[34569]\./.test(code)) return null;
+  if(!/^XIUXIAN(10|[34569])\./.test(code)) return null; /* old codes still import */
   try{
-    var bin=atob(code.slice(9)), bytes=new Uint8Array(bin.length);
+    var bin=atob(code.slice(code.indexOf(".")+1)), bytes=new Uint8Array(bin.length);
     for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
     return sanitize(JSON.parse(new TextDecoder().decode(bytes)));
   }catch(e){ return null; }
@@ -1590,7 +1600,7 @@ function applyCharacterVisuals(){
     $("fxFront").innerHTML=petUnlocked()
       ?'<g id="petCat" transform="translate(908 258)" tabindex="0" role="button" aria-label="冰藍靈寵，撳下佢" style="pointer-events:auto">'
         +'<ellipse class="compHalo" cx="0" cy="-70" rx="58" ry="72" fill="url(#auraGrad)"/>'
-        +'<g class="floaty">'+catImageSVG("pet",104,139,{delay:.3,dur:1.45})+"</g></g>":"";
+        +'<g class="floaty">'+catImageSVG("pet",104,139,{delay:.3,dur:4.8})+"</g></g>":"";
     ["teacher","partner","kid","friend"].forEach(function(key){
       var inner=$("compInner-"+key);
       if(inner) inner.innerHTML=hasCompanion(key)?companionFigure(key):"";
@@ -1611,8 +1621,12 @@ function applyCharacterVisuals(){
     el.style.display=got?"":"none";
     el.setAttribute("aria-hidden",got?"false":"true");
     el.setAttribute("tabindex",got?"0":"-1");
+    /* v10: scene pill shows only the short role (師父/道侶/徒弟/好友);
+       the full name stays in the tooltip, aria-label, panels and toasts */
     var label=$(key+"Label");
-    if(label) label.textContent=got?companionName(key):"";
+    if(label) label.textContent=got?COMPANIONS[key].rel:"";
+    var tagTitle=$(key+"Title");
+    if(tagTitle) tagTitle.textContent=got?companionName(key):"";
     el.setAttribute("aria-label",got?companionName(key):"");
     if(got&&!S.seenComp[key]){
       S.seenComp[key]=true; if(key==="teacher") S.seenTeacher=true; save();
@@ -1993,7 +2007,7 @@ function renderPanel(name,keepScroll){
   else if(name==="shezhi"){
     var musicLabel=!S.musicOn?"已關閉":audioState==="on"?"開啟中":"待撳一下開啟";
     var sfxLabel=!S.sfxOn?"已關閉":audioState==="on"?"開啟中":"待撳一下開啟";
-    html='<div class="panelHead"><h2>設定</h2><span class="sealSm">v9.1</span>'
+    html='<div class="panelHead"><h2>設定</h2><span class="sealSm">v10</span>'
       +'<button class="closeBtn" data-close>收起</button></div>'
       +'<div class="setRow"><span class="lbl">貓貓造型</span>'
       +'<span class="desc">現為 <b>'+(S.gender==="female"?"女貓":"男貓")+'</b>，著「'+outfitName(realmTier(),S.branch,S.gender)+'」'
@@ -2002,7 +2016,7 @@ function renderPanel(name,keepScroll){
       +'<span class="genderBtns"><button class="togBtn'+(S.gender!=="female"?" on":"")+'" data-gender="male">男貓</button>'
       +'<button class="togBtn'+(S.gender==="female"?" on":"")+'" data-gender="female">女貓</button></span></div>'
       +'<div class="setRow"><span class="lbl">音樂</span>'
-      +'<span class="desc">古琴旋律＋低音＋和聲墊，連山風、流水、雀仔聲，全部程式即時生成。'
+      +'<span class="desc">古琴旋律＋低音＋和聲墊，連山風、流水、雀仔聲，全部係原創程序即時生成，冇用任何第三方音檔（外部素材授權未明，唔會嵌入）。'
       +(audioState==="pending"&&S.musicOn?"撳一下畫面即會開始（瀏覽器需要互動先可出聲）。":"")+"</span>"
       +'<input class="volSlider" type="range" min="0" max="100" value="'+Math.round(S.musicVol*100)+'" data-vol-music aria-label="音樂音量">'
       +'<span class="volPct" id="musicVolPct">'+Math.round(S.musicVol*100)+'%</span>'
@@ -2027,7 +2041,7 @@ function renderPanel(name,keepScroll){
       +'<span class="desc">桌面 EXE 版係螢幕底邊透明橫帶：置頂、滑鼠穿透、系統匣控制。下載同安裝步驟見專案 README；網頁版玩法完全相同。</span></div>'
       +'<div class="setRow"><span class="lbl">角色美術</span>'
       +'<span class="desc">全部貓貓角色圖由 <b>Gary</b> 提供（16 張：主角男女各三階段、劍／丹／體／符路線圖，同緣分到先現身嘅同伴）。</span></div>'
-      +'<div class="panelSec">玩法說明<span class="sealSm">v9.1</span></div>'
+      +'<div class="panelSec">玩法說明<span class="sealSm">v10</span></div>'
       +'<p class="hint" style="margin:0">開局揀男貓／女貓，修仙貓正面企喺崖頂，衣裝隨境界同路線改變'
       +'（粗布貓袍→宗門道袍／櫻紋法衣→劍／丹／體／符路線法衣→飛升仙衣）；'
       +'金丹背後旋轉法陣、元嬰腳下蓮台加浮空法器、大乘光輪雲海。圖鑑有全套衣著預覽；'
@@ -2037,7 +2051,7 @@ function renderPanel(name,keepScroll){
       +"奇遇約八成吉、兩成凶（符修凶率 12%），唔想冒險可婉拒。緣分到後可入秘境歷練，通關得永久法寶。"
       +"劍／丹／體／符四條路線嘅加成、衣裝同秘境獎勵全部唔同，詳見「圖鑑」路線表。<br>"
       +"全部貓貓都會呼吸浮動、成隻搖搖尾巴跟住擺；撳佢哋會彈跳、頭邊飄心心兼喵一聲。修為越滿、突破成功率越低、苦修得越勁，主角貓就越掙扎（頭邊出汗、震、橙紅光環）。</p>"
-      +'<p class="hint">修仙掛機 v9.1 · 貓貓圖 by Gary — 古琴音樂同全套音效即時生成，音樂／音效可分開開關同調音量。日夜跟真實時鐘，四季天氣流轉。慢慢修，唔催促，喵。</p>';
+      +'<p class="hint">修仙掛機 v10 · 貓貓圖 by Gary — 古琴音樂同全套音效即時生成，音樂／音效可分開開關同調音量。日夜跟真實時鐘，四季天氣流轉。慢慢修，唔催促，喵。</p>';
   }
   panel.innerHTML=html;
   if(keepScroll) panel.scrollTop=scroll;
@@ -2165,7 +2179,7 @@ panel.addEventListener("input",function(e){
   }
 });
 
-/* ----- v9.1 cute hearts + struggle sweat (beside the head, never on features) ----- */
+/* ----- v10 cute hearts + struggle sweat (beside the head, never on features) ----- */
 var cuteTimers={}, strugglePulseUntil=0;
 function spawnHearts(rect,n){
   if(reduced||!rect) return;
@@ -2858,15 +2872,15 @@ function ensureAudio(){
     try{
       AC=new (window.AudioContext||window.webkitAudioContext)();
       var comp=AC.createDynamicsCompressor();
-      comp.threshold.value=-20; comp.ratio.value=6; comp.connect(AC.destination);
+      comp.threshold.value=-16; comp.ratio.value=3; comp.knee.value=24; comp.attack.value=0.01; comp.release.value=0.35; comp.connect(AC.destination); /* v10 gentler compressor */
       musicGain=AC.createGain(); musicGain.connect(comp);
       sfxGain=AC.createGain(); sfxGain.connect(comp);
       ambientGain=AC.createGain(); ambientGain.gain.value=1; ambientGain.connect(musicGain);
       /* gentle echo so the guqin sits in a valley, not a cupboard */
       var delay=AC.createDelay(1); delay.delayTime.value=0.38;
-      var fb=AC.createGain(); fb.gain.value=0.32;
-      var dFilt=AC.createBiquadFilter(); dFilt.type="lowpass"; dFilt.frequency.value=1800;
-      var wet=AC.createGain(); wet.gain.value=0.16;
+      var fb=AC.createGain(); fb.gain.value=0.12;
+      var dFilt=AC.createBiquadFilter(); dFilt.type="lowpass"; dFilt.frequency.value=2400;
+      var wet=AC.createGain(); wet.gain.value=0.05;
       delaySend=AC.createGain(); delaySend.gain.value=1;
       delaySend.connect(delay); delay.connect(dFilt); dFilt.connect(fb); fb.connect(delay);
       delay.connect(wet); wet.connect(musicGain);
@@ -2878,7 +2892,7 @@ function ensureAudio(){
       /* mountain wind */
       var wind=AC.createBufferSource(); wind.buffer=noiseBuf; wind.loop=true;
       var windF=AC.createBiquadFilter(); windF.type="lowpass"; windF.frequency.value=400;
-      var windG=AC.createGain(); windG.gain.value=0.038;
+      var windG=AC.createGain(); windG.gain.value=0.019;
       var windLfo=AC.createOscillator(); windLfo.frequency.value=0.07;
       var windLfoG=AC.createGain(); windLfoG.gain.value=150;
       windLfo.connect(windLfoG); windLfoG.connect(windF.frequency);
@@ -2888,9 +2902,9 @@ function ensureAudio(){
       var water=AC.createBufferSource(); water.buffer=noiseBuf; water.loop=true;
       water.playbackRate.value=1.7;
       var waterF=AC.createBiquadFilter(); waterF.type="bandpass"; waterF.frequency.value=950; waterF.Q.value=0.55;
-      var waterG=AC.createGain(); waterG.gain.value=0.013;
+      var waterG=AC.createGain(); waterG.gain.value=0.0065;
       var waterLfo=AC.createOscillator(); waterLfo.frequency.value=0.13;
-      var waterLfoG=AC.createGain(); waterLfoG.gain.value=0.005;
+      var waterLfoG=AC.createGain(); waterLfoG.gain.value=0.0025;
       waterLfo.connect(waterLfoG); waterLfoG.connect(waterG.gain);
       water.connect(waterF); waterF.connect(waterG); waterG.connect(ambientGain);
       water.start(); waterLfo.start();
@@ -2906,7 +2920,7 @@ function ensureAudio(){
 function applyAudioGains(instant){
   if(!AC||!musicGain) return;
   var t=AC.currentTime;
-  var mv=S.musicOn?S.musicVol*0.85:0, sv=S.sfxOn?S.sfxVol*0.9:0;
+  var mv=S.musicOn?S.musicVol*0.5:0, sv=S.sfxOn?S.sfxVol*0.8:0; /* v10 quieter music bus */
   if(instant){ musicGain.gain.value=mv; sfxGain.gain.value=sv; }
   else{
     musicGain.gain.cancelScheduledValues(t);
@@ -2937,11 +2951,13 @@ $("musicBtn").addEventListener("click",function(){ setMusic(!S.musicOn); });
 var SCALE_SEMI=[0,2,4,7,9,12,14,16,19,21,24,26,28];
 function scaleFreq(deg,base){ return (base||146.83)*Math.pow(2,SCALE_SEMI[Math.max(0,Math.min(SCALE_SEMI.length-1,deg))]/12); }
 /* [beat, scale degree, length in beats, velocity] — a slow, sparse phrase */
+/* v10: sparser phrase (9 notes over 32 beats at 54 BPM) — more silence
+   between notes so each pluck reads clearly instead of blurring together */
 var MELODY=[
-  [0,7,2,.9],[2,9,1,.7],[3,7,1,.6],[4,4,2,.8],[6,5,2,.65],
-  [8,4,2,.85],[10,2,1,.6],[11,4,1,.65],[12,5,3,.8],[15,4,1,.5],
-  [16,7,2,.9],[18,9,1,.7],[19,10,1,.75],[20,9,2,.8],[22,7,2,.6],
-  [24,5,2,.85],[26,4,1,.6],[27,2,1,.55],[28,4,2,.75],[30,0,2,.6]
+  [0,7,2,.85],[4,4,2,.75],
+  [8,4,2,.8],[12,5,3,.75],
+  [16,7,2,.85],[20,9,2,.75],
+  [24,5,2,.8],[27,2,1,.5],[28,4,2,.7]
 ];
 var CHORDS=[ /* per 8 beats: [bass freq, pad degrees] D – Bm – G – A */
   [73.42,[0,4,7]],[61.74,[-1,2,5]],[98.00,[-3,0,4]],[110.00,[-2,2,5]]
@@ -2949,35 +2965,35 @@ var CHORDS=[ /* per 8 beats: [bass freq, pad degrees] D – Bm – G – A */
 function pluck(freq,when,vel,decay,bus){
   if(!AC) return;
   var out=bus||musicGain;
-  var filt=AC.createBiquadFilter(); filt.type="lowpass"; filt.frequency.value=2600;
+  var filt=AC.createBiquadFilter(); filt.type="lowpass"; filt.frequency.value=4200; /* v10 brighter, clearer pluck */
   filt.connect(out); if(delaySend&&out===musicGain) filt.connect(delaySend);
-  [[1,"triangle",1],[2,"sine",0.42],[3,"sine",0.16]].forEach(function(h){
+  [[1,"triangle",1],[2,"sine",0.28],[3,"sine",0.07]].forEach(function(h){ /* cleaner harmonics */
     var o=AC.createOscillator(); o.type=h[1]; o.frequency.value=freq*h[0];
-    var g=AC.createGain(), amp=vel*0.13*h[2];
+    var g=AC.createGain(), amp=vel*0.11*h[2];
     g.gain.setValueAtTime(0,when);
-    g.gain.linearRampToValueAtTime(amp,when+0.012);
+    g.gain.linearRampToValueAtTime(amp,when+0.006);
     g.gain.exponentialRampToValueAtTime(0.0001,when+(decay||2.6)/h[0]);
     o.connect(g); g.connect(filt); o.start(when); o.stop(when+(decay||2.6)+0.1);
   });
   /* fingernail pick transient */
   var src=AC.createBufferSource(); src.buffer=noiseBuf;
-  var bp=AC.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=3200; bp.Q.value=1.2;
+  var bp=AC.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=4200; bp.Q.value=0.9;
   var ng=AC.createGain();
-  ng.gain.setValueAtTime(vel*0.018,when);
-  ng.gain.exponentialRampToValueAtTime(0.0001,when+0.05);
+  ng.gain.setValueAtTime(vel*0.022,when);
+  ng.gain.exponentialRampToValueAtTime(0.0001,when+0.035);
   src.connect(bp); bp.connect(ng); ng.connect(out);
-  src.start(when,Math.random()*2); src.stop(when+0.07);
+  src.start(when,Math.random()*2); src.stop(when+0.05);
 }
 function padChord(degs,when,dur){
   degs.forEach(function(deg){
     var f=deg<0?146.83*Math.pow(2,deg/12):scaleFreq(deg);
-    [-4,4].forEach(function(cents){
+    [-2,2].forEach(function(cents){
       var o=AC.createOscillator(); o.type="sine"; o.frequency.value=f; o.detune.value=cents;
-      var filt=AC.createBiquadFilter(); filt.type="lowpass"; filt.frequency.value=900;
+      var filt=AC.createBiquadFilter(); filt.type="lowpass"; filt.frequency.value=700;
       var g=AC.createGain();
       g.gain.setValueAtTime(0,when);
-      g.gain.linearRampToValueAtTime(0.016,when+dur*0.35);
-      g.gain.setValueAtTime(0.016,when+dur*0.7);
+      g.gain.linearRampToValueAtTime(0.007,when+dur*0.35);
+      g.gain.setValueAtTime(0.007,when+dur*0.7);
       g.gain.linearRampToValueAtTime(0,when+dur);
       o.connect(filt); filt.connect(g); g.connect(musicGain);
       o.start(when); o.stop(when+dur+0.1);
@@ -2994,21 +3010,21 @@ function birdChirp(when){
     o.frequency.exponentialRampToValueAtTime(base*1.05,t+0.13);
     var g=AC.createGain();
     g.gain.setValueAtTime(0,t);
-    g.gain.linearRampToValueAtTime(0.014,t+0.03);
+    g.gain.linearRampToValueAtTime(0.007,t+0.03);
     g.gain.exponentialRampToValueAtTime(0.0001,t+0.15);
     o.connect(g); g.connect(ambientGain); o.start(t); o.stop(t+0.18);
   });
 }
-var BEAT=60/72;
+var BEAT=60/54; /* v10: 54 BPM (was 72) */
 function scheduleBeat(beat,when){
   var bar=Math.floor(beat/8)%4, chord=CHORDS[bar];
-  if(beat%8===0){ pluck(chord[0],when,0.85,4.2); padChord(chord[1],when,BEAT*8); }
-  if(beat%8===4) pluck(chord[0]*1.5,when,0.4,3.2);
+  if(beat%8===0){ pluck(chord[0],when,0.8,3.0); padChord(chord[1],when,BEAT*8); }
+  if(beat%8===4) pluck(chord[0]*1.5,when,0.32,2.4);
   MELODY.forEach(function(n){
-    if(n[0]===beat) pluck(scaleFreq(n[1]),when,n[3],2.4+n[2]*0.5);
+    if(n[0]===beat) pluck(scaleFreq(n[1]),when,n[3],1.7+n[2]*0.35); /* shorter decay */
   });
   var hour=new Date().getHours();
-  if(hour>=6&&hour<19&&Math.random()<0.10) birdChirp(when+Math.random()*BEAT*0.7);
+  if(hour>=6&&hour<19&&Math.random()<0.035) birdChirp(when+Math.random()*BEAT*0.7);
 }
 function startBgm(){
   if(!AC||AC.state!=="running"||!S.musicOn||bgmTimer) return;
@@ -3062,14 +3078,14 @@ function arp(degs,step,amp,base){
   var t=AC.currentTime;
   degs.forEach(function(deg,i){
     var f=scaleFreq(deg,base||293.66);
-    tone(f,f,0.9,"triangle",amp,t+i*step);
-    tone(f*2,f*2,0.5,"sine",amp*0.35,t+i*step);
+    tone(f,f,0.65,"triangle",amp,t+i*step);
+    tone(f*2,f*2,0.35,"sine",amp*0.25,t+i*step);
   });
 }
 function meowSound(pitch){
   if(!sfxReady()) return;
   var t=AC.currentTime, p=pitch||1;
-  var o=AC.createOscillator(); o.type="sawtooth";
+  var o=AC.createOscillator(); o.type="triangle"; /* v10 softer meow, no harsh saw */
   o.frequency.setValueAtTime(520*p,t);
   o.frequency.exponentialRampToValueAtTime(790*p,t+0.14);
   o.frequency.exponentialRampToValueAtTime(610*p,t+0.3);
@@ -3077,14 +3093,14 @@ function meowSound(pitch){
   var vib=AC.createOscillator(); vib.frequency.value=26;
   var vibG=AC.createGain(); vibG.gain.value=14*p;
   vib.connect(vibG); vibG.connect(o.frequency);
-  var form=AC.createBiquadFilter(); form.type="bandpass"; form.Q.value=2.2;
+  var form=AC.createBiquadFilter(); form.type="bandpass"; form.Q.value=1.4;
   form.frequency.setValueAtTime(750,t);
   form.frequency.exponentialRampToValueAtTime(1150,t+0.16);
   form.frequency.exponentialRampToValueAtTime(620,t+0.44);
   var g=AC.createGain();
   g.gain.setValueAtTime(0,t);
-  g.gain.linearRampToValueAtTime(0.075,t+0.06);
-  g.gain.setValueAtTime(0.075,t+0.3);
+  g.gain.linearRampToValueAtTime(0.045,t+0.06);
+  g.gain.setValueAtTime(0.045,t+0.3);
   g.gain.exponentialRampToValueAtTime(0.0001,t+0.48);
   o.connect(form); form.connect(g); g.connect(sfxGain);
   o.start(t); o.stop(t+0.52); vib.start(t); vib.stop(t+0.52);
@@ -3094,7 +3110,7 @@ function meowSound(pitch){
   var amG=AC.createGain(); amG.gain.value=0.02;
   var pg=AC.createGain(); pg.gain.value=0;
   pg.gain.setValueAtTime(0,t+0.32);
-  pg.gain.linearRampToValueAtTime(0.032,t+0.45);
+  pg.gain.linearRampToValueAtTime(0.02,t+0.45);
   pg.gain.linearRampToValueAtTime(0,t+1.15);
   am.connect(amG); amG.connect(pg.gain);
   po.connect(pg); pg.connect(sfxGain);
@@ -3104,14 +3120,14 @@ function gongSound(amp){
   if(!sfxReady()) return;
   var t=AC.currentTime;
   [98,147,196,261,392].forEach(function(f,i){
-    tone(f,f*0.995,2.6-i*0.3,"sine",amp/(i+1),t);
+    tone(f,f*0.995,1.9-i*0.22,"sine",amp/(i+1),t);
   });
-  noiseHit(0.5,"bandpass",2400,amp*0.25,t);
+  noiseHit(0.35,"bandpass",2400,amp*0.12,t);
 }
 function thunderSound(){
   if(!sfxReady()) return;
-  noiseHit(1.5,"lowpass",170,0.5,AC.currentTime,60);
-  noiseHit(0.28,"highpass",1400,0.10,AC.currentTime);
+  noiseHit(1.1,"lowpass",170,0.28,AC.currentTime,60);
+  noiseHit(0.2,"highpass",1400,0.04,AC.currentTime);
 }
 function playSfx(name,opt){
   if(!S.sfxOn||!AC) return; /* never create a context without a gesture */
@@ -3122,13 +3138,13 @@ function playSfx(name,opt){
   lastSfxAt[name]=now;
   var t=AC.currentTime;
   switch(name){
-    case "ui": tone(660,590,0.07,"triangle",0.035); break;
+    case "ui": tone(620,560,0.06,"triangle",0.02); break;
     case "meow": meowSound(opt||1); break;
     case "tuna":
       pluck(scaleFreq(4+Math.min(6,Math.floor((opt||0)/4)),293.66),t,0.5,1.6,sfxGain);
       noiseHit(0.22,"bandpass",620,0.028,t,980);
       break;
-    case "crit": arp([7,9,10,12],0.07,0.06); noiseHit(0.4,"highpass",5200,0.03); break;
+    case "crit": arp([7,9,10,12],0.07,0.05); noiseHit(0.3,"highpass",5200,0.015); break;
     case "buy": tone(1318,1318,0.16,"sine",0.055); tone(1760,1760,0.24,"sine",0.05,t+0.07); break;
     case "coin": tone(1568,1568,0.14,"sine",0.05); tone(2093,2093,0.22,"sine",0.045,t+0.06); break;
     case "pillUse":
@@ -3138,11 +3154,11 @@ function playSfx(name,opt){
       noiseHit(0.35,"bandpass",900,0.05,t,500);
       tone(523,523,0.5,"triangle",0.055,t+0.18); tone(784,784,0.7,"triangle",0.05,t+0.3); break;
     case "hardTrain":
-      tone(120,70,0.28,"sine",0.11); noiseHit(0.3,"bandpass",480,0.045,t,300);
+      tone(120,70,0.24,"sine",0.07); noiseHit(0.24,"bandpass",480,0.03,t,300);
       tone(220,180,0.2,"triangle",0.04,t+0.05); break;
     case "breakOk": gongSound(0.11); arp([4,7,9,12],0.13,0.065); break;
     case "breakFail":
-      tone(196,82,0.9,"triangle",0.10); noiseHit(0.7,"lowpass",300,0.09,t,90);
+      tone(196,82,0.75,"triangle",0.07); noiseHit(0.55,"lowpass",300,0.05,t,90);
       tone(147,98,0.8,"sine",0.06,t+0.12); break;
     case "prestige": gongSound(0.12); arp([0,4,7,9,12],0.16,0.07,220); break;
     case "eventAppear": tone(1046,1046,1.1,"sine",0.05); tone(1568,1568,0.9,"sine",0.03,t+0.12); break;
@@ -3154,8 +3170,8 @@ function playSfx(name,opt){
     case "achieve": gongSound(0.06); arp([7,9,12],0.11,0.05); break;
     case "raidStart": noiseHit(0.55,"bandpass",500,0.07,t,2400); tone(196,392,0.5,"triangle",0.05); break;
     case "raidHit":
-      noiseHit(0.16,"bandpass",1800,opt?0.075:0.045,t,700);
-      tone(opt?180:140,70,0.18,"sine",opt?0.11:0.07); break;
+      noiseHit(0.13,"bandpass",1800,opt?0.05:0.03,t,700);
+      tone(opt?180:140,70,0.15,"sine",opt?0.08:0.05); break;
     case "raidHurt": tone(160,90,0.25,"triangle",0.07); noiseHit(0.2,"lowpass",500,0.05); break;
     case "foeDown": arp([9,7,4],0.08,0.05); noiseHit(0.35,"lowpass",600,0.06); break;
     case "raidWin": gongSound(0.09); arp([4,7,9,12,14],0.12,0.06); break;
