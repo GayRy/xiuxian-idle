@@ -26,3 +26,7 @@
 - 淡墨留白場景：宣紙底、青灰峰、左鶴鳴閣、修士崖頂打坐、右靈田＋煉丹爐、雲流、仙鶴、梅花。
 - 打坐產靈氣、吐納、練氣→大乘七大境界、突破／渡劫、洞府三設施升級、功法三門、服丹靈氣潮汐 ×2、離線收益、本地存檔。
 - 視窗拉矮到螢幕底約 220–300px 係橫帶形態；手機窄屏自動裁切構圖。
+
+## v8 (2026-12-29)
+- All Muse-drawn cats deleted. Character art now 16 images supplied by Gary (male 01→02→03, female 04→05→06, path cats 07 sword / 08 alchemist / 09 body / 10 talisman, NPC 11 master, 12/13 partner, 14 disciple, 15 friend, 16 spirit pet), white backgrounds removed, embedded WebP, single file ~1.1MB.
+- Secret companions unchanged; all systems retained; save migration unchanged.

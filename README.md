@@ -60,3 +60,6 @@
 ## Steam 路線
 
 上 Steam 就係用同一個 EXE（Steam Direct 費 US$100）。之後可加 Steam 成就、雲存檔；買斷平價約 US$4.99–6.99 係之前 brief 嘅建議，未定。
+
+## v8 character art
+Character artwork supplied by Gary (16 cat illustrations). Muse-drawn characters removed.
