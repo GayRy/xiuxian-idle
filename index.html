@@ -400,8 +400,7 @@
   .pathTable th{font-family:var(--calli); font-weight:400; font-size:18px; background:rgba(232,217,168,.35)}
   /* v8: Gary-supplied cat art (transparent cutouts, embedded) */
   .catImg{pointer-events:none; filter:drop-shadow(0 6px 6px rgba(44,48,45,.2))}
-  /* v9: living cats — tail wag (masked sprite layer), cute face, struggle face */
-  .catTailImg{pointer-events:none}
+  /* v9.1: living cats — whole-sprite sway/skew wag (no cut tail), cute/struggle fx beside the head */
   .squashWrap{transform-box:fill-box; transform-origin:50% 100%}
   .cute .squashWrap{animation:cuteSquash .68s ease}
   @keyframes cuteSquash{0%{transform:scale(1,1)}30%{transform:scale(1.07,.9)}
@@ -938,7 +937,7 @@
   </nav>
   <div id="barMeta">
     <span id="saveTag" title="進度自動儲存於此裝置">未存檔</span>
-    <span id="verStamp">修仙掛機 v9 · 貓貓圖 by Gary</span>
+    <span id="verStamp">修仙掛機 v9.1 · 貓貓圖 by Gary</span>
   </div>
 </footer>
 
@@ -1033,32 +1032,25 @@ function playerArtKey(gender,tier,path){
   if(tier>=1) return gender==="female"?"f2":"m2";
   return gender==="female"?"f1":"m1";
 }
-/* ===== v9 living cats =====
-   Every sprite is a raster, so the tail is cut out with an SVG mask: the
-   body image has the tail polygon masked away, and a second copy of the
-   same image clipped to that polygon sits behind it, rotating around the
-   tail base (SMIL animateTransform, omitted under prefers-reduced-motion).
-   Face overlays (cute hearts / struggle sweat+brows) are drawn at each
-   sprite's measured eye position and toggled purely by CSS classes. */
-var CAT_FACE={ /* [eyeX from centre, eyeY] as fractions of the sprite box */
+/* ===== v9.1 living cats (bug fix) =====
+   v9 cut the tail out with a polygon mask and rotated a clipped duplicate:
+   the cut edge showed as a detached/segmented tail, and the face overlays
+   (heart eyes, brows, gritted teeth) landed on top of the painted features.
+   v9.1 never cuts the sprite: one whole image sways (rotate about the feet)
+   with a gentle skewX wobble on a different period, so the tail tip traces
+   a wagging arc while staying seamlessly attached to the body.
+   Face effects never cover eyes/nose/mouth: cute = hearts + sparkles
+   floating beside/above the head (plus squash bounce + DOM hearts),
+   struggle = sweat drops + vein mark beside the head, tremble and aura.
+   CAT_FACE only anchors those beside-head effects: [eyeX from centre, eyeY]
+   as fractions of the sprite box, measured per sprite. Head half-width is
+   ~50-59px at w=212, so effects sit at |x| >= ~62px, clear of the face. */
+var CAT_FACE={
   m1:[.105,.295],m2:[.105,.300],m3:[.110,.285],f1:[.105,.300],f2:[.105,.300],f3:[.110,.280],
   jian:[.100,.335],dan:[.100,.330],ti:[.100,.325],fu:[.100,.325],
   master:[.095,.345],partnerM:[.095,.330],partnerF:[.090,.290],
   kid:[.115,.385],friend:[.105,.292],pet:[.110,.415]
 };
-var TAIL_DEF={base:[.72,.82],pts:[[.72,.86],[.76,.75],[.81,.66],[.88,.59],[.93,.62],[.91,.74],[.84,.83],[.75,.87]]};
-var CAT_TAIL={
-  m3:{base:[.72,.78],pts:[[.72,.82],[.76,.72],[.81,.64],[.88,.58],[.93,.61],[.90,.72],[.82,.80],[.75,.83]]},
-  f3:{base:[.72,.78],pts:[[.72,.82],[.76,.72],[.81,.64],[.88,.58],[.93,.61],[.90,.72],[.82,.80],[.75,.83]]},
-  dan:{base:[.73,.85],pts:[[.73,.88],[.79,.79],[.88,.74],[.95,.77],[.93,.86],[.81,.90],[.75,.89]]},
-  ti:{base:[.71,.83],pts:[[.71,.86],[.76,.73],[.83,.64],[.90,.65],[.89,.77],[.79,.87],[.73,.87]]},
-  fu:{base:[.71,.79],pts:[[.72,.81],[.77,.69],[.84,.58],[.92,.56],[.95,.64],[.88,.76],[.78,.83],[.72,.83]]},
-  partnerM:{base:[.78,.80],pts:[[.75,.84],[.79,.69],[.83,.57],[.89,.54],[.92,.61],[.87,.76],[.81,.85]]},
-  partnerF:{base:[.70,.73],pts:[[.70,.76],[.74,.63],[.80,.54],[.87,.52],[.91,.59],[.84,.70],[.75,.77]]},
-  kid:{base:[.70,.84],pts:[[.68,.82],[.76,.78],[.86,.78],[.94,.82],[.94,.88],[.82,.91],[.71,.89]]},
-  pet:{base:[.66,.78],pts:[[.60,.72],[.72,.61],[.86,.57],[.93,.63],[.89,.78],[.77,.85],[.69,.93],[.62,.99],[.51,.97],[.57,.85]]}
-};
-var catUid=0;
 function heartPath(x,y,sc,fill,op){
   return '<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') scale('+sc.toFixed(2)+')" opacity="'+op+'">'
     +'<path d="M0 3.4 C-1.6 -1.4 -8.6 -2.6 -8.6 2.6 C-8.6 7 -3.4 9.6 0 13.4 C3.4 9.6 8.6 7 8.6 2.6 C8.6 -2.6 1.6 -1.4 0 3.4 Z"'
@@ -1078,37 +1070,24 @@ function sweatPath(x,y,sc,cls,delay){
 }
 function faceFxSVG(key,w,h,struggle){
   var f=CAT_FACE[key]||[.105,.27], sc=w/212;
-  var ex=f[0]*w, ey=-h+f[1]*h, my=-h+(f[1]+.115)*h;
+  var ex=f[0]*w, ey=-h+f[1]*h;
+  /* cute: hearts + sparkles floating beside/above the head, never on the face */
   var s='<g class="cuteFx">'
-    +heartPath(-ex,ey-8*sc,1.75*sc,"#e85d75",1)
-    +heartPath(ex,ey-8*sc,1.75*sc,"#e85d75",1)
-    +'<ellipse cx="'+(-ex-18*sc).toFixed(1)+'" cy="'+(ey+16*sc).toFixed(1)+'" rx="'+(12*sc)+'" ry="'+(6.2*sc)+'" fill="#f2a0a8" opacity=".85"/>'
-    +'<ellipse cx="'+(ex+18*sc).toFixed(1)+'" cy="'+(ey+16*sc).toFixed(1)+'" rx="'+(12*sc)+'" ry="'+(6.2*sc)+'" fill="#f2a0a8" opacity=".85"/>'
-    +'<path d="M'+(-8*sc)+' 0 Q'+(-4*sc)+' '+(6*sc)+' 0 0 Q'+(4*sc)+' '+(6*sc)+' '+(8*sc)+' 0" transform="translate(0 '+my.toFixed(1)+')"'
-    +' fill="none" stroke="#7a3b3b" stroke-width="'+(2.3*sc)+'" stroke-linecap="round"/>'
-    +heartPath(-ex-36*sc,ey-16*sc,.55*sc,"#f28ba0",.92)
-    +heartPath(ex+36*sc,ey-24*sc,.48*sc,"#f28ba0",.92)
-    +sparkPath(-ex-30*sc,ey-34*sc,sc,0)
-    +sparkPath(ex+30*sc,ey-40*sc,.8*sc,-.5)
+    +heartPath(-ex-44*sc,ey-38*sc,1.05*sc,"#e85d75",1)
+    +heartPath(ex+44*sc,ey-48*sc,.92*sc,"#e85d75",1)
+    +heartPath(-ex-52*sc,ey+0*sc,.55*sc,"#f28ba0",.92)
+    +heartPath(ex+54*sc,ey-8*sc,.5*sc,"#f28ba0",.92)
+    +sparkPath(-ex-36*sc,ey-66*sc,sc,0)
+    +sparkPath(ex+32*sc,ey-74*sc,.8*sc,-.5)
     +'</g>';
   if(struggle){
-    var brow=function(side){
-      var x1=side*(ex+12*sc), x2=side*(ex-11*sc);
-      return '<path class="s1" d="M'+x1.toFixed(1)+' '+(ey-19*sc).toFixed(1)+' L'+x2.toFixed(1)+' '+(ey-11*sc).toFixed(1)+'"'
-        +' stroke="#4a3428" stroke-width="'+(4.4*sc)+'" stroke-linecap="round" fill="none"/>';
-    };
+    /* struggle: sweat drops + vein mark beside the head; the tremble and
+       aura (CSS) carry the rest. Nothing is drawn over the features. */
     s+='<g class="struggleFx">'
-      +brow(-1)+brow(1)
-      +sweatPath(ex+36*sc,ey-26*sc,sc,"s1",0)
-      +sweatPath(-ex-36*sc,ey-18*sc,.9*sc,"s2",-.55)
-      +sweatPath(ex+45*sc,ey+4*sc,.82*sc,"s3",-.3)
-      /* gritted teeth */
-      +'<g class="s2"><rect x="'+(-10*sc)+'" y="'+(my-4*sc).toFixed(1)+'" width="'+(20*sc)+'" height="'+(9.5*sc)+'" rx="'+(3*sc)+'"'
-      +' fill="#fffdf6" stroke="#7a3b3b" stroke-width="'+(1.5*sc)+'"/>'
-      +'<path d="M'+(-10*sc)+' '+(my+.7*sc).toFixed(1)+' l'+(5*sc)+' '+(3.4*sc)+' l'+(5*sc)+' '+(-3.4*sc)
-      +' l'+(5*sc)+' '+(3.4*sc)+' l'+(5*sc)+' '+(-3.4*sc)+'" fill="none" stroke="#7a3b3b" stroke-width="'+(1.3*sc)+'"/></g>'
-      /* vein mark */
-      +'<g class="s3" transform="translate('+(ex+31*sc).toFixed(1)+' '+(ey-44*sc).toFixed(1)+') scale('+sc.toFixed(2)+')"'
+      +sweatPath(ex+46*sc,ey-36*sc,sc,"s1",0)
+      +sweatPath(-ex-46*sc,ey-26*sc,.9*sc,"s2",-.55)
+      +sweatPath(ex+54*sc,ey+6*sc,.82*sc,"s3",-.3)
+      +'<g class="s3" transform="translate('+(ex+50*sc).toFixed(1)+' '+(ey-62*sc).toFixed(1)+') scale('+sc.toFixed(2)+')"'
       +' fill="none" stroke="#c23a2c" stroke-width="2.6" stroke-linecap="round">'
       +'<path d="M-7 -7 Q-1 -3 -7 3 Q-11 -2 -7 -7"/><path d="M7 -7 Q1 -3 7 3 Q11 -2 7 -7"/>'
       +'<path d="M-7 8 Q-1 4 -7 -2"/><path d="M7 8 Q1 4 7 -2"/></g>'
@@ -1116,37 +1095,26 @@ function faceFxSVG(key,w,h,struggle){
   }
   return s;
 }
-/* SVG cat with origin at the feet, centred horizontally.
-   opts: {delay:seconds stagger, dur:tail wag seconds, struggle:bool} */
+/* SVG cat with origin at the feet, centred horizontally. One whole sprite:
+   outer rotate sway + inner skewX wag wobble (different periods, staggered
+   per cat) make the tail tip arc side to side with no cut, gap or double.
+   opts: {delay:seconds stagger, dur:wag seconds, struggle:bool} */
 function catImageSVG(key,w,h,opts){
   opts=opts||{};
-  var uid=++catUid, tail=CAT_TAIL[key]||TAIL_DEF;
-  var pts=tail.pts.map(function(pt){
-    return (-w/2+pt[0]*w).toFixed(1)+","+(-h+pt[1]*h).toFixed(1);
-  }).join(" ");
-  var bx=(-w/2+tail.base[0]*w).toFixed(1), by=(-h+tail.base[1]*h).toFixed(1);
   var delay=opts.delay||0, dur=opts.dur||1.7;
-  var wag=reduced?"":'<animateTransform attributeName="transform" type="rotate"'
-    +' values="-7 '+bx+' '+by+'; 8 '+bx+' '+by+'; -7 '+bx+' '+by+'"'
-    +' dur="'+dur+'s" begin="'+(-delay).toFixed(2)+'s" repeatCount="indefinite"/>';
   var sway=reduced?"":'<animateTransform attributeName="transform" type="rotate"'
-    +' values="-1.15 0 0; 1.15 0 0; -1.15 0 0" dur="'+(3.6+delay*.7).toFixed(2)+'s"'
+    +' values="-1.4 0 0; 1.4 0 0; -1.4 0 0" dur="'+(3.6+delay*.7).toFixed(2)+'s"'
     +' begin="'+(-delay*1.7).toFixed(2)+'s" repeatCount="indefinite"/>';
-  var img=function(cls,extra){
-    return '<image class="'+cls+'" href="'+CAT_ART[key]+'" x="'+(-w/2)+'" y="'+(-h)
-      +'" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMax meet" '+extra+'/>';
-  };
-  return '<g class="catUnit">'+sway+'<g class="squashWrap">'
+  var wag=reduced?"":'<animateTransform attributeName="transform" type="skewX"'
+    +' values="-1.9; 1.9; -1.9" dur="'+dur.toFixed(2)+'s"'
+    +' begin="'+(-delay).toFixed(2)+'s" repeatCount="indefinite"/>';
+  return '<g class="catUnit">'+sway+'<g class="catWag">'+wag+'<g class="squashWrap">'
     +(opts.struggle?'<ellipse class="struggleAura" cx="0" cy="'+(-h*.52)+'" rx="'+(w*.47)+'" ry="'+(h*.46)
       +'" fill="none" stroke="#d9a441" stroke-width="3" stroke-dasharray="7 6"/>':"")
-    +'<defs><clipPath id="tailClip'+uid+'"><polygon points="'+pts+'"/></clipPath>'
-    +'<mask id="tailMask'+uid+'" maskUnits="userSpaceOnUse" x="'+(-w/2-4)+'" y="'+(-h-4)+'" width="'+(w+8)+'" height="'+(h+8)+'">'
-    +'<rect x="'+(-w/2-4)+'" y="'+(-h-4)+'" width="'+(w+8)+'" height="'+(h+8)+'" fill="#fff"/>'
-    +'<polygon points="'+pts+'" fill="#000"/></mask></defs>'
-    +'<g class="tailWag">'+wag+img("catTailImg",'clip-path="url(#tailClip'+uid+')"')+'</g>'
-    +img("catImg",'mask="url(#tailMask'+uid+')"')
+    +'<image class="catImg" href="'+CAT_ART[key]+'" x="'+(-w/2)+'" y="'+(-h)
+    +'" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMax meet"/>'
     +faceFxSVG(key,w,h,!!opts.struggle)
-    +'</g></g>';
+    +'</g></g></g>';
 }
 function playerFigureSVG(gender,tier,path){
   return catImageSVG(playerArtKey(gender,tier,path),212,283,{struggle:true,dur:1.6});
@@ -2025,7 +1993,7 @@ function renderPanel(name,keepScroll){
   else if(name==="shezhi"){
     var musicLabel=!S.musicOn?"已關閉":audioState==="on"?"開啟中":"待撳一下開啟";
     var sfxLabel=!S.sfxOn?"已關閉":audioState==="on"?"開啟中":"待撳一下開啟";
-    html='<div class="panelHead"><h2>設定</h2><span class="sealSm">v9</span>'
+    html='<div class="panelHead"><h2>設定</h2><span class="sealSm">v9.1</span>'
       +'<button class="closeBtn" data-close>收起</button></div>'
       +'<div class="setRow"><span class="lbl">貓貓造型</span>'
       +'<span class="desc">現為 <b>'+(S.gender==="female"?"女貓":"男貓")+'</b>，著「'+outfitName(realmTier(),S.branch,S.gender)+'」'
@@ -2059,7 +2027,7 @@ function renderPanel(name,keepScroll){
       +'<span class="desc">桌面 EXE 版係螢幕底邊透明橫帶：置頂、滑鼠穿透、系統匣控制。下載同安裝步驟見專案 README；網頁版玩法完全相同。</span></div>'
       +'<div class="setRow"><span class="lbl">角色美術</span>'
       +'<span class="desc">全部貓貓角色圖由 <b>Gary</b> 提供（16 張：主角男女各三階段、劍／丹／體／符路線圖，同緣分到先現身嘅同伴）。</span></div>'
-      +'<div class="panelSec">玩法說明<span class="sealSm">v9</span></div>'
+      +'<div class="panelSec">玩法說明<span class="sealSm">v9.1</span></div>'
       +'<p class="hint" style="margin:0">開局揀男貓／女貓，修仙貓正面企喺崖頂，衣裝隨境界同路線改變'
       +'（粗布貓袍→宗門道袍／櫻紋法衣→劍／丹／體／符路線法衣→飛升仙衣）；'
       +'金丹背後旋轉法陣、元嬰腳下蓮台加浮空法器、大乘光輪雲海。圖鑑有全套衣著預覽；'
@@ -2068,8 +2036,8 @@ function renderPanel(name,keepScroll){
       +"失敗損失部分修為兼經脈受損，但唔跌境界、唔清存檔。<br>"
       +"奇遇約八成吉、兩成凶（符修凶率 12%），唔想冒險可婉拒。緣分到後可入秘境歷練，通關得永久法寶。"
       +"劍／丹／體／符四條路線嘅加成、衣裝同秘境獎勵全部唔同，詳見「圖鑑」路線表。<br>"
-      +"全部貓貓都會呼吸浮動、尾巴搖搖；撳佢哋會變可愛臉兼喵一聲。修為越滿、突破成功率越低、苦修得越勁，主角貓個樣就越掙扎（出汗、皺眉、震）。</p>"
-      +'<p class="hint">修仙掛機 v9 · 貓貓圖 by Gary — 古琴音樂同全套音效即時生成，音樂／音效可分開開關同調音量。日夜跟真實時鐘，四季天氣流轉。慢慢修，唔催促，喵。</p>';
+      +"全部貓貓都會呼吸浮動、成隻搖搖尾巴跟住擺；撳佢哋會彈跳、頭邊飄心心兼喵一聲。修為越滿、突破成功率越低、苦修得越勁，主角貓就越掙扎（頭邊出汗、震、橙紅光環）。</p>"
+      +'<p class="hint">修仙掛機 v9.1 · 貓貓圖 by Gary — 古琴音樂同全套音效即時生成，音樂／音效可分開開關同調音量。日夜跟真實時鐘，四季天氣流轉。慢慢修，唔催促，喵。</p>';
   }
   panel.innerHTML=html;
   if(keepScroll) panel.scrollTop=scroll;
@@ -2197,7 +2165,7 @@ panel.addEventListener("input",function(e){
   }
 });
 
-/* ----- v9 cute face + struggle face ----- */
+/* ----- v9.1 cute hearts + struggle sweat (beside the head, never on features) ----- */
 var cuteTimers={}, strugglePulseUntil=0;
 function spawnHearts(rect,n){
   if(reduced||!rect) return;
@@ -2206,8 +2174,10 @@ function spawnHearts(rect,n){
     var h=document.createElement("div");
     h.className="heartFloat"; h.textContent="♥";
     h.style.fontSize=(15+Math.random()*13)+"px";
-    h.style.left=(rect.left-wrap.left+rect.width*(0.28+Math.random()*0.44))+"px";
-    h.style.top=(rect.top-wrap.top+rect.height*(0.16+Math.random()*0.2))+"px";
+    /* beside the head, never over the face: left or right band only */
+    var side=Math.random()<0.5?0.02+Math.random()*0.14:0.84+Math.random()*0.14;
+    h.style.left=(rect.left-wrap.left+rect.width*side)+"px";
+    h.style.top=(rect.top-wrap.top+rect.height*(0.04+Math.random()*0.3))+"px";
     h.style.animationDelay=(i*0.09)+"s";
     sceneWrap.appendChild(h);
     (function(el){ setTimeout(function(){ el.remove(); },1700); })(h);
